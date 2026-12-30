@@ -29,7 +29,10 @@ vendor terms from the last accepted snapshot. Use it to know where to look, neve
 evidence: record only what the pages say now. Scripts maintain it, so do not edit
 it.
 
-`<skill>` below is this skill's folder. Run commands from the project root.
+`<skill>` below is this skill's folder. Run commands from the root of the repository that
+holds this skill, which has `.agents/` and `harness-snapshots/`. That may not be the
+current project: if the skill is installed as a symlink, follow the link, for example
+with `git -C <skill> rev-parse --show-toplevel`.
 
 `harness-snapshot-lib` holds the shared scripts. It is never loaded or invoked as a
 skill: run its scripts by path, as shown below. If a script is missing, stop and

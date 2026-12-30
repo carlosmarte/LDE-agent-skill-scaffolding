@@ -19,8 +19,12 @@ share.
 This skill holds the procedure and no vendor facts. Those come from the profiles of the
 `harness-scaffolding-<id>` skills, which keep them current.
 
-Run commands from the root of the repository that holds this skill. `<project>` is the
-project to set up, which may be another folder. If the script is missing, stop and say so.
+`<skill>` below is this skill's folder. Run commands from the root of the repository that
+holds this skill, which has `.agents/` and `harness-snapshots/`. That may not be the
+current project: if the skill is installed as a symlink, follow the link, for example
+with `git -C <skill> rev-parse --show-toplevel`.
+`<project>` is the project to set up, as an absolute path. If the script is missing, stop
+and say so.
 
 ## Steps
 
