@@ -1,15 +1,25 @@
 ---
 name: harness-scaffolding-antigravity
-description: "Refresh, validate and compare the Antigravity (Google) harness snapshot, and log what changed. Also answers how Antigravity is structured and where it loads instructions, skills, commands, agents, hooks, policies or memory from. Has Antigravity's official doc URLs and paths built in. Run only when the user invokes it by name."
+description: "Set up a new or existing project for Antigravity (Google): share instructions, skills and agents from the open standard .agents folder through symlinks, and keep what cannot be shared in Antigravity's own files. Also refreshes, validates and compares the Antigravity harness snapshot, and answers how Antigravity is structured and where it loads instructions, skills, commands, agents, hooks, policies or memory from. Has Antigravity's official doc URLs and paths built in. Run only when the user invokes it by name."
 disable-model-invocation: true
 ---
 
-# Antigravity harness snapshot
+# Antigravity harness scaffolding
 
-Keep `harness-snapshots/antigravity.json` true to Google's current docs, and log
-what changed.
+Set up projects for Antigravity so that it shares skills, agents and instructions with
+other harnesses instead of duplicating them. To know where Antigravity looks, keep
+`harness-snapshots/antigravity.json` true to Google's current docs, and log what
+changed.
 
-This skill extends `harness-snapshot`, which defines the research process, the file
+| The user wants to | Go to |
+|---|---|
+| Set up a new or existing project, or link or share its skills | [Scaffolding a project](#scaffolding-a-project) |
+| Know how Antigravity works | [Answering a question](#answering-a-question) |
+| Update the snapshot | [Refreshing](#refreshing) |
+
+If the user gave no task, ask which one they want.
+
+For refreshing, this skill extends `harness-snapshot`, which defines the research process, the file
 format and the recording rules. That skill is not loaded automatically: the first
 refresh step invokes it. This skill supplies its inputs and adds validation,
 comparison and logging.
@@ -21,9 +31,15 @@ it.
 
 `<skill>` below is this skill's folder. Run commands from the project root.
 
-`harness-snapshot-lib` holds the shared script. It is never loaded or invoked as a
-skill: run its script by path, as shown below. If the script is missing, stop and
+`harness-snapshot-lib` holds the shared scripts. It is never loaded or invoked as a
+skill: run its scripts by path, as shown below. If a script is missing, stop and
 say so.
+
+## Scaffolding a project
+
+`harness-scaffolding-setup` holds the procedure for every harness. Only the user can
+invoke it, so read `.agents/skills/harness-scaffolding-setup/SKILL.md` in full and follow
+it, with `--harness antigravity`. Add a `--harness` for each other harness the project uses.
 
 ## Answering a question
 

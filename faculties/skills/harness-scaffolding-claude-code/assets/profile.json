@@ -419,6 +419,28 @@
       ]
     }
   },
+  "skill_fields": [
+    "agent",
+    "allowed-tools",
+    "argument-hint",
+    "arguments",
+    "background",
+    "compatibility",
+    "context",
+    "description",
+    "disable-model-invocation",
+    "disallowed-tools",
+    "effort",
+    "hooks",
+    "license",
+    "metadata",
+    "model",
+    "name",
+    "paths",
+    "shell",
+    "user-invocable",
+    "when_to_use"
+  ],
   "local_checks": [
     {
       "command": "claude --version",

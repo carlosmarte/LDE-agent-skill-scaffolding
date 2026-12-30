@@ -1,15 +1,25 @@
 ---
 name: harness-scaffolding-microsoft-365-copilot
-description: "Refresh, validate and compare the Microsoft 365 Copilot (Microsoft) harness snapshot, and log what changed. Also answers how Microsoft 365 Copilot is structured and where it loads instructions, skills, commands, agents, hooks, policies or memory from. Has Microsoft 365 Copilot's official doc URLs and paths built in. Run only when the user invokes it by name."
+description: "Set up a new or existing project for Microsoft 365 Copilot (Microsoft): share instructions, skills and agents from the open standard .agents folder through symlinks, and keep what cannot be shared in Microsoft 365 Copilot's own files. Also refreshes, validates and compares the Microsoft 365 Copilot harness snapshot, and answers how Microsoft 365 Copilot is structured and where it loads instructions, skills, commands, agents, hooks, policies or memory from. Has Microsoft 365 Copilot's official doc URLs and paths built in. Run only when the user invokes it by name."
 disable-model-invocation: true
 ---
 
-# Microsoft 365 Copilot harness snapshot
+# Microsoft 365 Copilot harness scaffolding
 
-Keep `harness-snapshots/microsoft-365-copilot.json` true to Microsoft's current docs, and log
-what changed.
+Set up projects for Microsoft 365 Copilot so that it shares skills, agents and instructions with
+other harnesses instead of duplicating them. To know where Microsoft 365 Copilot looks, keep
+`harness-snapshots/microsoft-365-copilot.json` true to Microsoft's current docs, and log what
+changed.
 
-This skill extends `harness-snapshot`, which defines the research process, the file
+| The user wants to | Go to |
+|---|---|
+| Set up a new or existing project, or link or share its skills | [Scaffolding a project](#scaffolding-a-project) |
+| Know how Microsoft 365 Copilot works | [Answering a question](#answering-a-question) |
+| Update the snapshot | [Refreshing](#refreshing) |
+
+If the user gave no task, ask which one they want.
+
+For refreshing, this skill extends `harness-snapshot`, which defines the research process, the file
 format and the recording rules. That skill is not loaded automatically: the first
 refresh step invokes it. This skill supplies its inputs and adds validation,
 comparison and logging.
@@ -21,9 +31,15 @@ it.
 
 `<skill>` below is this skill's folder. Run commands from the project root.
 
-`harness-snapshot-lib` holds the shared script. It is never loaded or invoked as a
-skill: run its script by path, as shown below. If the script is missing, stop and
+`harness-snapshot-lib` holds the shared scripts. It is never loaded or invoked as a
+skill: run its scripts by path, as shown below. If a script is missing, stop and
 say so.
+
+## Scaffolding a project
+
+`harness-scaffolding-setup` holds the procedure for every harness. Only the user can
+invoke it, so read `.agents/skills/harness-scaffolding-setup/SKILL.md` in full and follow
+it, with `--harness microsoft-365-copilot`. Add a `--harness` for each other harness the project uses.
 
 ## Answering a question
 

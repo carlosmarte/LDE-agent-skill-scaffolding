@@ -411,6 +411,11 @@
       ]
     }
   },
+  "skill_fields": [
+    "description",
+    "disable-slash-command",
+    "name"
+  ],
   "local_checks": [
     {
       "command": "agy --version",

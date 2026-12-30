@@ -296,6 +296,14 @@
       ]
     }
   },
+  "skill_fields": [
+    "description",
+    "license",
+    "metadata",
+    "metadata.author",
+    "metadata.version",
+    "name"
+  ],
   "local_checks": [
     {
       "command": "wiqd plugin show",

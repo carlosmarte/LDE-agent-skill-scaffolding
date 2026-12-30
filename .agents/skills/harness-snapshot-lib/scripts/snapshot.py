@@ -120,6 +120,13 @@ def schema_urls(snap):
     return list(dict.fromkeys(urls))
 
 
+def skill_fields(snap):
+    """SKILL.md frontmatter fields documented for project skills."""
+    return sorted({field["path"] for fmt in snap["faculties"]["skills"]["formats"]
+                   if fmt["file"] == "SKILL.md" and "frontmatter" in (fmt["part"] or "")
+                   and "in a plugin" not in fmt["part"] for field in fmt["fields"]})
+
+
 def build_profile(snap):
     """Everything vendor-specific in a generated skill, derived from a snapshot."""
     return {
@@ -142,6 +149,7 @@ def build_profile(snap):
                 "doc_urls": f["sources"],
             } for name, f in snap["faculties"].items()
         },
+        "skill_fields": skill_fields(snap),
         "local_checks": snap["vendor"].get("local_checks", []),
     }
 

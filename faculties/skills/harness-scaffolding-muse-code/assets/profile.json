@@ -299,6 +299,16 @@
       ]
     }
   },
+  "skill_fields": [
+    "allowed-tools",
+    "argument-hint",
+    "description",
+    "disable-model-invocation",
+    "metadata.display-name",
+    "metadata.short-description",
+    "name",
+    "user-invocable"
+  ],
   "local_checks": [
     {
       "command": "muse --version",

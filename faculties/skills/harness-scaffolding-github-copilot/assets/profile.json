@@ -545,6 +545,16 @@
       ]
     }
   },
+  "skill_fields": [
+    "allowed-tools",
+    "argument-hint",
+    "context",
+    "description",
+    "disable-model-invocation",
+    "license",
+    "name",
+    "user-invocable"
+  ],
   "local_checks": [
     {
       "command": "copilot instruction list --json",

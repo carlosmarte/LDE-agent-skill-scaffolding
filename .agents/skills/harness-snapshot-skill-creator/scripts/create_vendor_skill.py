@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a vendor snapshot skill from a harness snapshot. Contains no vendor facts."""
+"""Create a vendor scaffolding skill from a harness snapshot. Contains no vendor facts."""
 import argparse
 import json
 import os
@@ -13,8 +13,10 @@ sys.path.insert(0, str(SKILL.parent / "harness-snapshot-lib" / "scripts"))
 import snapshot as lib  # noqa: E402
 
 DESCRIPTION = (
-    "Refresh, validate and compare the {product} ({vendor_name}) harness snapshot, and log "
-    "what changed. Also answers how {product} is structured and where it loads instructions, "
+    "Set up a new or existing project for {product} ({vendor_name}): share instructions, skills "
+    "and agents from the open standard .agents folder through symlinks, and keep what cannot be "
+    "shared in {product}'s own files. Also refreshes, validates and compares the {product} harness "
+    "snapshot, and answers how {product} is structured and where it loads instructions, "
     "skills, commands, agents, hooks, policies or memory from. Has {product}'s official doc "
     "URLs and paths built in. Run only when the user invokes it by name."
 )
@@ -41,7 +43,7 @@ def main():
         if len(name) > 64:
             raise lib.InputError(f"skill name is over 64 characters: {name}")
         skills_dir = args.skills_dir.resolve()
-        for sibling in ("harness-snapshot", "harness-snapshot-lib"):
+        for sibling in ("harness-snapshot", "harness-snapshot-lib", "harness-scaffolding-setup"):
             if not (SKILL.parent / sibling / "SKILL.md").is_file():
                 raise lib.InputError(f"{SKILL.parent} needs the {sibling} skill")
         target = skills_dir / name

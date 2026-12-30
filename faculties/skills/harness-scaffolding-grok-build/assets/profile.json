@@ -685,6 +685,23 @@
       ]
     }
   },
+  "skill_fields": [
+    "allowed-tools",
+    "argument-hint",
+    "color",
+    "compatibility",
+    "description",
+    "disable-model-invocation",
+    "effort",
+    "icon",
+    "license",
+    "metadata",
+    "model",
+    "name",
+    "paths",
+    "user-invocable",
+    "when-to-use"
+  ],
   "local_checks": [
     {
       "command": "grok inspect",

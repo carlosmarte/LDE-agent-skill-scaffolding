@@ -4,12 +4,22 @@ description: {{description}}
 disable-model-invocation: true
 ---
 
-# {{product}} harness snapshot
+# {{product}} harness scaffolding
 
-Keep `harness-snapshots/{{id}}.json` true to {{vendor_name}}'s current docs, and log
-what changed.
+Set up projects for {{product}} so that it shares skills, agents and instructions with
+other harnesses instead of duplicating them. To know where {{product}} looks, keep
+`harness-snapshots/{{id}}.json` true to {{vendor_name}}'s current docs, and log what
+changed.
 
-This skill extends `harness-snapshot`, which defines the research process, the file
+| The user wants to | Go to |
+|---|---|
+| Set up a new or existing project, or link or share its skills | [Scaffolding a project](#scaffolding-a-project) |
+| Know how {{product}} works | [Answering a question](#answering-a-question) |
+| Update the snapshot | [Refreshing](#refreshing) |
+
+If the user gave no task, ask which one they want.
+
+For refreshing, this skill extends `harness-snapshot`, which defines the research process, the file
 format and the recording rules. That skill is not loaded automatically: the first
 refresh step invokes it. This skill supplies its inputs and adds validation,
 comparison and logging.
@@ -21,9 +31,15 @@ it.
 
 `<skill>` below is this skill's folder. Run commands from the project root.
 
-`harness-snapshot-lib` holds the shared script. It is never loaded or invoked as a
-skill: run its script by path, as shown below. If the script is missing, stop and
+`harness-snapshot-lib` holds the shared scripts. It is never loaded or invoked as a
+skill: run its scripts by path, as shown below. If a script is missing, stop and
 say so.
+
+## Scaffolding a project
+
+`harness-scaffolding-setup` holds the procedure for every harness. Only the user can
+invoke it, so read `{{shared_skills}}/harness-scaffolding-setup/SKILL.md` in full and follow
+it, with `--harness {{id}}`. Add a `--harness` for each other harness the project uses.
 
 ## Answering a question
 

@@ -393,6 +393,10 @@
       ]
     }
   },
+  "skill_fields": [
+    "description",
+    "name"
+  ],
   "local_checks": [
     {
       "command": "codex features list",
