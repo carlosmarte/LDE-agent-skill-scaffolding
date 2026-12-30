@@ -1,0 +1,720 @@
+{
+  "derived_from_snapshot": "2026-12-30",
+  "id": "grok-build",
+  "vendor_name": "xAI",
+  "product": "Grok Build",
+  "surfaces": [
+    "cli",
+    "ide",
+    "desktop",
+    "web",
+    "sdk"
+  ],
+  "docs_root": "https://docs.grok.com/build/overview.md",
+  "doc_urls": [
+    "https://docs.grok.com/build/overview.md",
+    "https://docs.grok.com/build/features/project-rules.md",
+    "https://docs.grok.com/build/agents-window/rules.md",
+    "https://docs.grok.com/build/agents-window/reference/plugins.md",
+    "https://docs.grok.com/build/agents-window/customize-cursor.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/12-project-rules.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/26-config-reference.md",
+    "https://docs.grok.com/build/features/skills-plugins-marketplaces.md",
+    "https://docs.grok.com/build/agents-window/skills.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/04-slash-commands.md",
+    "https://docs.grok.com/build/features/workflows.md",
+    "https://docs.grok.com/build/features/subagents.md",
+    "https://docs.grok.com/build/agents-window/subagents.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/16-subagents.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-agent/README.md",
+    "https://docs.grok.com/build/features/hooks.md",
+    "https://docs.grok.com/build/agents-window/hooks.md",
+    "https://docs.grok.com/build/agents-window/reference/third-party-hooks.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/10-hooks.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/09-plugins.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/18-sandbox.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/custom-hooks.md",
+    "https://docs.grok.com/build/features/permissions.md",
+    "https://docs.grok.com/build/features/sandbox.md",
+    "https://docs.grok.com/build/settings.md",
+    "https://docs.grok.com/build/enterprise.md",
+    "https://docs.grok.com/build/agents-window/reference/permissions.md",
+    "https://docs.grok.com/build/agents-window/reference/sandbox.md",
+    "https://docs.grok.com/build/agents-window/reference/ignore-file.md",
+    "https://docs.grok.com/build/agents-window/agent/security/run-modes.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/22-permissions-and-safety.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/13-memory.md",
+    "https://docs.grok.com/build/settings/reference.md",
+    "https://docs.grok.com/build/cli/reference.md",
+    "https://docs.grok.com/build/features/mcp-servers.md",
+    "https://docs.grok.com/build/features/status-line.md",
+    "https://docs.grok.com/build/agents-window/mcp.md",
+    "https://docs.grok.com/build/agents-window/plugins.md",
+    "https://docs.grok.com/build/agents-window/cloud-agent/configuration-in-code.md",
+    "https://docs.grok.com/build/agents-window/configuration/worktrees.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/05-configuration.md",
+    "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/07-mcp-servers.md"
+  ],
+  "schema_urls": [
+    "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+    "https://www.cursor.com/schemas/environment.schema.json#/definitions/common",
+    "https://www.cursor.com/schemas/environment.schema.json#/definitions/container"
+  ],
+  "official_origins": [
+    "docs.grok.com",
+    "raw.githubusercontent.com/xai-org"
+  ],
+  "scaffolding": {
+    "project": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      ".grok/config.toml",
+      ".grok/rules/",
+      ".grok/skills/",
+      ".grok/commands/",
+      ".grok/agents/",
+      ".grok/personas/",
+      ".grok/roles/",
+      ".grok/hooks/",
+      ".grok/workflows/",
+      ".grok/plugins/",
+      ".grok/lsp.json",
+      ".grok/sandbox.toml",
+      ".mcp.json",
+      ".agents/skills/",
+      ".cursor/rules/",
+      ".cursor/skills/",
+      ".cursor/agents/",
+      ".cursor/hooks.json",
+      ".cursor/mcp.json",
+      ".cursor/permissions.json",
+      ".cursor/sandbox.json",
+      ".cursor/environment.json",
+      ".cursor/worktrees.json",
+      ".cursorignore",
+      ".cursorindexingignore"
+    ],
+    "user": [
+      "~/.grok/",
+      "~/.grok/config.toml",
+      "~/.grok/pager.toml",
+      "~/.grok/rules/",
+      "~/.grok/skills/",
+      "~/.grok/commands/",
+      "~/.grok/agents/",
+      "~/.grok/personas/",
+      "~/.grok/hooks/",
+      "~/.grok/hooks-paths",
+      "~/.grok/workflows/",
+      "~/.grok/plugins/",
+      "~/.grok/memory/",
+      "~/.grok/memory-v2/",
+      "~/.grok/sandbox.toml",
+      "~/.grok/lsp.json",
+      "~/.grok/trusted_folders.toml",
+      "~/.grok/sessions/",
+      "~/.grok/logs/",
+      "~/.agents/skills/",
+      "~/.cursor/skills/",
+      "~/.cursor/agents/",
+      "~/.cursor/commands/",
+      "~/.cursor/rules/",
+      "~/.cursor/plugins/local/",
+      "~/.cursor/hooks.json",
+      "~/.cursor/mcp.json",
+      "~/.cursor/permissions.json",
+      "~/.cursor/sandbox.json"
+    ],
+    "managed": [
+      "/etc/grok/managed_config.toml",
+      "/etc/grok/requirements.toml",
+      "~/.grok/managed_config.toml",
+      "~/.grok/requirements.toml",
+      "/Library/Application Support/Cursor/hooks.json",
+      "/etc/cursor/hooks.json"
+    ]
+  },
+  "faculties": {
+    "instructions": {
+      "status": "supported",
+      "vendor_term": "Project rules (AGENTS.md); Rules (Agents Window)",
+      "locations": [
+        {
+          "scope": "project",
+          "path": "AGENTS.md",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": "Agents.md",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": "AGENT.md",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": "CLAUDE.md",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": "Claude.md",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": "CLAUDE.local.md",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".grok/rules/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".claude/rules/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".cursor/rules/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/rules/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.claude/rules/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.cursor/rules/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": "AGENTS.md",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "project",
+          "path": ".cursor/rules/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "plugin",
+          "path": "rules/",
+          "surface": "Agents Window"
+        }
+      ],
+      "doc_urls": [
+        "https://docs.grok.com/build/features/project-rules.md",
+        "https://docs.grok.com/build/agents-window/rules.md",
+        "https://docs.grok.com/build/agents-window/reference/plugins.md",
+        "https://docs.grok.com/build/agents-window/customize-cursor.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/12-project-rules.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/26-config-reference.md"
+      ]
+    },
+    "skills": {
+      "status": "supported",
+      "vendor_term": "Skills (Agent Skills)",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".grok/skills/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".agents/skills/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".claude/skills/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".cursor/skills/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/skills/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.agents/skills/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.claude/skills/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.cursor/skills/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/bundled/skills/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".agents/skills/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "project",
+          "path": ".cursor/skills/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "project",
+          "path": ".claude/skills/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "project",
+          "path": ".codex/skills/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "user",
+          "path": "~/.agents/skills/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "user",
+          "path": "~/.cursor/skills/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "user",
+          "path": "~/.claude/skills/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "user",
+          "path": "~/.codex/skills/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "plugin",
+          "path": "skills/",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://docs.grok.com/build/features/skills-plugins-marketplaces.md",
+        "https://docs.grok.com/build/agents-window/skills.md",
+        "https://docs.grok.com/build/agents-window/reference/plugins.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/26-config-reference.md"
+      ]
+    },
+    "commands": {
+      "status": "supported",
+      "vendor_term": "Slash commands (legacy command markdown); workflows",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".grok/commands/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".claude/commands/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".grok/workflows/<name>.js",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/commands/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.agents/commands/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.claude/commands/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/workflows/<name>.js",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.cursor/commands/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "plugin",
+          "path": "commands/",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/04-slash-commands.md",
+        "https://docs.grok.com/build/features/workflows.md",
+        "https://docs.grok.com/build/features/skills-plugins-marketplaces.md",
+        "https://docs.grok.com/build/agents-window/customize-cursor.md",
+        "https://docs.grok.com/build/agents-window/reference/plugins.md",
+        "https://docs.grok.com/build/agents-window/skills.md"
+      ]
+    },
+    "agents": {
+      "status": "supported",
+      "vendor_term": "Subagents (custom agents, personas, roles)",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".grok/agents/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/agents/",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".grok/personas/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/personas/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".grok/roles/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".cursor/agents/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "project",
+          "path": ".claude/agents/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "user",
+          "path": "~/.cursor/agents/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "user",
+          "path": "~/.claude/agents/",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "plugin",
+          "path": "agents/",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://docs.grok.com/build/features/subagents.md",
+        "https://docs.grok.com/build/agents-window/subagents.md",
+        "https://docs.grok.com/build/agents-window/reference/plugins.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/16-subagents.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/26-config-reference.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-agent/README.md"
+      ]
+    },
+    "hooks": {
+      "status": "supported",
+      "vendor_term": "Hooks",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".grok/hooks/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/hooks/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/hooks-paths",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/config.toml",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "managed",
+          "path": "~/.grok/managed_config.toml",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "managed",
+          "path": "/etc/grok/managed_config.toml",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "managed",
+          "path": "~/.grok/requirements.toml",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "managed",
+          "path": "/etc/grok/requirements.toml",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".claude/settings.json",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.claude/settings.json",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".cursor/hooks.json",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.cursor/hooks.json",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".cursor/hooks.json",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "user",
+          "path": "~/.cursor/hooks.json",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "managed",
+          "path": "/Library/Application Support/Cursor/hooks.json",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "managed",
+          "path": "/etc/cursor/hooks.json",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "managed",
+          "path": "C:\\ProgramData\\Cursor\\hooks.json",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "plugin",
+          "path": "hooks/hooks.json",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://docs.grok.com/build/features/hooks.md",
+        "https://docs.grok.com/build/features/skills-plugins-marketplaces.md",
+        "https://docs.grok.com/build/agents-window/hooks.md",
+        "https://docs.grok.com/build/agents-window/reference/third-party-hooks.md",
+        "https://docs.grok.com/build/agents-window/reference/plugins.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/10-hooks.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/09-plugins.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/18-sandbox.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/26-config-reference.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/custom-hooks.md"
+      ]
+    },
+    "policies": {
+      "status": "supported",
+      "vendor_term": "Permissions; sandbox; managed policy; run modes",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".grok/config.toml",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/config.toml",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "managed",
+          "path": "~/.grok/managed_config.toml",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "managed",
+          "path": "/etc/grok/managed_config.toml",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "managed",
+          "path": "~/.grok/requirements.toml",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "managed",
+          "path": "/etc/grok/requirements.toml",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".grok/sandbox.toml",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/sandbox.toml",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".claude/settings.json",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "project",
+          "path": ".cursor/permissions.json",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "user",
+          "path": "~/.cursor/permissions.json",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "project",
+          "path": ".cursor/sandbox.json",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "user",
+          "path": "~/.cursor/sandbox.json",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "project",
+          "path": ".cursorignore",
+          "surface": "Agents Window"
+        },
+        {
+          "scope": "project",
+          "path": ".cursorindexingignore",
+          "surface": "Agents Window"
+        }
+      ],
+      "doc_urls": [
+        "https://docs.grok.com/build/features/permissions.md",
+        "https://docs.grok.com/build/features/sandbox.md",
+        "https://docs.grok.com/build/settings.md",
+        "https://docs.grok.com/build/enterprise.md",
+        "https://docs.grok.com/build/agents-window/reference/permissions.md",
+        "https://docs.grok.com/build/agents-window/reference/sandbox.md",
+        "https://docs.grok.com/build/agents-window/reference/ignore-file.md",
+        "https://docs.grok.com/build/agents-window/agent/security/run-modes.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/22-permissions-and-safety.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/18-sandbox.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/26-config-reference.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/09-plugins.md"
+      ]
+    },
+    "memory": {
+      "status": "supported",
+      "vendor_term": "Cross-session memory (experimental); memory v2",
+      "locations": [
+        {
+          "scope": "user",
+          "path": "~/.grok/memory/",
+          "surface": "Terminal UI"
+        },
+        {
+          "scope": "user",
+          "path": "~/.grok/memory-v2/",
+          "surface": "Terminal UI"
+        }
+      ],
+      "doc_urls": [
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/13-memory.md",
+        "https://raw.githubusercontent.com/xai-org/grok-build/main/crates/codegen/xai-grok-pager/docs/user-guide/26-config-reference.md",
+        "https://docs.grok.com/build/settings/reference.md",
+        "https://docs.grok.com/build/cli/reference.md",
+        "https://docs.grok.com/build/agents-window/rules.md"
+      ]
+    }
+  },
+  "local_checks": [
+    {
+      "command": "grok inspect",
+      "purpose": "Rules, skills, plugins, hooks, MCP servers and config layers found for this directory",
+      "source": "https://docs.grok.com/build/cli/reference.md"
+    },
+    {
+      "command": "grok inspect --json",
+      "purpose": "The same as JSON. The output includes user configuration, so keep it out of the snapshot",
+      "source": "https://docs.grok.com/build/cli/reference.md"
+    },
+    {
+      "command": "grok mcp list",
+      "purpose": "Configured MCP servers",
+      "source": "https://docs.grok.com/build/features/mcp-servers.md"
+    },
+    {
+      "command": "grok plugin list",
+      "purpose": "Installed plugins",
+      "source": "https://docs.grok.com/build/cli/reference.md"
+    },
+    {
+      "command": "grok plugin marketplace list",
+      "purpose": "Marketplace sources",
+      "source": "https://docs.grok.com/build/cli/reference.md"
+    },
+    {
+      "command": "grok version",
+      "purpose": "Installed version",
+      "source": "https://docs.grok.com/build/cli/reference.md"
+    }
+  ]
+}

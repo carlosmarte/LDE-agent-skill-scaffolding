@@ -1,0 +1,119 @@
+{
+  "derived_from_snapshot": "2026-12-30",
+  "id": "grok-bot",
+  "vendor_name": "xAI",
+  "product": "Grok Bot",
+  "surfaces": [
+    "desktop",
+    "mobile"
+  ],
+  "docs_root": "https://docs.grok.com/grok-bot/overview.md",
+  "doc_urls": [
+    "https://docs.grok.com/grok-bot/overview.md",
+    "https://docs.grok.com/grok-bot/bots.md",
+    "https://docs.grok.com/grok-bot/teams-and-enterprises.md",
+    "https://docs.grok.com/grok-bot/how-grok-bot-works.md",
+    "https://docs.grok.com/grok-bot/security/approvals-and-auto-review.md",
+    "https://docs.grok.com/grok-bot/skills-routines-and-automations.md",
+    "https://docs.grok.com/grok-bot/team-bots.md",
+    "https://docs.grok.com/grok-bot/create-a-team-bot.md",
+    "https://docs.grok.com/grok-bot/chat-and-collaboration.md",
+    "https://docs.grok.com/grok-bot/inference-hooks.md",
+    "https://docs.grok.com/grok-bot/approvals-security-and-privacy.md",
+    "https://docs.grok.com/grok-bot/settings-and-notifications.md",
+    "https://docs.grok.com/grok-bot/mcp.md",
+    "https://docs.grok.com/grok-bot/routine-triggers.md",
+    "https://docs.grok.com/grok-bot/private-networks.md",
+    "https://docs.grok.com/grok-bot/security/bot-computers.md",
+    "https://docs.grok.com/grok-bot/deep-links.md",
+    "https://docs.grok.com/grok-bot/computer-and-apps.md"
+  ],
+  "schema_urls": [],
+  "official_origins": [
+    "docs.grok.com"
+  ],
+  "scaffolding": {
+    "project": [],
+    "user": [],
+    "managed": [
+      "/workspace"
+    ]
+  },
+  "faculties": {
+    "instructions": {
+      "status": "supported",
+      "vendor_term": "Team Rules; Group Rules; lasting rules",
+      "locations": [],
+      "doc_urls": [
+        "https://docs.grok.com/grok-bot/bots.md",
+        "https://docs.grok.com/grok-bot/teams-and-enterprises.md",
+        "https://docs.grok.com/grok-bot/how-grok-bot-works.md",
+        "https://docs.grok.com/grok-bot/security/approvals-and-auto-review.md"
+      ]
+    },
+    "skills": {
+      "status": "supported",
+      "vendor_term": "Skills (private skills, packaged skills, team skills)",
+      "locations": [],
+      "doc_urls": [
+        "https://docs.grok.com/grok-bot/skills-routines-and-automations.md",
+        "https://docs.grok.com/grok-bot/bots.md",
+        "https://docs.grok.com/grok-bot/team-bots.md",
+        "https://docs.grok.com/grok-bot/how-grok-bot-works.md"
+      ]
+    },
+    "commands": {
+      "status": "not_found",
+      "vendor_term": null,
+      "locations": [],
+      "doc_urls": []
+    },
+    "agents": {
+      "status": "supported",
+      "vendor_term": "Bots; Team Bots; Bot templates",
+      "locations": [],
+      "doc_urls": [
+        "https://docs.grok.com/grok-bot/bots.md",
+        "https://docs.grok.com/grok-bot/team-bots.md",
+        "https://docs.grok.com/grok-bot/create-a-team-bot.md",
+        "https://docs.grok.com/grok-bot/how-grok-bot-works.md",
+        "https://docs.grok.com/grok-bot/chat-and-collaboration.md",
+        "https://docs.grok.com/grok-bot/security/approvals-and-auto-review.md"
+      ]
+    },
+    "hooks": {
+      "status": "supported",
+      "vendor_term": "Inference hooks (beta)",
+      "locations": [],
+      "doc_urls": [
+        "https://docs.grok.com/grok-bot/inference-hooks.md",
+        "https://docs.grok.com/grok-bot/teams-and-enterprises.md"
+      ]
+    },
+    "policies": {
+      "status": "supported",
+      "vendor_term": "Auto Review; Custom rules; team Auto-review rules; admin controls",
+      "locations": [],
+      "doc_urls": [
+        "https://docs.grok.com/grok-bot/approvals-security-and-privacy.md",
+        "https://docs.grok.com/grok-bot/security/approvals-and-auto-review.md",
+        "https://docs.grok.com/grok-bot/teams-and-enterprises.md",
+        "https://docs.grok.com/grok-bot/settings-and-notifications.md",
+        "https://docs.grok.com/grok-bot/how-grok-bot-works.md"
+      ]
+    },
+    "memory": {
+      "status": "supported",
+      "vendor_term": "Memory",
+      "locations": [],
+      "doc_urls": [
+        "https://docs.grok.com/grok-bot/bots.md",
+        "https://docs.grok.com/grok-bot/how-grok-bot-works.md",
+        "https://docs.grok.com/grok-bot/team-bots.md",
+        "https://docs.grok.com/grok-bot/create-a-team-bot.md",
+        "https://docs.grok.com/grok-bot/settings-and-notifications.md"
+      ]
+    }
+  },
+  "local_checks": []
+}

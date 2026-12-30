@@ -1,0 +1,334 @@
+{
+  "derived_from_snapshot": "2026-12-30",
+  "id": "muse-code",
+  "vendor_name": "Meta",
+  "product": "Muse Code",
+  "surfaces": [
+    "cli",
+    "ide",
+    "sdk"
+  ],
+  "docs_root": "https://dev.meta.ai/docs/muse-code.md",
+  "doc_urls": [
+    "https://dev.meta.ai/docs/muse-code.md",
+    "https://dev.meta.ai/docs/muse-code/configuration.md",
+    "https://dev.meta.ai/docs/muse-code/permissions.md",
+    "https://dev.meta.ai/docs/muse-code/changelog.md",
+    "https://dev.meta.ai/docs/cookbook/immutable-guardrails.md",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/skills/",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/",
+    "https://dev.meta.ai/docs/muse-code/extending.md",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/manifest/",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/packages-and-capabilities/",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/compatibility/",
+    "https://dev.meta.ai/docs/muse-code/agents.md",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/trust-review-and-scopes/",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/hooks/",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/hook-events/",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/hooks/",
+    "https://dev.meta.ai/docs/cookbook/staged-approvals.md",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/mcp-servers/",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/cli/",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/marketplaces-and-updates/",
+    "https://dev.meta.ai/docs/muse-code/cloud-providers.md",
+    "https://dev.meta.ai/docs/muse-code/cloud-providers/gcp.md",
+    "https://dev.meta.ai/docs/muse-code/workflows.md",
+    "https://dev.meta.ai/docs/muse-code/interactive.md",
+    "https://dev.meta.ai/docs/cookbook/subagent-fanout.md",
+    "https://meta-models.github.io/muse-code-sdk/1.5/guides/editors-acp/"
+  ],
+  "schema_urls": [
+    "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+  ],
+  "official_origins": [
+    "dev.meta.ai",
+    "meta-models.github.io"
+  ],
+  "scaffolding": {
+    "project": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      ".agents/AGENTS.md",
+      ".claude/CLAUDE.md",
+      ".agents/skills/",
+      ".codex/skills/",
+      ".claude/skills/",
+      ".agents/agents/",
+      ".agents/memory/",
+      ".agents/workflows/",
+      ".agents/plans/",
+      ".muse/hooks.json",
+      ".muse/worktrees/",
+      ".mcp.json",
+      "generated_images/"
+    ],
+    "user": [
+      "~/.config/muse/",
+      "~/.config/muse/settings.json",
+      "~/.config/muse/trust.json",
+      "~/.config/muse/skills/",
+      "~/.config/muse/agents/",
+      "~/.agents/skills/",
+      "~/.claude/skills/",
+      "~/.codex/skills/",
+      "~/.claude/CLAUDE.md",
+      "~/.local/share/muse/",
+      "~/.local/share/muse/plugins/"
+    ],
+    "managed": [
+      "<managed_hooks_path>"
+    ]
+  },
+  "faculties": {
+    "instructions": {
+      "status": "supported",
+      "vendor_term": "Project instructions; rules",
+      "locations": [
+        {
+          "scope": "project",
+          "path": "AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": "CLAUDE.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".agents/AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".claude/CLAUDE.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.claude/CLAUDE.md",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://dev.meta.ai/docs/muse-code/configuration.md",
+        "https://dev.meta.ai/docs/muse-code/permissions.md",
+        "https://dev.meta.ai/docs/muse-code/changelog.md",
+        "https://dev.meta.ai/docs/cookbook/immutable-guardrails.md"
+      ]
+    },
+    "skills": {
+      "status": "supported",
+      "vendor_term": "Skills",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/skills/<id>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".codex/skills/<id>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".claude/skills/<id>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.config/muse/skills/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.agents/skills/<id>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.claude/skills/<id>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.codex/skills/<id>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "skills/<id>/SKILL.md",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/skills/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/",
+        "https://dev.meta.ai/docs/muse-code/extending.md",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/manifest/",
+        "https://dev.meta.ai/docs/muse-code/changelog.md"
+      ]
+    },
+    "commands": {
+      "status": "supported",
+      "vendor_term": "Commands (plugin commands)",
+      "locations": [
+        {
+          "scope": "plugin",
+          "path": "commands/<name>.md",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/manifest/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/packages-and-capabilities/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/compatibility/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/skills/"
+      ]
+    },
+    "agents": {
+      "status": "supported",
+      "vendor_term": "Custom agents; subagents",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/agents/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.config/muse/agents/",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "agents/<name>.md",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://dev.meta.ai/docs/muse-code/agents.md",
+        "https://dev.meta.ai/docs/muse-code/extending.md",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/packages-and-capabilities/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/trust-review-and-scopes/",
+        "https://dev.meta.ai/docs/muse-code/changelog.md"
+      ]
+    },
+    "hooks": {
+      "status": "supported",
+      "vendor_term": "Hooks",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".muse/hooks.json",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.config/muse/settings.json",
+          "surface": null
+        },
+        {
+          "scope": "managed",
+          "path": "<managed_hooks_path>",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": ".muse-plugin/plugin.json",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "hooks/hooks.json",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/hooks/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/hook-events/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/manifest/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/hooks/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/compatibility/",
+        "https://dev.meta.ai/docs/muse-code/extending.md",
+        "https://dev.meta.ai/docs/muse-code/changelog.md"
+      ]
+    },
+    "policies": {
+      "status": "supported",
+      "vendor_term": "Permissions and safety: permission profiles, approval modes, sandbox, workspace trust",
+      "locations": [
+        {
+          "scope": "user",
+          "path": "~/.config/muse/settings.json",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.config/muse/trust.json",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://dev.meta.ai/docs/muse-code/permissions.md",
+        "https://dev.meta.ai/docs/muse-code/configuration.md",
+        "https://dev.meta.ai/docs/muse-code/extending.md",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/",
+        "https://dev.meta.ai/docs/cookbook/staged-approvals.md",
+        "https://dev.meta.ai/docs/cookbook/immutable-guardrails.md",
+        "https://dev.meta.ai/docs/muse-code/changelog.md"
+      ]
+    },
+    "memory": {
+      "status": "supported",
+      "vendor_term": "Local memory",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/memory/",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://dev.meta.ai/docs/muse-code/configuration.md",
+        "https://dev.meta.ai/docs/muse-code/extending.md",
+        "https://dev.meta.ai/docs/muse-code/permissions.md",
+        "https://dev.meta.ai/docs/muse-code/changelog.md"
+      ]
+    }
+  },
+  "local_checks": [
+    {
+      "command": "muse --version",
+      "purpose": "Installed version",
+      "source": "https://dev.meta.ai/docs/muse-code.md"
+    },
+    {
+      "command": "muse skills list",
+      "purpose": "Every skill with its scope, state and path, and catalog problems",
+      "source": "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/skills/"
+    },
+    {
+      "command": "muse plugins list",
+      "purpose": "Installed plugins",
+      "source": "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/cli/"
+    },
+    {
+      "command": "muse plugins inspect <id>",
+      "purpose": "One plugin's capabilities and their review status",
+      "source": "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/cli/"
+    },
+    {
+      "command": "muse workflows list",
+      "purpose": "Saved workflows",
+      "source": "https://dev.meta.ai/docs/muse-code/workflows.md"
+    },
+    {
+      "command": "muse config status",
+      "purpose": "The active managed configuration",
+      "source": "https://dev.meta.ai/docs/muse-code/configuration.md"
+    }
+  ]
+}

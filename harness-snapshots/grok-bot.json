@@ -1,0 +1,839 @@
+{
+  "schema_version": 2,
+  "id": "grok-bot",
+  "vendor_name": "xAI",
+  "product": "Grok Bot",
+  "surfaces": [
+    "desktop",
+    "mobile"
+  ],
+  "captured_on": "2026-12-30",
+  "local_versions": {},
+  "docs_root": "https://docs.grok.com/grok-bot/overview.md",
+  "scaffolding": {
+    "project": [],
+    "user": [],
+    "managed": [
+      {
+        "path": "/workspace",
+        "purpose": "Shared workspace on the member's Grok Bot cloud computer, for durable project files. The only file path the docs give; no harness configuration is read from it"
+      }
+    ]
+  },
+  "faculties": {
+    "instructions": {
+      "status": "supported",
+      "vendor_term": "Team Rules; Group Rules; lasting rules",
+      "summary": "No instruction files are documented. A member tells a Bot a lasting rule in chat and the Bot keeps it in its memory. Admins add Team Rules and Group Rules in the dashboard, and every covered Bot follows them.",
+      "locations": [],
+      "formats": [],
+      "invocation": "Always in effect. Rules applied to Grok Bot are always required, so members cannot turn them off.",
+      "precedence": "Group Rules combine with Team Rules. The docs do not say which wins on a conflict.",
+      "sources": [
+        "https://docs.grok.com/grok-bot/bots.md",
+        "https://docs.grok.com/grok-bot/teams-and-enterprises.md",
+        "https://docs.grok.com/grok-bot/how-grok-bot-works.md",
+        "https://docs.grok.com/grok-bot/security/approvals-and-auto-review.md"
+      ],
+      "notes": [
+        "No file path or file format is documented for any scope, and AGENTS.md is not mentioned on the Grok Bot pages read.",
+        "A Team Rule is scoped to Grok Build, Grok Bot, or both, so the same dashboard list serves both products.",
+        "Personal Bots no longer have a description or a Bot settings page. A Team Bot still has a description, which its owner or a Manager edits under About.",
+        "Lasting rules are stored as memory; see the memory faculty."
+      ]
+    },
+    "skills": {
+      "status": "supported",
+      "vendor_term": "Skills (private skills, packaged skills, team skills)",
+      "summary": "A skill is a reusable set of instructions for a task. A member asks a Bot to save one, or demonstrates a browser workflow with Teach a task. Private skills are one library shared by all of a member's Bots.",
+      "locations": [],
+      "formats": [],
+      "invocation": "Ask the Bot for the skill by name. For a published skill, teammates and their Bots use its description to decide when it applies.",
+      "precedence": null,
+      "sources": [
+        "https://docs.grok.com/grok-bot/skills-routines-and-automations.md",
+        "https://docs.grok.com/grok-bot/bots.md",
+        "https://docs.grok.com/grok-bot/team-bots.md",
+        "https://docs.grok.com/grok-bot/how-grok-bot-works.md"
+      ],
+      "notes": [
+        "No folder, SKILL.md layout or frontmatter is documented for Grok Bot skills, so no locations or format are recorded. The only stated requirement is that a skill needs a description before it can be published.",
+        "Skills are installed and enabled per Bot under Connect apps. On a team, a skill can be saved for one Bot only, and is shared with that Bot.",
+        "Skills can also arrive packaged in plugins. The MCP page advises plugin skills in place of MCP prompts, which Grok Bot does not expose.",
+        "Teach a task records up to ten minutes and may be enabled gradually."
+      ]
+    },
+    "commands": {
+      "status": "not_found",
+      "vendor_term": null,
+      "summary": null,
+      "locations": [],
+      "formats": [],
+      "invocation": null,
+      "precedence": null,
+      "sources": [],
+      "notes": [
+        "No user-defined prompt triggered by a slash or a fixed name is documented. The nearest equivalents are asking for a skill by name, and routines, which can be mentioned with @."
+      ]
+    },
+    "agents": {
+      "status": "supported",
+      "vendor_term": "Bots; Team Bots; Bot templates",
+      "summary": "A Bot is a durable AI teammate with a name, a job, its own conversation and its own memory. The primary Bot coordinates the others. Team Bots are shared with a team, and Bot templates give each person a copy.",
+      "locations": [],
+      "formats": [],
+      "invocation": "Message the Bot, mention it with @, or let the primary Bot or a routine hand it work. Bots can also start subagents and Grok Build cloud agents.",
+      "precedence": "A Team Bot cannot be the primary Bot.",
+      "sources": [
+        "https://docs.grok.com/grok-bot/bots.md",
+        "https://docs.grok.com/grok-bot/team-bots.md",
+        "https://docs.grok.com/grok-bot/create-a-team-bot.md",
+        "https://docs.grok.com/grok-bot/how-grok-bot-works.md",
+        "https://docs.grok.com/grok-bot/chat-and-collaboration.md",
+        "https://docs.grok.com/grok-bot/security/approvals-and-auto-review.md"
+      ],
+      "notes": [
+        "Bots are created in the app. No definition file is documented.",
+        "A template exposes the Bot's identity, description, skills and routines. It never includes the computer, logins or conversation history.",
+        "Team Bot roles are Owner, Manager and Collaborator. Team Bots need a Team or Enterprise plan.",
+        "Separate Bots are not a security boundary: all of a member's Bots share one cloud computer. A Team Bot in a shared chat uses one shared computer of its own.",
+        "The background helpers and subagents a Bot starts are not user-configurable in the pages read."
+      ]
+    },
+    "hooks": {
+      "status": "supported",
+      "vendor_term": "Inference hooks (beta)",
+      "summary": "Sends each governed Grok Bot model request, signed, to an HTTPS endpoint the organization runs, and waits for an allow or deny verdict. With Validate Tool Calls on, it also sends the tool calls in each model response before they run.",
+      "locations": [],
+      "formats": [
+        {
+          "file": "inference hook request",
+          "part": "prompt frame (HTTPS POST body)",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "type",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [
+                "prompt",
+                "tool_call"
+              ],
+              "description": "Frame kind."
+            },
+            {
+              "path": "request_id",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Unique ID for the request. Matches webhook-id and the audit log's request_id."
+            },
+            {
+              "path": "tenant_id",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Opaque ID for the team."
+            },
+            {
+              "path": "actor.type",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [
+                "user"
+              ],
+              "description": "Always user."
+            },
+            {
+              "path": "actor.id",
+              "type": "string or null",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Opaque ID for the member who sent the message, or for a team service account. Null for Slack senders who haven't linked a Grok Build account."
+            },
+            {
+              "path": "actor.email_address",
+              "type": "null",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Always null."
+            },
+            {
+              "path": "source.application",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [
+                "grok-bot",
+                "config-test"
+              ],
+              "description": "config-test marks Test Connection and circuit-breaker recovery checks. Treat as an open set."
+            },
+            {
+              "path": "session_id",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Opaque ID for the Bot, shared across its chats and members."
+            },
+            {
+              "path": "model",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Internal model identifier."
+            },
+            {
+              "path": "messages",
+              "type": "array",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The conversation so far in a prompt frame; only the latest assistant message in a tool_call frame."
+            },
+            {
+              "path": "messages[].role",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [
+                "user",
+                "assistant"
+              ],
+              "description": "Tool results sit under user."
+            },
+            {
+              "path": "messages[].content",
+              "type": "array",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Content blocks."
+            },
+            {
+              "path": "messages[].content[].type",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [
+                "text",
+                "tool_use",
+                "tool_result",
+                "attachment"
+              ],
+              "description": "Block kind."
+            },
+            {
+              "path": "messages[].content[].text",
+              "type": "string or null",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Text of a text block, or of an attachment that carries context."
+            },
+            {
+              "path": "messages[].content[].file_name",
+              "type": "string or null",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "attachment blocks."
+            },
+            {
+              "path": "messages[].content[].media_type",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "attachment blocks."
+            },
+            {
+              "path": "messages[].content[].size_bytes",
+              "type": "number",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "attachment blocks."
+            },
+            {
+              "path": "metadata",
+              "type": "object",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Always empty."
+            }
+          ],
+          "example": "{\"type\": \"prompt\", \"request_id\": \"req_6b1f0c2e-4d7a-4f1e-9a53-2c8d7e41b9a0\", \"tenant_id\": \"team_4mQvT8yLcN2pR6\", \"actor\": {\"type\": \"user\", \"id\": \"user_8hJw3KzP5sXq1V7nB2cF9mD4tR\", \"email_address\": null}, \"source\": {\"application\": \"grok-bot\"}, \"session_id\": \"3f2c9a71-58e4-4b0d-9c6a-0d1e7b25a4f8\", \"model\": \"<Cursor model identifier>\", \"messages\": [{\"role\": \"user\", \"content\": [{\"type\": \"text\", \"text\": \"Check the Q3 renewals sheet for accounts at risk and draft a note to the account team.\"}]}], \"metadata\": {}}"
+        },
+        {
+          "file": "inference hook request",
+          "part": "tool_call frame: adds these to the prompt frame envelope",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "messages[].content[].id",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "tool_use block ID. Matches the same call in the prompt frames."
+            },
+            {
+              "path": "messages[].content[].tool_name",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The tool that actually runs, with aliases resolved: bash reads Shell."
+            },
+            {
+              "path": "messages[].content[].input",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The arguments the tool runs with."
+            },
+            {
+              "path": "messages[].content[].tool_info.type",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [
+                "platform",
+                "application",
+                "third_party",
+                "client"
+              ],
+              "description": "Where the tool runs."
+            },
+            {
+              "path": "messages[].content[].tool_info.tool_type",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Carried by platform tools; client tools may carry it."
+            },
+            {
+              "path": "messages[].content[].tool_info.toolset_name",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "The server, for calls to connected apps and MCP servers."
+            },
+            {
+              "path": "messages[].content[].tool_info.origin",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "third_party tools: scheme, host and port, when known."
+            },
+            {
+              "path": "messages[].content[].tool_info.verified_origin",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "True only when the service connected itself."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "inference hook request",
+          "part": "headers",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "content-type",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [
+                "application/json"
+              ],
+              "description": null
+            },
+            {
+              "path": "user-agent",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [
+                "cursor-inference-hooks/1"
+              ],
+              "description": null
+            },
+            {
+              "path": "accept-encoding",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [
+                "identity"
+              ],
+              "description": null
+            },
+            {
+              "path": "webhook-id",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The frame's request_id."
+            },
+            {
+              "path": "webhook-timestamp",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Unix time in seconds."
+            },
+            {
+              "path": "webhook-signature",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "v1, then the base64 HMAC-SHA256 of {webhook-id}.{webhook-timestamp}.{raw body}, keyed with the base64-decoded part of the secret after whsec_."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "inference hook response",
+          "part": "verdict (HTTP 200 JSON body)",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "action",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [
+                "allow",
+                "deny"
+              ],
+              "description": "Anything else is a failed check."
+            },
+            {
+              "path": "deny_reason",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Shown to the member who sent the message. Truncated to 500 characters."
+            },
+            {
+              "path": "reference_id",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Your identifier for the decision, recorded in the audit log. Up to 50 characters from A-Z, a-z, 0-9 and . _ : / -"
+            }
+          ],
+          "example": "{\"action\": \"deny\", \"deny_reason\": \"This message contains a customer account number. Remove it and try again.\", \"reference_id\": \"policy-7f3c21\"}"
+        },
+        {
+          "file": "Inference Hooks dashboard page",
+          "part": "settings (labels as shown; no file or API schema is documented on this page)",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "Endpoint URL",
+              "type": "URL",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "https on port 443, publicly routable, up to 2,048 characters, no credentials, query string or fragment."
+            },
+            {
+              "path": "Custom Headers",
+              "type": "name and value pairs",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Up to 16. Values are write-only."
+            },
+            {
+              "path": "Enforce Verdicts",
+              "type": "switch",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Turns sending on and off."
+            },
+            {
+              "path": "Validate Tool Calls",
+              "type": "switch",
+              "required": null,
+              "default": "on for new configurations",
+              "values": [],
+              "description": "Sends tool calls before they run. No effect while Enforce Verdicts is off."
+            },
+            {
+              "path": "Mode",
+              "type": "choice",
+              "required": null,
+              "default": "Shadow Mode",
+              "values": [
+                "Shadow Mode",
+                "Allow the Request",
+                "Block the Request"
+              ],
+              "description": "What happens when a check cannot finish. Shadow Mode never blocks."
+            },
+            {
+              "path": "Verdict Timeout (ms)",
+              "type": "number",
+              "required": null,
+              "default": 5000,
+              "values": [],
+              "description": "1 to 10,000."
+            },
+            {
+              "path": "Requests Inspected (%)",
+              "type": "number",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Share of covered requests sent to the endpoint. Sticky per turn."
+            },
+            {
+              "path": "Blocked Message",
+              "type": "string",
+              "required": null,
+              "default": "Your organization's security policy blocked this request.",
+              "values": [],
+              "description": "Up to 500 characters."
+            }
+          ],
+          "example": null
+        }
+      ],
+      "invocation": "Fires on every model call of a turn (prompt frame) and, optionally, before the tool calls in a model response run (tool_call frame).",
+      "precedence": "A Team Bot or room follows its team's hook. A personal Bot follows the team its owner has selected.",
+      "sources": [
+        "https://docs.grok.com/grok-bot/inference-hooks.md",
+        "https://docs.grok.com/grok-bot/teams-and-enterprises.md"
+      ],
+      "notes": [
+        "Beta. Available to all Enterprise teams; a team admin sets it up in the dashboard.",
+        "This is an organization-level HTTP webhook. No member-defined script hook on lifecycle events is documented. Routines, which start a Bot on a schedule or an app event, are listed under other_features.",
+        "Not covered: Grok Bot replies and some internal tools such as memory, Auto Review calls, Grok Build cloud agents, the editor, the CLI and the Agent SDK.",
+        "The tool_call fields come from prose, which gives no types."
+      ]
+    },
+    "policies": {
+      "status": "supported",
+      "vendor_term": "Auto Review; Custom rules; team Auto-review rules; admin controls",
+      "summary": "Auto Review, a second model, checks each risky action and lets it run or asks the member. Plain-language rules adjust it. Admins set team rules, a network policy, a connector policy and capability switches in the dashboard.",
+      "locations": [],
+      "formats": [
+        {
+          "file": "Settings → General → Bot → Custom rules",
+          "part": "one rule (labels as shown in the app)",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "When Grok Bot wants to:",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "One action in plain words, up to 1,000 characters."
+            },
+            {
+              "path": "It should:",
+              "type": "choice",
+              "required": true,
+              "default": null,
+              "values": [
+                "Allow automatically",
+                "Ask first"
+              ],
+              "description": "Up to 20 rules of each kind."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "Settings → Computer → Your computer",
+          "part": "Execution on this computer",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "Execution on this computer",
+              "type": "choice",
+              "required": null,
+              "default": "Ask every time",
+              "values": [
+                "Ask every time",
+                "Always allow",
+                "Never allow"
+              ],
+              "description": "Whether Bots may run commands on the member's own computer. A team cap applies when it is stricter."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "Grok Bot dashboard page",
+          "part": "admin capability settings (labels as shown)",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "Enforce Auto-review",
+              "type": "switch",
+              "required": null,
+              "default": "off",
+              "values": [],
+              "description": "Enterprise. Members cannot turn Auto Review off."
+            },
+            {
+              "path": "Execution on Local Computer",
+              "type": "choice",
+              "required": null,
+              "default": "Always allow",
+              "values": [],
+              "description": "Caps the member setting. Always allow leaves the choice to each member."
+            },
+            {
+              "path": "Cloud Agents",
+              "type": "switch",
+              "required": null,
+              "default": "On",
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "Allow Sudo on Bot Computers",
+              "type": "switch",
+              "required": null,
+              "default": "On",
+              "values": [],
+              "description": "Enterprise."
+            },
+            {
+              "path": "Agent Email",
+              "type": "switch",
+              "required": null,
+              "default": "Off",
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "Page sharing",
+              "type": "choice",
+              "required": null,
+              "default": "Anyone on the team",
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "Template sharing",
+              "type": "choice",
+              "required": null,
+              "default": null,
+              "values": [
+                "Public",
+                "Team only",
+                "Off"
+              ],
+              "description": "Team only or Off on Enterprise; Public on Teams."
+            },
+            {
+              "path": "Team Rules",
+              "type": "instructions",
+              "required": null,
+              "default": "None",
+              "values": [],
+              "description": null
+            }
+          ],
+          "example": null
+        }
+      ],
+      "invocation": "Auto Review is on by default and runs before commands, connector calls, computer use, changes to routines, and starting cloud agents or subagents.",
+      "precedence": "Ask first wins over Allow automatically. Team rules always apply, and personal rules can only make behavior stricter while Enforce Auto-review is on. A group setting can override some team settings.",
+      "sources": [
+        "https://docs.grok.com/grok-bot/approvals-security-and-privacy.md",
+        "https://docs.grok.com/grok-bot/security/approvals-and-auto-review.md",
+        "https://docs.grok.com/grok-bot/teams-and-enterprises.md",
+        "https://docs.grok.com/grok-bot/settings-and-notifications.md",
+        "https://docs.grok.com/grok-bot/how-grok-bot-works.md"
+      ],
+      "notes": [
+        "No policy file is documented. Personal rules are saved to the account, and team settings live in the dashboard or the Admin API.",
+        "The docs spell the feature both Auto Review and Auto-review.",
+        "Page conflict: the approvals page says an Ask first rule always stops a matching action, while the security page says these rules guide the reviewer and are not a hard block.",
+        "In Slack channels and group chats, the security page says nobody can answer an approval and a Team Bot runs without Auto-review unless enforcement is on. The approvals page says the person who asked can answer the card there."
+      ]
+    },
+    "memory": {
+      "status": "supported",
+      "vendor_term": "Memory",
+      "summary": "Each Bot keeps preferences, rules it was asked to follow and a dated log of its work. A few facts about the member, such as name and time zone, are shared by all their Bots.",
+      "locations": [],
+      "formats": [],
+      "invocation": "A Bot decides on its own what to save. Ask it in chat to remember, correct or forget something. Import memory brings context over from another assistant.",
+      "precedence": "Per Bot, with a small set of facts shared across a member's Bots. Team Bot memory applies to everyone, and what a Collaborator teaches it waits for the owner or a Manager to approve.",
+      "sources": [
+        "https://docs.grok.com/grok-bot/bots.md",
+        "https://docs.grok.com/grok-bot/how-grok-bot-works.md",
+        "https://docs.grok.com/grok-bot/team-bots.md",
+        "https://docs.grok.com/grok-bot/create-a-team-bot.md",
+        "https://docs.grok.com/grok-bot/settings-and-notifications.md"
+      ],
+      "notes": [
+        "No storage path or format is documented, and personal Bots have no memory screen. Team Bots have a Knowledge view for reviewing suggestions.",
+        "Resetting a conversation keeps memory. Deleting a Bot deletes its memory.",
+        "Memory writes are not checked by Auto Review or sent as tool_call frames to inference hooks."
+      ]
+    }
+  },
+  "other_features": [
+    "Routines (schedule and event triggers)",
+    "Plugins and connected apps",
+    "Custom MCP servers",
+    "MCP Apps (ui://)",
+    "Team Setup Scripts",
+    "Team Secrets",
+    "Setup files",
+    "Trusted CA certificates",
+    "Network policy",
+    "Connector policy",
+    "Vault and Secure Forms",
+    "Teach a task",
+    "Bot templates",
+    "Pages",
+    "Apps",
+    "Bot email address",
+    "Slack, Microsoft Teams and X Chat",
+    "Deep links",
+    "Admin API",
+    "Action Recording (OpenTelemetry export)"
+  ],
+  "vendor": {
+    "doc_urls": [
+      "https://docs.grok.com/grok-bot/mcp.md",
+      "https://docs.grok.com/grok-bot/routine-triggers.md",
+      "https://docs.grok.com/grok-bot/private-networks.md",
+      "https://docs.grok.com/grok-bot/security/bot-computers.md",
+      "https://docs.grok.com/grok-bot/deep-links.md",
+      "https://docs.grok.com/grok-bot/computer-and-apps.md"
+    ],
+    "formats": [
+      {
+        "file": "Team Setup manifest",
+        "part": "JSON view of the dashboard editor",
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "manifestId",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Manifest ID, for example private-network."
+          },
+          {
+            "path": "entries",
+            "type": "array",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "One or more script entries, run one at a time in order."
+          },
+          {
+            "path": "entries[].id",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Script entry ID."
+          },
+          {
+            "path": "entries[].setup",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Setup Script. 30-minute timeout."
+          },
+          {
+            "path": "entries[].check",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Check Script. If it exits 0, the Setup Script is skipped."
+          }
+        ],
+        "example": "{\"manifestId\": \"private-network\", \"entries\": [{\"id\": \"install-network-client\", \"setup\": \"#!/usr/bin/env bash\\nset -euo pipefail\\n# 1) Install your networking client\", \"check\": \"command -v <your-client>\"}]}"
+      },
+      {
+        "file": "routine webhook",
+        "part": "HTTP POST that starts a routine",
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "Authorization",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Header, Bearer <key>. The key is shown in the routine's Webhook section."
+          },
+          {
+            "path": "JSON body",
+            "type": "JSON",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Received by the Bot with the routine's instruction."
+          }
+        ],
+        "example": null
+      },
+      {
+        "file": "deep link",
+        "part": "grokbot://app/v1/prompt",
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "id",
+            "type": "string",
+            "required": false,
+            "default": "the primary Bot",
+            "values": [],
+            "description": "Bot ID."
+          },
+          {
+            "path": "text",
+            "type": "string",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "Up to 1,000 characters, URL-encoded. Placed in the message box and not sent."
+          }
+        ],
+        "example": "grokbot://app/v1/prompt?id=<bot-id>&text=<message>"
+      }
+    ]
+  }
+}

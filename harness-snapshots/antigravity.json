@@ -1,0 +1,4927 @@
+{
+  "schema_version": 2,
+  "id": "antigravity",
+  "vendor_name": "Google",
+  "product": "Antigravity",
+  "surfaces": [
+    "desktop",
+    "cli",
+    "ide",
+    "web",
+    "mobile",
+    "sdk"
+  ],
+  "captured_on": "2026-12-30",
+  "local_versions": {
+    "desktop": "2.43.1"
+  },
+  "docs_root": "https://antigravity.google/docs/overview/",
+  "scaffolding": {
+    "project": [
+      {
+        "path": "AGENTS.md",
+        "purpose": "Always-on rules; read in the workspace folder and each parent up to the repository root"
+      },
+      {
+        "path": "GEMINI.md",
+        "purpose": "Always-on rules, read like AGENTS.md"
+      },
+      {
+        "path": ".agents/",
+        "purpose": "Workspace customizations; may also hold AGENTS.md and GEMINI.md"
+      },
+      {
+        "path": ".agents/rules/",
+        "purpose": "Rule files with trigger frontmatter"
+      },
+      {
+        "path": ".agents/skills/",
+        "purpose": "Skills"
+      },
+      {
+        "path": ".agents/agents/",
+        "purpose": "Custom agents"
+      },
+      {
+        "path": ".agents/plugins/",
+        "purpose": "Workspace plugins"
+      },
+      {
+        "path": ".agents/hooks.json",
+        "purpose": "Workspace hooks"
+      },
+      {
+        "path": ".agents/mcp_config.json",
+        "purpose": "Workspace MCP servers"
+      },
+      {
+        "path": ".agents/skills.json",
+        "purpose": "Discovery manifest for skills stored elsewhere or nested deeper"
+      },
+      {
+        "path": ".agents/rules.json",
+        "purpose": "Discovery manifest for rules"
+      },
+      {
+        "path": ".agents/agents.json",
+        "purpose": "Discovery manifest for custom agents"
+      },
+      {
+        "path": ".agents/environment.json",
+        "purpose": "Install command and terminals for Remote Agents environments"
+      },
+      {
+        "path": ".agents/workflows/",
+        "purpose": "Legacy Markdown workflows (deprecated)"
+      },
+      {
+        "path": ".gemini/config.json",
+        "purpose": "Repository settings: personal_customization_dir and workspace environment variables"
+      }
+    ],
+    "user": [
+      {
+        "path": "~/.gemini/AGENTS.md",
+        "purpose": "Global always-on rules"
+      },
+      {
+        "path": "~/.gemini/GEMINI.md",
+        "purpose": "Global always-on rules"
+      },
+      {
+        "path": "~/.gemini/config/",
+        "purpose": "Personal customizations shared by the App, CLI and IDE; same layout as .agents/"
+      },
+      {
+        "path": "~/.gemini/config/AGENTS.md",
+        "purpose": "Global always-on rules"
+      },
+      {
+        "path": "~/.gemini/config/GEMINI.md",
+        "purpose": "Global always-on rules"
+      },
+      {
+        "path": "~/.gemini/config/rules/",
+        "purpose": "Global rule files with trigger frontmatter"
+      },
+      {
+        "path": "~/.gemini/config/skills/",
+        "purpose": "Personal skills"
+      },
+      {
+        "path": "~/.gemini/config/agents/",
+        "purpose": "Personal custom agents"
+      },
+      {
+        "path": "~/.gemini/config/plugins/",
+        "purpose": "Installed plugins"
+      },
+      {
+        "path": "~/.gemini/config/hooks.json",
+        "purpose": "Global hooks"
+      },
+      {
+        "path": "~/.gemini/config/mcp_config.json",
+        "purpose": "Global MCP servers"
+      },
+      {
+        "path": "~/.gemini/config/skills.json",
+        "purpose": "Personal discovery manifest for skills"
+      },
+      {
+        "path": "~/.gemini/config/rules.json",
+        "purpose": "Personal discovery manifest for rules"
+      },
+      {
+        "path": "~/.gemini/config/agents.json",
+        "purpose": "Personal discovery manifest for custom agents"
+      },
+      {
+        "path": "~/.gemini/config/config.json",
+        "purpose": "Shared settings, such as plugin and sidecar state and shared permission rules"
+      },
+      {
+        "path": "~/.gemini/config/projects/<project_id>.json",
+        "purpose": "Project definitions"
+      },
+      {
+        "path": "~/.gemini/config/sidecars/",
+        "purpose": "Global sidecars (App only)"
+      },
+      {
+        "path": "~/.gemini/config/global_workflows/",
+        "purpose": "Legacy global workflows (deprecated)"
+      },
+      {
+        "path": "~/.agents/skills/",
+        "purpose": "Cross-tool Agent Skills"
+      },
+      {
+        "path": "~/.gemini/skills/",
+        "purpose": "Shared skills, read by the CLI only"
+      },
+      {
+        "path": "~/.gemini/antigravity-cli/settings.json",
+        "purpose": "CLI settings, including permission rules"
+      },
+      {
+        "path": "~/.gemini/antigravity-cli/keybindings.json",
+        "purpose": "CLI keyboard shortcuts"
+      },
+      {
+        "path": "~/.gemini/antigravity-cli/skills/",
+        "purpose": "Global skills, read by the CLI only"
+      },
+      {
+        "path": "~/.gemini/antigravity-cli/themes/",
+        "purpose": "CLI color themes"
+      },
+      {
+        "path": "~/.gemini/antigravity",
+        "purpose": "App data directory"
+      },
+      {
+        "path": "~/.gemini/antigravity-cli",
+        "purpose": "CLI data directory"
+      },
+      {
+        "path": "~/.gemini/antigravity-ide",
+        "purpose": "IDE data directory"
+      }
+    ],
+    "managed": [
+      {
+        "path": "/Library/Application Support/Antigravity/admin_settings.json",
+        "purpose": "Administrator settings on macOS"
+      },
+      {
+        "path": "/etc/antigravity/admin_settings.json",
+        "purpose": "Administrator settings on Linux"
+      },
+      {
+        "path": "%ProgramData%\\Antigravity\\admin_settings.json",
+        "purpose": "Administrator settings on Windows"
+      }
+    ]
+  },
+  "faculties": {
+    "instructions": {
+      "status": "supported",
+      "vendor_term": "Rules",
+      "summary": "Persistent instructions injected into the agent's context. AGENTS.md and GEMINI.md are always on; files in rules/ activate by trigger.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": "AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": "GEMINI.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".agents/AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".agents/GEMINI.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".agents/rules/*.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/GEMINI.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/GEMINI.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/rules/*.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "rules/AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "rules/GEMINI.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "rules/<rule-name>.md",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "AGENTS.md / GEMINI.md",
+          "part": "YAML frontmatter (optional)",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "description",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Optional frontmatter. Concise summary, used as fallback context if the rule is demoted."
+            },
+            {
+              "path": "summary",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Fallback for description."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "rules/*.md",
+          "part": "YAML frontmatter",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "trigger",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [
+                "model_decision",
+                "always_on",
+                "glob",
+                "manual"
+              ],
+              "description": "When the rule activates."
+            },
+            {
+              "path": "description",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "When the rule applies. Required when trigger is model_decision."
+            },
+            {
+              "path": "globs",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Comma-separated file globs. Required when trigger is glob. The singular glob is also accepted."
+            }
+          ],
+          "example": {
+            "trigger": "glob",
+            "globs": "*.ts, *.tsx",
+            "description": "TypeScript coding conventions and type-safety requirements."
+          }
+        },
+        {
+          "file": "rules.json",
+          "part": null,
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "entries",
+              "type": "array of object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Folders to scan, or single customizations to load."
+            },
+            {
+              "path": "entries[].path",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "A folder scanned one level deep, or the folder or file of one customization."
+            },
+            {
+              "path": "entries[].include_only",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Load only the matching items. Can name nested items."
+            },
+            {
+              "path": "entries[].exclude",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Skip the matching items."
+            },
+            {
+              "path": "inherits",
+              "type": "array of object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Other manifests of the same type to include."
+            },
+            {
+              "path": "inherits[].path",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Path to another manifest."
+            },
+            {
+              "path": "inherits[].include_only",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Load only the matching items. Can name nested items."
+            },
+            {
+              "path": "inherits[].exclude",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Skip the matching items."
+            },
+            {
+              "path": "exclude",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Customizations to hide in every location. Wildcards are not supported."
+            }
+          ],
+          "example": null
+        }
+      ],
+      "invocation": "AGENTS.md and GEMINI.md load on every turn. Files in rules/ load by trigger: always_on, model_decision, glob or manual (@-mention).",
+      "precedence": "Cumulative: every rule found is loaded, and none replaces another.",
+      "sources": [
+        "https://antigravity.google/docs/rules.md",
+        "https://antigravity.google/docs/customization-discovery.md",
+        "https://antigravity.google/docs/build-plugins.md"
+      ],
+      "notes": [
+        "Discovery covers the workspace folder and each parent up to the repository root. Subfolders are not searched, and rules/ is scanned one level deep.",
+        "A rules/ file with missing frontmatter or an unrecognized trigger is silently discarded.",
+        "description is required when trigger is model_decision; globs is required when it is glob.",
+        "The CLI does not support @-mentioning manual rules.",
+        "Limits: 24,000 bytes per rule file; 20,000 tokens for all global and always_on rules, after which the largest become pointers.",
+        "Rules can include files with @[label](path).",
+        "The IDE and extensions section lists only ~/.gemini/AGENTS.md, ~/.gemini/GEMINI.md and ~/.gemini/config/rules/*.md as global rules.",
+        "Legacy .agent/rules/ is still read. .agent/, _agents/ and _agent/ are also recognized; .agents/ is recommended."
+      ]
+    },
+    "skills": {
+      "status": "supported",
+      "vendor_term": "Agent skills",
+      "summary": "Folders with a SKILL.md, following the open Agent Skills standard. Name and description are always visible; the body loads on demand.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/skills/<name>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/skills/<skill-folder>/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.agents/skills/<skill-folder>/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/antigravity-cli/skills/",
+          "surface": "cli"
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/skills/",
+          "surface": "cli"
+        },
+        {
+          "scope": "plugin",
+          "path": "skills/<skill-name>/SKILL.md",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "SKILL.md",
+          "part": "YAML frontmatter",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "name",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Unique identifier: lowercase, hyphens for spaces. Defaults to the folder name."
+            },
+            {
+              "path": "description",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "What the skill does and when to use it. Read on every turn."
+            },
+            {
+              "path": "disable-slash-command",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "When true, hides the skill from the / menu and disables /<skill-name>."
+            }
+          ],
+          "example": {
+            "name": "code-review",
+            "description": "Reviews code changes for bugs, style issues, and best practices. Use when reviewing pull requests or checking code quality."
+          }
+        },
+        {
+          "file": "SKILL.md",
+          "part": "YAML frontmatter, in a plugin (build-plugins page)",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "name",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Kebab-case, 1-64 characters. Must match the parent folder name."
+            },
+            {
+              "path": "description",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "What the skill does and when to trigger it, 1-1,024 characters."
+            },
+            {
+              "path": "disable-model-invocation",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "When true, the skill runs only when invoked as /<name>."
+            },
+            {
+              "path": "license",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "License identifier."
+            },
+            {
+              "path": "compatibility",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Environment prerequisites, such as required CLI tools."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "skills.json",
+          "part": null,
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "entries",
+              "type": "array of object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Folders to scan, or single customizations to load."
+            },
+            {
+              "path": "entries[].path",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "A folder scanned one level deep, or the folder or file of one customization."
+            },
+            {
+              "path": "entries[].include_only",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Load only the matching items. Can name nested items."
+            },
+            {
+              "path": "entries[].exclude",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Skip the matching items."
+            },
+            {
+              "path": "inherits",
+              "type": "array of object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Other manifests of the same type to include."
+            },
+            {
+              "path": "inherits[].path",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Path to another manifest."
+            },
+            {
+              "path": "inherits[].include_only",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Load only the matching items. Can name nested items."
+            },
+            {
+              "path": "inherits[].exclude",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Skip the matching items."
+            },
+            {
+              "path": "exclude",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Customizations to hide in every location. Wildcards are not supported."
+            }
+          ],
+          "example": {
+            "entries": [
+              {
+                "path": "tools/agent-skills",
+                "exclude": [
+                  "load-test"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "invocation": "Automatic when the task matches the description, or explicit with /<skill-name>.",
+      "precedence": "Same name: in the CLI, ~/.gemini/antigravity-cli/skills/ and ~/.gemini/skills/ win over everything. Otherwise: personal folder inside the repository, workspace, ~/.gemini/config/, ~/.agents/skills/, built-in.",
+      "sources": [
+        "https://antigravity.google/docs/skills.md",
+        "https://antigravity.google/docs/customization-discovery.md",
+        "https://antigravity.google/docs/build-plugins.md",
+        "https://antigravity.google/docs/slash-commands.md"
+      ],
+      "notes": [
+        "name is optional on the skills page (defaults to the folder name) but required on the build-plugins page.",
+        "disable-model-invocation, license and compatibility appear only on the build-plugins page, for plugin skills; the skills page does not list them.",
+        "customization-discovery says plugin skills are named <plugin>:<skill>; slash-commands says they are invoked as /<skill-name> without the plugin prefix.",
+        "Skill folders sit directly inside skills/, or as skills/<package>/<version>/SKILL.md with a SemVer version.",
+        "The App does not read ~/.gemini/antigravity-cli/skills/ or ~/.gemini/skills/.",
+        "Legacy locations: .agent/skills/ and, in the IDE, ~/.gemini/antigravity/skills/.",
+        "Optional subfolders: references/, scripts/, examples/, resources/.",
+        "Skills, subagents, workflows and MCP tools share a 20,000-token budget; built-in skills do not count."
+      ]
+    },
+    "commands": {
+      "status": "supported",
+      "vendor_term": "Skill slash commands",
+      "summary": "Every skill is also a slash command. The older command format, Markdown workflows, is deprecated in favor of skills.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/skills/<name>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/skills/<skill-folder>/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.agents/skills/<skill-folder>/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/antigravity-cli/skills/",
+          "surface": "cli"
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/skills/",
+          "surface": "cli"
+        },
+        {
+          "scope": "plugin",
+          "path": "skills/<skill-name>/SKILL.md",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "SKILL.md",
+          "part": "YAML frontmatter",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "name",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Unique identifier: lowercase, hyphens for spaces. Defaults to the folder name."
+            },
+            {
+              "path": "description",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "What the skill does and when to use it. Read on every turn."
+            },
+            {
+              "path": "disable-slash-command",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "When true, hides the skill from the / menu and disables /<skill-name>."
+            }
+          ],
+          "example": {
+            "name": "code-review",
+            "description": "Reviews code changes for bugs, style issues, and best practices. Use when reviewing pull requests or checking code quality."
+          }
+        },
+        {
+          "file": "SKILL.md",
+          "part": "YAML frontmatter, in a plugin (build-plugins page)",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "name",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Kebab-case, 1-64 characters. Must match the parent folder name."
+            },
+            {
+              "path": "description",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "What the skill does and when to trigger it, 1-1,024 characters."
+            },
+            {
+              "path": "disable-model-invocation",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "When true, the skill runs only when invoked as /<name>."
+            },
+            {
+              "path": "license",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "License identifier."
+            },
+            {
+              "path": "compatibility",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Environment prerequisites, such as required CLI tools."
+            }
+          ],
+          "example": null
+        }
+      ],
+      "invocation": "/<skill-name> in the prompt box; several leading commands can be chained.",
+      "precedence": "As for skills. Skills cannot override built-in commands, and a skill wins over a legacy workflow with the same name.",
+      "sources": [
+        "https://antigravity.google/docs/slash-commands.md",
+        "https://antigravity.google/docs/skills.md",
+        "https://antigravity.google/docs/customization-discovery.md",
+        "https://antigravity.google/docs/build-plugins.md",
+        "https://antigravity.google/docs/migration/workflows-to-skills.md",
+        "https://antigravity.google/docs/ide/workflows.md"
+      ],
+      "notes": [
+        "Same feature as skills: there is no separate command file type apart from the deprecated workflows.",
+        "disable-slash-command: true hides a skill from the / menu.",
+        "Deprecated workflows still run: .agents/workflows/<name>.md and ~/.gemini/config/global_workflows/<name>.md, invoked as /<workflow-name>, up to 12,000 characters. Skills replace them; /migrate-workflows converts them in the App. The migration command also scans ~/.gemini/config/workflows/.",
+        "Dynamic Workflows (/run-workflow) are a different feature: Python scripts that orchestrate agents."
+      ]
+    },
+    "agents": {
+      "status": "supported",
+      "vendor_term": "Custom subagents (custom agents)",
+      "summary": "Markdown files with YAML frontmatter that define an agent usable as a background subagent, as the main agent, or both.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/agents/<name>.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".agents/agents/<name>/agent.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/agents/<name>.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/agents/<name>/agent.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "agents/<agent-name>.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "agents/<agent-name>/agent.md",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "<name>.md or agent.md",
+          "part": "YAML frontmatter",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "name",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Unique identifier."
+            },
+            {
+              "path": "description",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Used by the planner to decide when to delegate."
+            },
+            {
+              "path": "tools",
+              "type": "string[]",
+              "required": false,
+              "default": [],
+              "values": [],
+              "description": "Tools the subagent may use."
+            },
+            {
+              "path": "excludeDefaultComponents",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "When true, omits the default prompt sections and default tools."
+            },
+            {
+              "path": "mainAgent",
+              "type": "boolean",
+              "required": false,
+              "default": true,
+              "values": [],
+              "description": "Can be selected as the primary agent."
+            },
+            {
+              "path": "subagent",
+              "type": "boolean",
+              "required": false,
+              "default": true,
+              "values": [],
+              "description": "Can be invoked with invoke_subagent."
+            },
+            {
+              "path": "model",
+              "type": "string",
+              "required": false,
+              "default": "inherit",
+              "values": [
+                "inherit",
+                "flash",
+                "pro"
+              ],
+              "description": "Model tier when invoked."
+            },
+            {
+              "path": "commandExecutionPolicy",
+              "type": "string",
+              "required": false,
+              "default": "sandbox",
+              "values": [
+                "off",
+                "auto",
+                "eager",
+                "sandbox"
+              ],
+              "description": "Auto-execution policy for shell commands."
+            },
+            {
+              "path": "mcpServers",
+              "type": "object[]",
+              "required": false,
+              "default": [],
+              "values": [],
+              "description": "MCP servers for this subagent."
+            },
+            {
+              "path": "skills",
+              "type": "string[]",
+              "required": false,
+              "default": [],
+              "values": [],
+              "description": "Paths to customizations the agent depends on, relative to the agent file; // starts at the repository root."
+            },
+            {
+              "path": "plugins",
+              "type": "string[]",
+              "required": false,
+              "default": [],
+              "values": [],
+              "description": "Paths to customizations the agent depends on, relative to the agent file; // starts at the repository root."
+            },
+            {
+              "path": "rules",
+              "type": "string[]",
+              "required": false,
+              "default": [],
+              "values": [],
+              "description": "Paths to customizations the agent depends on, relative to the agent file; // starts at the repository root."
+            },
+            {
+              "path": "agents",
+              "type": "string[]",
+              "required": false,
+              "default": [],
+              "values": [],
+              "description": "Paths to customizations the agent depends on, relative to the agent file; // starts at the repository root."
+            },
+            {
+              "path": "hooks",
+              "type": "string[]",
+              "required": false,
+              "default": [],
+              "values": [],
+              "description": "Paths to customizations the agent depends on, relative to the agent file; // starts at the repository root."
+            }
+          ],
+          "example": {
+            "name": "code-auditor",
+            "description": "Specialized subagent for security audits, static analysis, and code quality reviews.",
+            "tools": [
+              "read_file",
+              "run_command",
+              "send_message"
+            ],
+            "subagent": true,
+            "mainAgent": false,
+            "model": "pro",
+            "commandExecutionPolicy": "sandbox",
+            "skills": [
+              "skills/security-checklist"
+            ]
+          }
+        },
+        {
+          "file": "<name>.md or agent.md",
+          "part": "YAML frontmatter, in a plugin (build-plugins page)",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "name",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Unique kebab-case identifier."
+            },
+            {
+              "path": "description",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "When and why to delegate to this agent."
+            },
+            {
+              "path": "mainAgent",
+              "type": "boolean",
+              "required": false,
+              "default": true,
+              "values": [],
+              "description": "Can be selected as the primary session agent."
+            },
+            {
+              "path": "subagent",
+              "type": "boolean",
+              "required": false,
+              "default": true,
+              "values": [],
+              "description": "Can be spawned with invoke_subagent."
+            },
+            {
+              "path": "model",
+              "type": "string",
+              "required": false,
+              "default": "inherit",
+              "values": [
+                "inherit",
+                "flash_lite",
+                "flash",
+                "pro"
+              ],
+              "description": "Model tier when invoked as a subagent."
+            },
+            {
+              "path": "tools",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Allowlist of built-in tools; send_message is always included. The page gives the default as all tools."
+            },
+            {
+              "path": "commandExecutionPolicy",
+              "type": "string",
+              "required": false,
+              "default": "sandbox",
+              "values": [
+                "off",
+                "auto",
+                "eager",
+                "sandbox"
+              ],
+              "description": "Auto-execution policy for shell commands."
+            },
+            {
+              "path": "skills",
+              "type": "array of string",
+              "required": false,
+              "default": [],
+              "values": [],
+              "description": "Skill paths this agent loads."
+            },
+            {
+              "path": "inheritMcp",
+              "type": "boolean",
+              "required": false,
+              "default": true,
+              "values": [],
+              "description": "Whether the agent inherits workspace MCP servers."
+            },
+            {
+              "path": "inheritCustomizations",
+              "type": "boolean",
+              "required": false,
+              "default": true,
+              "values": [],
+              "description": "Whether the agent inherits skills, rules and hooks."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "agents.json",
+          "part": null,
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "entries",
+              "type": "array of object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Folders to scan, or single customizations to load."
+            },
+            {
+              "path": "entries[].path",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "A folder scanned one level deep, or the folder or file of one customization."
+            },
+            {
+              "path": "entries[].include_only",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Load only the matching items. Can name nested items."
+            },
+            {
+              "path": "entries[].exclude",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Skip the matching items."
+            },
+            {
+              "path": "inherits",
+              "type": "array of object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Other manifests of the same type to include."
+            },
+            {
+              "path": "inherits[].path",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Path to another manifest."
+            },
+            {
+              "path": "inherits[].include_only",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Load only the matching items. Can name nested items."
+            },
+            {
+              "path": "inherits[].exclude",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Skip the matching items."
+            },
+            {
+              "path": "exclude",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Customizations to hide in every location. Wildcards are not supported."
+            }
+          ],
+          "example": null
+        }
+      ],
+      "invocation": "Delegated automatically through invoke_subagent, or selected as the main agent in the App, with /agents, or with agy --agent <name>.",
+      "precedence": "Same name: personal folder inside the repository (personal_customization_dir), then workspace, then ~/.gemini/config/, then built-in.",
+      "sources": [
+        "https://antigravity.google/docs/subagents.md",
+        "https://antigravity.google/docs/customization-discovery.md",
+        "https://antigravity.google/docs/cli/commands/agents.md",
+        "https://antigravity.google/docs/build-plugins.md"
+      ],
+      "notes": [
+        "mainAgent and subagent both default to true.",
+        "model is inherit, flash or pro on the subagents page; build-plugins also lists flash_lite.",
+        "inheritMcp and inheritCustomizations are documented on build-plugins, not on the subagents page.",
+        "The default for tools is [] on the subagents page and all tools on build-plugins.",
+        "Known issue in the docs: an unknown tool name in tools can make the subagent stop responding.",
+        "Built-in subagents: research, browser, image-generator, self. Maximum nesting depth is 10.",
+        "The agent can also define temporary subagents with the define_subagent tool."
+      ]
+    },
+    "hooks": {
+      "status": "supported",
+      "vendor_term": "Hooks",
+      "summary": "Shell commands run at six points in the execution loop. They read JSON on stdin and return JSON on stdout.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/hooks.json",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/hooks.json",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "hooks.json",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "hooks.json",
+          "part": "configuration (native format)",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "<hook-name>",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "A named hook definition. Any number may be present."
+            },
+            {
+              "path": "<hook-name>.enabled",
+              "type": "boolean",
+              "required": false,
+              "default": true,
+              "values": [],
+              "description": "Set to false to disable the hook without removing it."
+            },
+            {
+              "path": "<hook-name>.SessionStart",
+              "type": "array",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Once when a session starts, before the first model call. Handler objects."
+            },
+            {
+              "path": "<hook-name>.SessionStart[].type",
+              "type": "string",
+              "required": false,
+              "default": "command",
+              "values": [
+                "command"
+              ],
+              "description": "Only command is supported."
+            },
+            {
+              "path": "<hook-name>.SessionStart[].command",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Shell command, run through sh on macOS and Linux and cmd.exe on Windows."
+            },
+            {
+              "path": "<hook-name>.SessionStart[].timeout",
+              "type": "integer",
+              "required": false,
+              "default": 30,
+              "values": [],
+              "description": "Timeout in seconds."
+            },
+            {
+              "path": "<hook-name>.PreToolUse",
+              "type": "array",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Before a tool executes. Matcher groups."
+            },
+            {
+              "path": "<hook-name>.PreToolUse[].matcher",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Regular expression on the tool name. \"\" or \"*\" matches all tools."
+            },
+            {
+              "path": "<hook-name>.PreToolUse[].hooks",
+              "type": "array",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Handler objects."
+            },
+            {
+              "path": "<hook-name>.PreToolUse[].hooks[].type",
+              "type": "string",
+              "required": false,
+              "default": "command",
+              "values": [
+                "command"
+              ],
+              "description": "Only command is supported."
+            },
+            {
+              "path": "<hook-name>.PreToolUse[].hooks[].command",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Shell command, run through sh on macOS and Linux and cmd.exe on Windows."
+            },
+            {
+              "path": "<hook-name>.PreToolUse[].hooks[].timeout",
+              "type": "integer",
+              "required": false,
+              "default": 30,
+              "values": [],
+              "description": "Timeout in seconds."
+            },
+            {
+              "path": "<hook-name>.PostToolUse",
+              "type": "array",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "After a tool completes. Matcher groups."
+            },
+            {
+              "path": "<hook-name>.PostToolUse[].matcher",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Regular expression on the tool name. \"\" or \"*\" matches all tools."
+            },
+            {
+              "path": "<hook-name>.PostToolUse[].hooks",
+              "type": "array",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Handler objects."
+            },
+            {
+              "path": "<hook-name>.PostToolUse[].hooks[].type",
+              "type": "string",
+              "required": false,
+              "default": "command",
+              "values": [
+                "command"
+              ],
+              "description": "Only command is supported."
+            },
+            {
+              "path": "<hook-name>.PostToolUse[].hooks[].command",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Shell command, run through sh on macOS and Linux and cmd.exe on Windows."
+            },
+            {
+              "path": "<hook-name>.PostToolUse[].hooks[].timeout",
+              "type": "integer",
+              "required": false,
+              "default": 30,
+              "values": [],
+              "description": "Timeout in seconds."
+            },
+            {
+              "path": "<hook-name>.PreInvocation",
+              "type": "array",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Before each model invocation. Handler objects."
+            },
+            {
+              "path": "<hook-name>.PreInvocation[].type",
+              "type": "string",
+              "required": false,
+              "default": "command",
+              "values": [
+                "command"
+              ],
+              "description": "Only command is supported."
+            },
+            {
+              "path": "<hook-name>.PreInvocation[].command",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Shell command, run through sh on macOS and Linux and cmd.exe on Windows."
+            },
+            {
+              "path": "<hook-name>.PreInvocation[].timeout",
+              "type": "integer",
+              "required": false,
+              "default": 30,
+              "values": [],
+              "description": "Timeout in seconds."
+            },
+            {
+              "path": "<hook-name>.PostInvocation",
+              "type": "array",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Immediately after each model invocation. Handler objects."
+            },
+            {
+              "path": "<hook-name>.PostInvocation[].type",
+              "type": "string",
+              "required": false,
+              "default": "command",
+              "values": [
+                "command"
+              ],
+              "description": "Only command is supported."
+            },
+            {
+              "path": "<hook-name>.PostInvocation[].command",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Shell command, run through sh on macOS and Linux and cmd.exe on Windows."
+            },
+            {
+              "path": "<hook-name>.PostInvocation[].timeout",
+              "type": "integer",
+              "required": false,
+              "default": 30,
+              "values": [],
+              "description": "Timeout in seconds."
+            },
+            {
+              "path": "<hook-name>.Stop",
+              "type": "array",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "When the execution loop terminates. Handler objects."
+            },
+            {
+              "path": "<hook-name>.Stop[].type",
+              "type": "string",
+              "required": false,
+              "default": "command",
+              "values": [
+                "command"
+              ],
+              "description": "Only command is supported."
+            },
+            {
+              "path": "<hook-name>.Stop[].command",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Shell command, run through sh on macOS and Linux and cmd.exe on Windows."
+            },
+            {
+              "path": "<hook-name>.Stop[].timeout",
+              "type": "integer",
+              "required": false,
+              "default": 30,
+              "values": [],
+              "description": "Timeout in seconds."
+            }
+          ],
+          "example": {
+            "my-linter-hook": {
+              "PostToolUse": [
+                {
+                  "matcher": "run_command",
+                  "hooks": [
+                    {
+                      "type": "command",
+                      "command": "./scripts/lint.sh",
+                      "timeout": 10
+                    }
+                  ]
+                }
+              ]
+            },
+            "session-init": {
+              "SessionStart": [
+                {
+                  "type": "command",
+                  "command": "./scripts/init-env.sh"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "file": "hooks.json",
+          "part": "common stdin (sent to every event)",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "conversationId",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "UUID of the active conversation."
+            },
+            {
+              "path": "workspacePaths",
+              "type": "array of strings",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Absolute paths of the mounted workspaces."
+            },
+            {
+              "path": "transcriptPath",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Absolute path to the transcript.jsonl conversation log."
+            },
+            {
+              "path": "artifactDirectoryPath",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Absolute path to the conversation's artifacts."
+            },
+            {
+              "path": "modelName",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Model handling the invocation."
+            },
+            {
+              "path": "lastUserInput",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Most recent user prompt."
+            },
+            {
+              "path": "hookEventName",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The event being run, as written in hooks.json."
+            },
+            {
+              "path": "cwd",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The agent's default working directory for commands. Empty without a workspace."
+            },
+            {
+              "path": "rootConversationId",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "ID of the top-level conversation."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "SessionStart stdout",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "injectSteps",
+              "type": "array of objects",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Steps to inject at session start. Each object uses one of the keys below."
+            },
+            {
+              "path": "injectSteps[].systemMessage",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Out-of-band system instruction for the agent."
+            },
+            {
+              "path": "injectSteps[].systemMessage.systemMessage",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The instruction text."
+            },
+            {
+              "path": "injectSteps[].systemMessage.metadata",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Optional metadata, such as {\"source\": \"policy\"}."
+            },
+            {
+              "path": "injectSteps[].userMessage",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Message from the user."
+            },
+            {
+              "path": "injectSteps[].ephemeralMessage",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Deprecated. Use systemMessage instead."
+            },
+            {
+              "path": "injectSteps[].errorMessage",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Shows an error without sending it to the model."
+            },
+            {
+              "path": "injectSteps[].errorMessage.userMessage",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The error text shown."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "PreToolUse stdin",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "toolCall",
+              "type": "object",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The proposed tool call."
+            },
+            {
+              "path": "toolCall.id",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Tool call ID, matching the one sent to PostToolUse."
+            },
+            {
+              "path": "toolCall.name",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Tool name, such as run_command."
+            },
+            {
+              "path": "toolCall.args",
+              "type": "object",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Arguments passed to the tool."
+            },
+            {
+              "path": "stepIdx",
+              "type": "integer",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "0-based index of the step in the trajectory."
+            }
+          ],
+          "example": {
+            "toolCall": {
+              "id": "toolu_01",
+              "name": "run_command",
+              "args": {
+                "CommandLine": "npm test",
+                "WaitMsBeforeAsync": 5000
+              }
+            },
+            "stepIdx": 19
+          }
+        },
+        {
+          "file": "hooks.json",
+          "part": "PreToolUse stdout",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "decision",
+              "type": "string",
+              "required": false,
+              "default": "allow",
+              "values": [
+                "allow",
+                "auto_approve",
+                "deny",
+                "ask",
+                "force_ask",
+                "deny_unless_prior_grant"
+              ],
+              "description": "How the call is gated. allow passes on to other hooks and normal permission checks; it does not approve."
+            },
+            {
+              "path": "reason",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Explanation shown to the agent or the user."
+            },
+            {
+              "path": "overwrite",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Replacement arguments, shallow-merged into toolCall.args."
+            },
+            {
+              "path": "permissionOverrides",
+              "type": "array of strings",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Resource strings that override default tool permissions."
+            }
+          ],
+          "example": {
+            "decision": "ask",
+            "reason": "Requires confirmation for test execution.",
+            "permissionOverrides": [
+              "command(npm test)"
+            ]
+          }
+        },
+        {
+          "file": "hooks.json",
+          "part": "PostToolUse stdin",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "toolCall",
+              "type": "object",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The executed tool call: id, name and args."
+            },
+            {
+              "path": "stepIdx",
+              "type": "integer",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "0-based index of the completed step."
+            },
+            {
+              "path": "result",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Text output of the tool call."
+            },
+            {
+              "path": "error",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Runtime error message; empty if successful."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "PostToolUse stdout",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "overwriteResult",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Replaces the tool output before the agent sees it. \"\" removes it."
+            }
+          ],
+          "example": {
+            "overwriteResult": "[API token redacted by hook]"
+          }
+        },
+        {
+          "file": "hooks.json",
+          "part": "PreInvocation stdin",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "invocationNum",
+              "type": "integer",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "0-indexed number of the model invocation."
+            },
+            {
+              "path": "initialNumSteps",
+              "type": "integer",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Number of steps in the trajectory."
+            }
+          ],
+          "example": {
+            "invocationNum": 3,
+            "initialNumSteps": 10
+          }
+        },
+        {
+          "file": "hooks.json",
+          "part": "PreInvocation stdout",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "injectSteps",
+              "type": "array of objects",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Steps to inject before calling the model. Each object uses one of the keys below."
+            },
+            {
+              "path": "injectSteps[].systemMessage",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Out-of-band system instruction for the agent."
+            },
+            {
+              "path": "injectSteps[].systemMessage.systemMessage",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The instruction text."
+            },
+            {
+              "path": "injectSteps[].systemMessage.metadata",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Optional metadata, such as {\"source\": \"policy\"}."
+            },
+            {
+              "path": "injectSteps[].userMessage",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Message from the user."
+            },
+            {
+              "path": "injectSteps[].ephemeralMessage",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Deprecated. Use systemMessage instead."
+            },
+            {
+              "path": "injectSteps[].errorMessage",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Shows an error without sending it to the model."
+            },
+            {
+              "path": "injectSteps[].errorMessage.userMessage",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The error text shown."
+            },
+            {
+              "path": "terminationBehavior",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                "terminate",
+                ""
+              ],
+              "description": "terminate stops before the model call; empty proceeds."
+            }
+          ],
+          "example": {
+            "injectSteps": [
+              {
+                "errorMessage": {
+                  "userMessage": "Prompt blocked by policy."
+                }
+              }
+            ],
+            "terminationBehavior": "terminate"
+          }
+        },
+        {
+          "file": "hooks.json",
+          "part": "PostInvocation stdin",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "invocationNum",
+              "type": "integer",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "0-indexed number of the model invocation."
+            },
+            {
+              "path": "initialNumSteps",
+              "type": "integer",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Number of steps in the trajectory."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "PostInvocation stdout",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "injectSteps",
+              "type": "array of objects",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Steps to inject after the invocation. Each object uses one of the keys below."
+            },
+            {
+              "path": "injectSteps[].systemMessage",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Out-of-band system instruction for the agent."
+            },
+            {
+              "path": "injectSteps[].systemMessage.systemMessage",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The instruction text."
+            },
+            {
+              "path": "injectSteps[].systemMessage.metadata",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Optional metadata, such as {\"source\": \"policy\"}."
+            },
+            {
+              "path": "injectSteps[].userMessage",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Message from the user."
+            },
+            {
+              "path": "injectSteps[].ephemeralMessage",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Deprecated. Use systemMessage instead."
+            },
+            {
+              "path": "injectSteps[].errorMessage",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Shows an error without sending it to the model."
+            },
+            {
+              "path": "injectSteps[].errorMessage.userMessage",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The error text shown."
+            },
+            {
+              "path": "terminationBehavior",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                "force_continue",
+                "terminate",
+                ""
+              ],
+              "description": "force_continue keeps the loop running, terminate ends it, empty is the default behavior."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "Stop stdin",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "executionNum",
+              "type": "integer",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Sequence number of the execution attempt."
+            },
+            {
+              "path": "terminationReason",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [
+                "NO_TOOL_CALL",
+                "MAX_INVOCATIONS",
+                "MAX_FORCED_INVOCATIONS",
+                "MAX_TOKEN_BUDGET_EXCEEDED",
+                "ERROR",
+                "USER_CANCELED",
+                "TERMINAL_STEP_TYPE",
+                "TERMINAL_CUSTOM_HOOK",
+                "INJECTED_RESPONSE"
+              ],
+              "description": "Why the loop stopped."
+            },
+            {
+              "path": "error",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Error message if a system error caused termination."
+            },
+            {
+              "path": "fullyIdle",
+              "type": "boolean",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "True when all background commands and tasks have completed."
+            },
+            {
+              "path": "continuationActive",
+              "type": "boolean",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "True when an earlier Stop hook already continued this turn."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "Stop stdout",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "decision",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [
+                "continue"
+              ],
+              "description": "continue re-enters the execution loop. Any other value allows the stop."
+            },
+            {
+              "path": "reason",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Injected as a system message when decision is continue."
+            }
+          ],
+          "example": {
+            "decision": "continue",
+            "reason": "Not done yet"
+          }
+        },
+        {
+          "file": "hooks.json",
+          "part": "configuration (portable Agent Plugins 1.1.0 format, in plugins)",
+          "schema_url": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json",
+          "fields": [
+            {
+              "path": "$schema",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [
+                "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json"
+              ],
+              "description": "Canonical identifier of the hooks configuration schema for the Agent Plugins version targeted by this document."
+            },
+            {
+              "path": "hooks",
+              "type": "object",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "hooks.SessionStart",
+              "type": "array of object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "hooks.SessionStart[].command",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Executable token."
+            },
+            {
+              "path": "hooks.SessionStart[].args",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "hooks.SessionStart[].extensions",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Per-handler extension data keyed by reverse-domain namespace."
+            },
+            {
+              "path": "hooks.UserPromptSubmit",
+              "type": "array of object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "hooks.UserPromptSubmit[].command",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Executable token."
+            },
+            {
+              "path": "hooks.UserPromptSubmit[].args",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "hooks.UserPromptSubmit[].extensions",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Per-handler extension data keyed by reverse-domain namespace."
+            },
+            {
+              "path": "hooks.Stop",
+              "type": "array of object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "hooks.Stop[].command",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Executable token."
+            },
+            {
+              "path": "hooks.Stop[].args",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "hooks.Stop[].extensions",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Per-handler extension data keyed by reverse-domain namespace."
+            },
+            {
+              "path": "hooks.PreToolUse",
+              "type": "array of object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "hooks.PreToolUse[].command",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Executable token."
+            },
+            {
+              "path": "hooks.PreToolUse[].args",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "hooks.PreToolUse[].extensions",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Per-handler extension data keyed by reverse-domain namespace."
+            },
+            {
+              "path": "hooks.PostToolUse",
+              "type": "array of object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "hooks.PostToolUse[].command",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Executable token."
+            },
+            {
+              "path": "hooks.PostToolUse[].args",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "hooks.PostToolUse[].extensions",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Per-handler extension data keyed by reverse-domain namespace."
+            }
+          ],
+          "example": {
+            "$schema": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json",
+            "hooks": {
+              "UserPromptSubmit": [
+                {
+                  "command": "node",
+                  "args": [
+                    "${PLUGIN_ROOT}/scripts/check-prompt.mjs"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "file": "hooks.json",
+          "part": "SessionStart stdin (portable)",
+          "schema_url": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json#/$defs/sessionStartInput",
+          "fields": [
+            {
+              "path": "hook_event_name",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [
+                "SessionStart"
+              ],
+              "description": null
+            },
+            {
+              "path": "session_id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "cwd",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "SessionStart stdout (portable)",
+          "schema_url": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json#/$defs/sessionStartOutput",
+          "fields": [
+            {
+              "path": "additional_context",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "UserPromptSubmit stdin (portable)",
+          "schema_url": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json#/$defs/userPromptSubmitInput",
+          "fields": [
+            {
+              "path": "hook_event_name",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [
+                "UserPromptSubmit"
+              ],
+              "description": null
+            },
+            {
+              "path": "session_id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "cwd",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "prompt",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "UserPromptSubmit stdout (portable)",
+          "schema_url": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json#/$defs/userPromptSubmitOutput",
+          "fields": [
+            {
+              "path": "additional_context",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "decision",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                "deny"
+              ],
+              "description": null
+            },
+            {
+              "path": "reason",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": null
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "PreToolUse stdin (portable)",
+          "schema_url": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json#/$defs/preToolUseInput",
+          "fields": [
+            {
+              "path": "hook_event_name",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [
+                "PreToolUse"
+              ],
+              "description": null
+            },
+            {
+              "path": "session_id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "cwd",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "tool_use_id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "tool_name",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "tool_input",
+              "type": "any",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "tool_profile",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Optional in the specification. Antigravity does not send it."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "PreToolUse stdout (portable)",
+          "schema_url": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json#/$defs/preToolUseOutput",
+          "fields": [
+            {
+              "path": "decision",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [
+                "allow",
+                "deny"
+              ],
+              "description": null
+            },
+            {
+              "path": "reason",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": null
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "PostToolUse stdin (portable)",
+          "schema_url": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json#/$defs/postToolUseInput",
+          "fields": [
+            {
+              "path": "hook_event_name",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [
+                "PostToolUse"
+              ],
+              "description": null
+            },
+            {
+              "path": "session_id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "cwd",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "tool_use_id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "tool_name",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "tool_input",
+              "type": "any",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "tool_result",
+              "type": "any",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "tool_profile",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Optional in the specification. Antigravity does not send it."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "PostToolUse stdout (portable)",
+          "schema_url": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json#/$defs/postToolUseOutput",
+          "fields": [
+            {
+              "path": "additional_context",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "Stop stdin (portable)",
+          "schema_url": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json#/$defs/stopInput",
+          "fields": [
+            {
+              "path": "hook_event_name",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [
+                "Stop"
+              ],
+              "description": null
+            },
+            {
+              "path": "session_id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "cwd",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            },
+            {
+              "path": "continuation_active",
+              "type": "boolean",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hooks.json",
+          "part": "Stop stdout (portable)",
+          "schema_url": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json#/$defs/stopOutput",
+          "fields": [
+            {
+              "path": "decision",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [
+                "continue"
+              ],
+              "description": null
+            },
+            {
+              "path": "reason",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": null
+            }
+          ],
+          "example": null
+        }
+      ],
+      "invocation": "Automatic on the event. PreToolUse and PostToolUse handlers sit in groups with a matcher regex on the tool name.",
+      "precedence": null,
+      "sources": [
+        "https://antigravity.google/docs/hooks.md",
+        "https://antigravity.google/docs/build-plugins.md",
+        "https://antigravity.google/docs/settings.md"
+      ],
+      "notes": [
+        "No JSON Schema is published for the native hooks.json; its fields come from the hooks page. The portable format has one at agent-plugins.org.",
+        "Where the hooks page does not say whether a payload field is always present, required is null.",
+        "type accepts only command. The default timeout is 30 seconds.",
+        "PreToolUse decisions: allow, auto_approve, deny, ask, force_ask, deny_unless_prior_grant. allow is a pass-through, not an approval.",
+        "User and workspace hooks fail open on errors, non-zero exits and timeouts; organization-required PreToolUse hooks fail closed.",
+        "Hooks in ~/.gemini/antigravity-cli/settings.json are never loaded.",
+        "The portable Agent Plugins 1.1.0 format adds UserPromptSubmit and is supported in the App only.",
+        "Relative command paths resolve from the folder that holds hooks.json.",
+        "The App blocks workspace hooks until every project folder is trusted."
+      ]
+    },
+    "policies": {
+      "status": "supported",
+      "vendor_term": "Agent permissions",
+      "summary": "Deny, ask and allow lists of action(target) rules on top of a preset (App) or execution mode (CLI), with a terminal sandbox and administrator settings.",
+      "locations": [
+        {
+          "scope": "user",
+          "path": "~/.gemini/antigravity-cli/settings.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/config.json",
+          "surface": null
+        },
+        {
+          "scope": "managed",
+          "path": "/Library/Application Support/Antigravity/admin_settings.json",
+          "surface": null
+        },
+        {
+          "scope": "managed",
+          "path": "/etc/antigravity/admin_settings.json",
+          "surface": null
+        },
+        {
+          "scope": "managed",
+          "path": "%ProgramData%\\Antigravity\\admin_settings.json",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "~/.gemini/antigravity-cli/settings.json",
+          "part": "permission and safety keys",
+          "schema_url": "https://antigravity.google/schemas/v1/settings.json",
+          "fields": [
+            {
+              "path": "agentMode",
+              "type": "string",
+              "required": false,
+              "default": "auto",
+              "values": [
+                "",
+                "accept-edits",
+                "auto",
+                "plan"
+              ],
+              "description": "Execution mode the CLI starts in: \"\" (default mode, which asks before file edits), \"accept-edits\" (approves workspace file edits automatically), \"auto\" (approves workspace edits, reads files outside the workspace without prompting in CLI 1.5.14+ while outside-workspace writes still prompt, runs commands in the terminal sandbox, and evaluates commands outside the sandbox so safe commands run and irreversible actions prompt; CLI 1.3.5+ on macOS and Linux and 1.4.4+ on Windows, needs the terminal sandbox, and isn't available for business or enterprise accounts), or \"plan\" (researches and plans before making changes)."
+            },
+            {
+              "path": "allowNonWorkspaceAccess",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "Lets the agent read and edit files outside your workspace folders, subject to toolPermission, agentMode, and your permission rules (in \"auto\" mode in CLI 1.5.14+, outside-workspace file reads are already allowed by default while outside-workspace writes still prompt unless this is true or a write_file allow rule matches)."
+            },
+            {
+              "path": "artifactReviewPolicy",
+              "type": "string",
+              "required": false,
+              "default": "asks-for-review",
+              "values": [
+                "asks-for-review",
+                "agent-decides",
+                "always-proceed"
+              ],
+              "description": "Whether the agent waits for your review when it asks for feedback on an artifact, such as an implementation plan: \"asks-for-review\" always waits, \"agent-decides\" currently works the same as \"asks-for-review\", and \"always-proceed\" never waits."
+            },
+            {
+              "path": "enableTerminalSandbox",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "Runs the agent's terminal commands in the terminal sandbox."
+            },
+            {
+              "path": "permissions",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Allow, ask, and deny rules for the agent's tools (the Global scope in /permissions)."
+            },
+            {
+              "path": "permissions.allow",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Actions the agent may take without asking."
+            },
+            {
+              "path": "permissions.ask",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Actions the agent always asks about first."
+            },
+            {
+              "path": "permissions.deny",
+              "type": "array of string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Actions the agent may never take."
+            },
+            {
+              "path": "sandboxProxy",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Sends network traffic from sandboxed terminal commands through your own HTTP proxy instead of the built-in one."
+            },
+            {
+              "path": "sandboxProxy.http",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "HTTP proxy settings. address and certFile go together, and so do username and password; if either pair is incomplete, the CLI ignores sandboxProxy."
+            },
+            {
+              "path": "sandboxProxy.http.address",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "The proxy's host:port."
+            },
+            {
+              "path": "sandboxProxy.http.certFile",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Path to the proxy's CA certificate, which the sandbox trusts."
+            },
+            {
+              "path": "sandboxProxy.http.username",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Proxy user name."
+            },
+            {
+              "path": "sandboxProxy.http.password",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Proxy password."
+            },
+            {
+              "path": "toolPermission",
+              "type": "string",
+              "required": false,
+              "default": "request-review",
+              "values": [
+                "request-review",
+                "proceed-in-sandbox",
+                "always-proceed",
+                "strict"
+              ],
+              "description": "When the agent asks before using a tool: \"request-review\" asks before write, bash, web, and MCP tools unless an allow rule covers them; \"proceed-in-sandbox\" runs terminal commands without asking when the sandbox is on and the command runs inside it (since CLI 1.4.4, it works like \"request-review\" where the sandbox isn't available); \"always-proceed\" runs commands, web requests, and MCP tools without asking unless an ask or deny rule matches; and \"strict\" asks before every tool action, including file reads, even if an allow rule matches."
+            },
+            {
+              "path": "trustedWorkspaces",
+              "type": "array of string",
+              "required": false,
+              "default": [],
+              "values": [],
+              "description": "Folders you chose to trust when the CLI asked."
+            }
+          ],
+          "example": {
+            "permissions": {
+              "allow": [
+                "command(git status)",
+                "read_url(github.com)"
+              ],
+              "ask": [
+                "command(git push)"
+              ],
+              "deny": [
+                "write_file(.env)"
+              ]
+            }
+          }
+        },
+        {
+          "file": "admin_settings.json",
+          "part": null,
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "agentControls",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Permission ceilings."
+            },
+            {
+              "path": "agentControls.permissionPreset",
+              "type": "string",
+              "required": false,
+              "default": "turbo",
+              "values": [
+                "request_review",
+                "default",
+                "turbo"
+              ],
+              "description": "Maximum permission preset for local sessions."
+            },
+            {
+              "path": "agentControls.remotePermissionPreset",
+              "type": "string",
+              "required": false,
+              "default": "turbo",
+              "values": [
+                "request_review",
+                "default",
+                "auto",
+                "turbo"
+              ],
+              "description": "Maximum permission preset for hosted remote agent sessions."
+            },
+            {
+              "path": "browserControls",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Browser agent limits."
+            },
+            {
+              "path": "browserControls.browserEnabled",
+              "type": "boolean",
+              "required": false,
+              "default": true,
+              "values": [],
+              "description": "Whether /browser and browser use are enabled."
+            },
+            {
+              "path": "browserControls.javascriptExecutionPolicy",
+              "type": "string",
+              "required": false,
+              "default": "not_enforced",
+              "values": [
+                "disabled",
+                "request_review",
+                "not_enforced"
+              ],
+              "description": "JavaScript policy for the browser agent."
+            },
+            {
+              "path": "browserControls.actuationAllowedUrls",
+              "type": "array of strings",
+              "required": false,
+              "default": [],
+              "values": [],
+              "description": "URL patterns the browser agent can open. Empty allows all."
+            },
+            {
+              "path": "mcpControls",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "MCP server rules."
+            },
+            {
+              "path": "mcpControls.mcpEnabled",
+              "type": "boolean",
+              "required": false,
+              "default": true,
+              "values": [],
+              "description": "Whether MCP server registration is permitted."
+            },
+            {
+              "path": "mcpControls.mcpAllowlist",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Permitted servers. Unset or empty allows all."
+            },
+            {
+              "path": "mcpControls.mcpAllowlist.mcpServers",
+              "type": "object",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Holds local_servers and remote_servers."
+            },
+            {
+              "path": "mcpControls.mcpAllowlist.mcpServers.local_servers[].id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Unique identifier of the server."
+            },
+            {
+              "path": "mcpControls.mcpAllowlist.mcpServers.local_servers[].command",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Overrides the user's local command."
+            },
+            {
+              "path": "mcpControls.mcpAllowlist.mcpServers.local_servers[].args",
+              "type": "array of strings",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Overrides the user's local arguments."
+            },
+            {
+              "path": "mcpControls.mcpAllowlist.mcpServers.remote_servers[].id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Unique identifier of the server."
+            },
+            {
+              "path": "mcpControls.mcpAllowlist.mcpServers.remote_servers[].url",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Endpoint URL. Required for custom remote servers."
+            },
+            {
+              "path": "pluginControls",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Plugin rules."
+            },
+            {
+              "path": "pluginControls.pluginsDisabled",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "Disables all plugins except built-in ones, and the marketplace."
+            },
+            {
+              "path": "pluginControls.marketplaceDisabled",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "Blocks browsing and installing from the marketplace."
+            },
+            {
+              "path": "featureControls",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Remote and multi-agent feature availability."
+            },
+            {
+              "path": "featureControls.remoteControlEnabled",
+              "type": "boolean",
+              "required": false,
+              "default": true,
+              "values": [],
+              "description": "Whether Remote Control is permitted."
+            },
+            {
+              "path": "featureControls.remoteAgentsEnabled",
+              "type": "boolean",
+              "required": false,
+              "default": true,
+              "values": [],
+              "description": "Whether hosted remote agent sessions are permitted."
+            },
+            {
+              "path": "featureControls.multiagentControls.boostCommandDisabled",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "Disables /boost."
+            },
+            {
+              "path": "featureControls.multiagentControls.teamworkPreviewCommandDisabled",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "Disables /teamwork and /swarm."
+            },
+            {
+              "path": "authControls",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Sign-in locks, enforced before sign-in. Read only from this file."
+            },
+            {
+              "path": "authControls.disableConsumerLogin",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "Removes personal Google Account sign-in."
+            },
+            {
+              "path": "authControls.wifProvider",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Locks sign-in to one Workforce Identity Federation provider."
+            },
+            {
+              "path": "authControls.gcpProjectId",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Locks onboarding to a Google Cloud project. Set with gcpLocation and licenseType."
+            },
+            {
+              "path": "authControls.gcpLocation",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                "global",
+                "us",
+                "eu"
+              ],
+              "description": "Locks the endpoint location."
+            },
+            {
+              "path": "authControls.licenseType",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                "enterprise",
+                "paygo"
+              ],
+              "description": "Locks the billing mode."
+            },
+            {
+              "path": "gateway",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Enterprise gateway routing."
+            },
+            {
+              "path": "gateway.enabled",
+              "type": "boolean",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Sends all inference requests to the gateway."
+            },
+            {
+              "path": "gateway.url",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "HTTPS endpoint of the gateway."
+            },
+            {
+              "path": "gateway.apiKey",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "API key issued by the gateway."
+            },
+            {
+              "path": "gateway.wireProtocol",
+              "type": "string",
+              "required": false,
+              "default": "genai",
+              "values": [
+                "genai",
+                "openai"
+              ],
+              "description": "API wire protocol."
+            },
+            {
+              "path": "gateway.customHeaders",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "HTTP headers added to each request."
+            },
+            {
+              "path": "gateway.clientCertPath",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "PEM client certificate for mTLS. Set with clientKeyPath."
+            },
+            {
+              "path": "gateway.clientKeyPath",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "PEM private key for mTLS."
+            },
+            {
+              "path": "gateway.routeWebFetch",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "Sends web fetches through the forward proxy instead of directly."
+            },
+            {
+              "path": "models",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Approved models."
+            },
+            {
+              "path": "models.list",
+              "type": "array of objects",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Models developers can select. Entries also accept optional display and capability fields."
+            },
+            {
+              "path": "models.list[].modelId",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Model name the gateway accepts."
+            },
+            {
+              "path": "models.listSource",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "URL that returns the approved model catalog, instead of list."
+            },
+            {
+              "path": "models.defaultModelId",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Default model."
+            },
+            {
+              "path": "models.tiers",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Lists of model IDs per capability tier: flashLite, flash and pro."
+            },
+            {
+              "path": "caCertPath",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Absolute path to a PEM corporate root CA bundle."
+            },
+            {
+              "path": "proxy",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Forward proxy for outbound connections."
+            },
+            {
+              "path": "proxy.address",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Proxy URL: http, https or socks5."
+            }
+          ],
+          "example": {
+            "agentControls": {
+              "permissionPreset": "default"
+            },
+            "mcpControls": {
+              "mcpEnabled": true
+            },
+            "pluginControls": {
+              "pluginsDisabled": false,
+              "marketplaceDisabled": true
+            }
+          }
+        }
+      ],
+      "invocation": "Evaluated on each sensitive tool call. Managed in Settings > Permissions (App), or /permissions and settings.json (CLI).",
+      "precedence": "Deny > Ask > Allow, and explicit rules win over the preset or mode. Administrator presets are a ceiling. Cloud administrator policy replaces the governance sections of admin_settings.json.",
+      "sources": [
+        "https://antigravity.google/docs/permissions.md",
+        "https://antigravity.google/docs/cli/commands/permissions.md",
+        "https://antigravity.google/docs/cli/reference.md",
+        "https://antigravity.google/docs/cli/modes.md",
+        "https://antigravity.google/docs/workspace-trust.md",
+        "https://antigravity.google/docs/changelog.md",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools/configure-mdm",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools/restrict-account-and-project-access",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools/deploy-enterprise-gateway",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings"
+      ],
+      "notes": [
+        "The App and CLI store rules separately. The App's rules are edited in its settings screen; the docs give no file path for them.",
+        "Actions: read_file, write_file, read_url, execute_url, command, mcp; download_url (App) and unsandboxed (business and enterprise accounts, and earlier versions).",
+        "/permissions has Project, Shared and Global scopes. Global is the CLI settings.json. Only the changelog ties Shared rules to ~/.gemini/config/config.json, and no file is documented for Project rules.",
+        "The cli/modes page mentions a project configuration file for agentMode but gives no path; no committed project settings or permissions file is documented.",
+        "App presets: Request Review (default), Auto, Turbo. CLI agentMode: default, accept-edits, auto, plan.",
+        "admin_settings.json is read at startup, and an invalid governance policy blocks sign-in. Full enforcement needs CLI 1.5.30 or later.",
+        "Workspace trust in the App blocks repository MCP servers, hooks, custom agents and Python workflows until trusted; rules and skills still load. The CLI has a separate startup trust prompt."
+      ]
+    },
+    "memory": {
+      "status": "unsupported",
+      "vendor_term": null,
+      "summary": "No automatic memory: the docs say Antigravity does not silently save memories across conversations.",
+      "locations": [],
+      "formats": [],
+      "invocation": null,
+      "precedence": null,
+      "sources": [
+        "https://antigravity.google/docs/migration/jules.md",
+        "https://antigravity.google/docs/commands/learn.md",
+        "https://antigravity.google/docs/migration/claude-code.md"
+      ],
+      "notes": [
+        "Partial equivalent: /learn proposes edits to rules or skills from the session, and writes them only after approval.",
+        "The permissions, settings and cli/commands/context pages mention knowledge items or Knowledge files without defining them. No page documents them as a feature.",
+        "Claude Code auto memory is not imported on migration."
+      ]
+    }
+  },
+  "other_features": [
+    "MCP servers",
+    "MCP Apps",
+    "Plugins",
+    "Marketplace",
+    "Discovery manifests",
+    "Dynamic Workflows",
+    "Sidecars",
+    "Automations",
+    "Remote Agents environments",
+    "Custom themes",
+    "Keybindings",
+    "Status line and title scripts",
+    "Agent Client Protocol (ACP)",
+    "Python SDK"
+  ],
+  "vendor": {
+    "formats": [
+      {
+        "file": "~/.gemini/antigravity-cli/settings.json",
+        "part": "all keys",
+        "schema_url": "https://antigravity.google/schemas/v1/settings.json",
+        "fields": [
+          {
+            "path": "$schema",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "URL of this schema, for editor autocomplete and validation."
+          },
+          {
+            "path": "agentMode",
+            "type": "string",
+            "required": false,
+            "default": "auto",
+            "values": [
+              "",
+              "accept-edits",
+              "auto",
+              "plan"
+            ],
+            "description": "Execution mode the CLI starts in: \"\" (default mode, which asks before file edits), \"accept-edits\" (approves workspace file edits automatically), \"auto\" (approves workspace edits, reads files outside the workspace without prompting in CLI 1.5.14+ while outside-workspace writes still prompt, runs commands in the terminal sandbox, and evaluates commands outside the sandbox so safe commands run and irreversible actions prompt; CLI 1.3.5+ on macOS and Linux and 1.4.4+ on Windows, needs the terminal sandbox, and isn't available for business or enterprise accounts), or \"plan\" (researches and plans before making changes)."
+          },
+          {
+            "path": "agentViewOnStart",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "Opens bare interactive CLI sessions in Agent View by default without passing the agentview subcommand (CLI 1.6.0+)."
+          },
+          {
+            "path": "allowNonWorkspaceAccess",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "Lets the agent read and edit files outside your workspace folders, subject to toolPermission, agentMode, and your permission rules (in \"auto\" mode in CLI 1.5.14+, outside-workspace file reads are already allowed by default while outside-workspace writes still prompt unless this is true or a write_file allow rule matches)."
+          },
+          {
+            "path": "altScreenMode",
+            "type": "string",
+            "required": false,
+            "default": "default",
+            "values": [
+              "default",
+              "always",
+              "never"
+            ],
+            "description": "How the TUI uses the terminal: \"default\" renders the conversation inline and opens full-screen views in the alternate screen, \"always\" runs the whole TUI in the alternate screen, and \"never\" never uses the alternate screen."
+          },
+          {
+            "path": "artifactReviewPolicy",
+            "type": "string",
+            "required": false,
+            "default": "asks-for-review",
+            "values": [
+              "asks-for-review",
+              "agent-decides",
+              "always-proceed"
+            ],
+            "description": "Whether the agent waits for your review when it asks for feedback on an artifact, such as an implementation plan: \"asks-for-review\" always waits, \"agent-decides\" currently works the same as \"asks-for-review\", and \"always-proceed\" never waits."
+          },
+          {
+            "path": "clearScrollbackOnResize",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": "In inline rendering, clears the terminal scrollback when the CLI redraws the conversation, such as after you resize the window."
+          },
+          {
+            "path": "colorScheme",
+            "type": "string",
+            "required": false,
+            "default": "terminal",
+            "values": [
+              "terminal",
+              "light",
+              "solarized light",
+              "colorblind-friendly light",
+              "dark",
+              "solarized dark",
+              "colorblind-friendly dark",
+              "tokyo night",
+              "adaptive"
+            ],
+            "description": "Color theme: a built-in scheme, \"terminal\" (uses your terminal's colors), \"adaptive\" (switches between lightColorScheme and darkColorScheme when your terminal's background changes), or the name of a custom theme in ~/.gemini/antigravity-cli/themes/."
+          },
+          {
+            "path": "copyOnSelect",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": "In alt-screen mode, copies text to the clipboard when you release a mouse selection."
+          },
+          {
+            "path": "customModelsConfig",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Extra models for /model when you use a Gemini API key."
+          },
+          {
+            "path": "customModelsConfig.customModels",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Custom models by key."
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.modelName",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Required."
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.label",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Name shown in /model."
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.maxTokens",
+            "type": "integer",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Context window size in tokens, including the response."
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.modelFeatures",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Capabilities of the model."
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.modelFeatures.supportsImages",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.modelFeatures.supportsVideo",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.modelFeatures.supportsPdf",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.modelFeatures.supportsAudio",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.modelFeatures.supportsToolCalls",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.modelFeatures.supportsThinking",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.modelFeatures.zeroShotCapable",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.toolFormatterType",
+            "type": "string",
+            "required": false,
+            "default": "TOOL_FORMATTER_TYPE_XML",
+            "values": [
+              "TOOL_FORMATTER_TYPE_XML",
+              "TOOL_FORMATTER_TYPE_NONE",
+              "TOOL_FORMATTER_TYPE_HERMES",
+              "TOOL_FORMATTER_TYPE_LLAMA_3",
+              "TOOL_FORMATTER_TYPE_CHAT_TRANSCRIPT",
+              "TOOL_FORMATTER_TYPE_UNSPECIFIED"
+            ],
+            "description": "How tools are presented to the model."
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.apiProvider",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Optional."
+          },
+          {
+            "path": "customModelsConfig.customModels.<key>.modelId",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Not used."
+          },
+          {
+            "path": "darkColorScheme",
+            "type": "string",
+            "required": false,
+            "default": "dark",
+            "values": [
+              "terminal",
+              "dark",
+              "solarized dark",
+              "colorblind-friendly dark",
+              "tokyo night"
+            ],
+            "description": "The color scheme (built-in or custom dark theme) that colorScheme \"adaptive\" uses on a dark terminal background."
+          },
+          {
+            "path": "disableSlashCommands",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "In headless mode (-p), sends prompts that start with / to the model as typed instead of running slash commands or skills."
+          },
+          {
+            "path": "editor",
+            "type": "string",
+            "required": false,
+            "default": "auto",
+            "values": [],
+            "description": "External editor for opening artifacts and files and for composing prompts (Ctrl+G)."
+          },
+          {
+            "path": "editorMode",
+            "type": "string",
+            "required": false,
+            "default": "default",
+            "values": [
+              "default",
+              "vim"
+            ],
+            "description": "Editing model for the prompt: \"default\" or \"vim\" (modal editing)."
+          },
+          {
+            "path": "enableTelemetry",
+            "type": "any",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Not read from settings.json."
+          },
+          {
+            "path": "enableTerminalSandbox",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "Runs the agent's terminal commands in the terminal sandbox."
+          },
+          {
+            "path": "gcp",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Saved by the \"Use a Google Cloud project\" sign-in option, which uses it to fill in the next sign-in."
+          },
+          {
+            "path": "gcp.project",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Google Cloud project ID."
+          },
+          {
+            "path": "gcp.location",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [
+              "global",
+              "us",
+              "eu"
+            ],
+            "description": "Location chosen at sign-in."
+          },
+          {
+            "path": "hideActiveItems",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "Hides the list of active subagents and background tasks below the prompt box."
+          },
+          {
+            "path": "historySize",
+            "type": "integer",
+            "required": false,
+            "default": 2000,
+            "values": [],
+            "description": "Number of prompt history entries kept on disk."
+          },
+          {
+            "path": "hooks",
+            "type": "any",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Not read from settings.json."
+          },
+          {
+            "path": "lightColorScheme",
+            "type": "string",
+            "required": false,
+            "default": "light",
+            "values": [
+              "terminal",
+              "light",
+              "solarized light",
+              "colorblind-friendly light"
+            ],
+            "description": "The color scheme (built-in or custom light theme) that colorScheme \"adaptive\" uses on a light terminal background."
+          },
+          {
+            "path": "live",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Legacy name for voice."
+          },
+          {
+            "path": "live.voiceMode",
+            "type": "string",
+            "required": false,
+            "default": "auto",
+            "values": [
+              "auto",
+              "live",
+              "dictation"
+            ],
+            "description": "Mode started by a bare /voice command: \"auto\" starts live voice mode when available and falls back to dictation, \"live\" starts live voice mode, and \"dictation\" starts dictation."
+          },
+          {
+            "path": "live.voice",
+            "type": "string",
+            "required": false,
+            "default": "",
+            "values": [],
+            "description": "Spoken voice name for live voice mode (default \"Fola\" when unset, or the voice shared with Antigravity App)."
+          },
+          {
+            "path": "live.fullDuplex",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "Leaves the microphone open while the agent speaks."
+          },
+          {
+            "path": "live.volume",
+            "type": "integer",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Voice output volume percentage from 0 (silent) to 100."
+          },
+          {
+            "path": "live.playbackSpeed",
+            "type": "number",
+            "required": false,
+            "default": 0,
+            "values": [],
+            "description": "Voice playback speed multiplier."
+          },
+          {
+            "path": "model",
+            "type": "string",
+            "required": false,
+            "default": "",
+            "values": [],
+            "description": "The model chosen with /model, saved by its label."
+          },
+          {
+            "path": "modelProvider",
+            "type": "string",
+            "required": false,
+            "default": "",
+            "values": [
+              "",
+              "gemini"
+            ],
+            "description": "Set to \"gemini\" to send model requests directly to the Gemini API with the key in GEMINI_API_KEY."
+          },
+          {
+            "path": "notifications",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "Rings the terminal bell and shows a desktop notification when the agent needs your approval or an answer, or finishes its turn."
+          },
+          {
+            "path": "orchestrator",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Models that Orchestrator mode plans and executes with."
+          },
+          {
+            "path": "orchestrator.planner",
+            "type": "string",
+            "required": false,
+            "default": "",
+            "values": [],
+            "description": "Model label or ID used for the Orchestrator planner role."
+          },
+          {
+            "path": "orchestrator.executor",
+            "type": "string",
+            "required": false,
+            "default": "",
+            "values": [],
+            "description": "Model label or ID used for the Orchestrator executor role."
+          },
+          {
+            "path": "permissions",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Allow, ask, and deny rules for the agent's tools (the Global scope in /permissions)."
+          },
+          {
+            "path": "permissions.allow",
+            "type": "array of string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Actions the agent may take without asking."
+          },
+          {
+            "path": "permissions.ask",
+            "type": "array of string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Actions the agent always asks about first."
+          },
+          {
+            "path": "permissions.deny",
+            "type": "array of string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Actions the agent may never take."
+          },
+          {
+            "path": "pickerGrouping",
+            "type": "string",
+            "required": false,
+            "default": "none",
+            "values": [
+              "none",
+              "grouped"
+            ],
+            "description": "How the /resume picker lists conversations: \"none\" (one list, most recent first) or \"grouped\" (grouped by workspace)."
+          },
+          {
+            "path": "queuedMessages",
+            "type": "string",
+            "required": false,
+            "default": "queue",
+            "values": [
+              "queue",
+              "send-immediately"
+            ],
+            "description": "What happens to a message you send while the agent is working: \"queue\" holds it until the current turn ends, and \"send-immediately\" interrupts the agent and sends it right away."
+          },
+          {
+            "path": "runningLightSpeed",
+            "type": "string",
+            "required": false,
+            "default": "medium",
+            "values": [
+              "fast",
+              "medium",
+              "slow",
+              "off"
+            ],
+            "description": "Speed of the progress indicator animation."
+          },
+          {
+            "path": "sandboxProxy",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Sends network traffic from sandboxed terminal commands through your own HTTP proxy instead of the built-in one."
+          },
+          {
+            "path": "sandboxProxy.http",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "HTTP proxy settings. address and certFile go together, and so do username and password; if either pair is incomplete, the CLI ignores sandboxProxy."
+          },
+          {
+            "path": "sandboxProxy.http.address",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "The proxy's host:port."
+          },
+          {
+            "path": "sandboxProxy.http.certFile",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Path to the proxy's CA certificate, which the sandbox trusts."
+          },
+          {
+            "path": "sandboxProxy.http.username",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Proxy user name."
+          },
+          {
+            "path": "sandboxProxy.http.password",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Proxy password."
+          },
+          {
+            "path": "sharedServer",
+            "type": "string",
+            "required": false,
+            "default": "off",
+            "values": [
+              "off",
+              "attach",
+              "auto-start"
+            ],
+            "description": "Controls whether local interactive CLI sessions attach to or start the shared local CLI server by default (CLI 1.6.0+): \"off\" keeps regular sessions standalone unless --server or Agent View startup is used, \"attach\" attaches when a shared CLI server is already running and otherwise stays standalone, and \"auto-start\" attaches to a running server or starts one in the background when inactive (falling back to standalone on error)."
+          },
+          {
+            "path": "showFeedbackSurvey",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": "Shows a brief feedback survey from time to time after a task finishes."
+          },
+          {
+            "path": "showThinking",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "Streams the model's full thinking in the transcript while it thinks and keeps it expanded when done."
+          },
+          {
+            "path": "showTips",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": "Shows usage tips while the agent is generating a response."
+          },
+          {
+            "path": "statusLine",
+            "type": "object or boolean",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Runs your own script to draw the status line below the prompt box."
+          },
+          {
+            "path": "statusLine.type",
+            "type": "string",
+            "required": false,
+            "default": "command",
+            "values": [
+              "command"
+            ],
+            "description": "Optional."
+          },
+          {
+            "path": "statusLine.command",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Shell command to run, through sh -c (cmd /c on Windows)."
+          },
+          {
+            "path": "statusLine.padding",
+            "type": "integer",
+            "required": false,
+            "default": 0,
+            "values": [],
+            "description": "Number of blank lines above the status line."
+          },
+          {
+            "path": "statusLine.enabled",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": "Set to false to stop running command and show the built-in status line instead."
+          },
+          {
+            "path": "statusLine.stack_with_default",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "When true, shows your status line below the built-in one instead of replacing it."
+          },
+          {
+            "path": "title",
+            "type": "object or boolean",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Runs your own script to set the terminal window title."
+          },
+          {
+            "path": "title.type",
+            "type": "string",
+            "required": false,
+            "default": "command",
+            "values": [
+              "command"
+            ],
+            "description": "Optional."
+          },
+          {
+            "path": "title.command",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Shell command to run, through sh -c (cmd /c on Windows)."
+          },
+          {
+            "path": "title.enabled",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": "Set to false to stop updating the title."
+          },
+          {
+            "path": "toolPermission",
+            "type": "string",
+            "required": false,
+            "default": "request-review",
+            "values": [
+              "request-review",
+              "proceed-in-sandbox",
+              "always-proceed",
+              "strict"
+            ],
+            "description": "When the agent asks before using a tool: \"request-review\" asks before write, bash, web, and MCP tools unless an allow rule covers them; \"proceed-in-sandbox\" runs terminal commands without asking when the sandbox is on and the command runs inside it (since CLI 1.4.4, it works like \"request-review\" where the sandbox isn't available); \"always-proceed\" runs commands, web requests, and MCP tools without asking unless an ask or deny rule matches; and \"strict\" asks before every tool action, including file reads, even if an allow rule matches."
+          },
+          {
+            "path": "trustedWorkspaces",
+            "type": "array of string",
+            "required": false,
+            "default": [],
+            "values": [],
+            "description": "Folders you chose to trust when the CLI asked."
+          },
+          {
+            "path": "usageIndicators",
+            "type": "array of string",
+            "required": false,
+            "default": [],
+            "values": [
+              "context",
+              "quota",
+              "reset"
+            ],
+            "description": "Opt-in live usage indicators around the prompt: \"context\" shows conversation context window usage as a rounded percentage aligned with the auto-compaction ceiling (for example, ctx 42%) on the bottom prompt divider, \"quota\" shows the active model's remaining quota bar and percentage in the built-in status line, and \"reset\" shows time until the active model's quota resets in the built-in status line."
+          },
+          {
+            "path": "useG1Credits",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "Uses your AI credits for model requests after your plan's quota runs out."
+          },
+          {
+            "path": "useTerminalCursor",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "Uses your terminal's own cursor shape instead of a block cursor."
+          },
+          {
+            "path": "verbosity",
+            "type": "string",
+            "required": false,
+            "default": "medium",
+            "values": [
+              "high",
+              "medium",
+              "low"
+            ],
+            "description": "How much of the agent's work the conversation shows: \"high\" shows every tool call, command, and thought in full; \"medium\" groups related tool calls and thoughts into summaries while keeping commands and responses visible; and \"low\" shows only responses and collapses tool activity into a token usage summary."
+          },
+          {
+            "path": "vimInsertFirst",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "When editorMode is \"vim\", starts the prompt in Insert mode and makes a bare Enter submit."
+          },
+          {
+            "path": "voice",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Voice mode preferences kept across sessions for /voice."
+          },
+          {
+            "path": "voice.voiceMode",
+            "type": "string",
+            "required": false,
+            "default": "auto",
+            "values": [
+              "auto",
+              "live",
+              "dictation"
+            ],
+            "description": "Mode started by a bare /voice command: \"auto\" starts live voice mode when available and falls back to dictation, \"live\" starts live voice mode, and \"dictation\" starts dictation."
+          },
+          {
+            "path": "voice.voice",
+            "type": "string",
+            "required": false,
+            "default": "",
+            "values": [],
+            "description": "Spoken voice name for live voice mode (default \"Fola\" when unset, or the voice shared with Antigravity App)."
+          },
+          {
+            "path": "voice.fullDuplex",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "Leaves the microphone open while the agent speaks."
+          },
+          {
+            "path": "voice.volume",
+            "type": "integer",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Voice output volume percentage from 0 (silent) to 100."
+          },
+          {
+            "path": "voice.playbackSpeed",
+            "type": "number",
+            "required": false,
+            "default": 0,
+            "values": [],
+            "description": "Voice playback speed multiplier."
+          }
+        ],
+        "example": null
+      },
+      {
+        "file": "plugin.json",
+        "part": null,
+        "schema_url": "https://antigravity.google/schemas/v1/plugin.json",
+        "fields": [
+          {
+            "path": "$schema",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "URL of this schema, for editor autocomplete and validation."
+          },
+          {
+            "path": "name",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Machine name of the plugin: letters, digits, hyphens, and underscores. `agy plugin install` requires it."
+          },
+          {
+            "path": "displayName",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Name shown in the plugin list instead of name."
+          },
+          {
+            "path": "display_name",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Alias of displayName. displayName wins when both are set."
+          },
+          {
+            "path": "description",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Short description shown in the plugin list."
+          },
+          {
+            "path": "version",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Version shown with the plugin."
+          },
+          {
+            "path": "disabled",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "Whether the plugin starts disabled."
+          },
+          {
+            "path": "logo",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Plugin icon: a relative path to a .png, .svg, .jpg, .jpeg, or .webp file inside the plugin, or an https URL on google.com, gstatic.com, or googleusercontent.com."
+          },
+          {
+            "path": "suggestedPrompts",
+            "type": "array of string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Up to three example prompts for the plugin."
+          },
+          {
+            "path": "suggested_prompts",
+            "type": "array of string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Alias of suggestedPrompts, used only when suggestedPrompts is empty."
+          },
+          {
+            "path": "skills",
+            "type": "string or array of string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Extra skill folders, relative to the plugin root, loaded in addition to skills/."
+          },
+          {
+            "path": "author",
+            "type": "string or object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Plugin author."
+          },
+          {
+            "path": "author.name",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "author.email",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "author.url",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "homepage",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Homepage or documentation URL."
+          },
+          {
+            "path": "repository",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Source repository URL."
+          },
+          {
+            "path": "license",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "License, for example Apache-2.0."
+          },
+          {
+            "path": "keywords",
+            "type": "array of string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Search keywords."
+          },
+          {
+            "path": "extensions",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Client-specific settings, keyed by namespace."
+          },
+          {
+            "path": "source",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Set by older plugin imports."
+          },
+          {
+            "path": "sourcePath",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Set by older plugin imports."
+          },
+          {
+            "path": "source_path",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Alias of sourcePath."
+          }
+        ],
+        "example": {
+          "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+          "name": "my-first-plugin",
+          "version": "1.0.0",
+          "description": "Starter plugin that greets the user in Antigravity."
+        }
+      },
+      {
+        "file": "mcp_config.json",
+        "part": null,
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "mcpServers",
+            "type": "object",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Servers keyed by unique identifier."
+          },
+          {
+            "path": "mcpServers.<name>.command",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Executable for a local stdio server. Required for stdio."
+          },
+          {
+            "path": "mcpServers.<name>.serverUrl",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Endpoint of a Streamable HTTP server; url also works. Required for remote servers."
+          },
+          {
+            "path": "mcpServers.<name>.args",
+            "type": "string[]",
+            "required": false,
+            "default": [],
+            "values": [],
+            "description": "Arguments passed to command."
+          },
+          {
+            "path": "mcpServers.<name>.env",
+            "type": "object",
+            "required": false,
+            "default": {},
+            "values": [],
+            "description": "Environment variables for the stdio process."
+          },
+          {
+            "path": "mcpServers.<name>.cwd",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Working directory for the stdio process."
+          },
+          {
+            "path": "mcpServers.<name>.headers",
+            "type": "object",
+            "required": false,
+            "default": {},
+            "values": [],
+            "description": "HTTP headers for remote requests."
+          },
+          {
+            "path": "mcpServers.<name>.authProviderType",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [
+              "google_credentials"
+            ],
+            "description": "Built-in authentication provider."
+          },
+          {
+            "path": "mcpServers.<name>.oauth",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Manual OAuth 2.0 client credentials."
+          },
+          {
+            "path": "mcpServers.<name>.oauth.clientId",
+            "type": "string",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "OAuth client ID."
+          },
+          {
+            "path": "mcpServers.<name>.oauth.clientSecret",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "OAuth client secret."
+          },
+          {
+            "path": "mcpServers.<name>.disabled",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "Suspends the server without removing it."
+          },
+          {
+            "path": "mcpServers.<name>.enabledTools",
+            "type": "string[]",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Allowlist of exposed tools."
+          },
+          {
+            "path": "mcpServers.<name>.disabledTools",
+            "type": "string[]",
+            "required": false,
+            "default": [],
+            "values": [],
+            "description": "Denylist of tools."
+          },
+          {
+            "path": "mcpServers.<name>.tools",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Per-tool settings keyed by tool name."
+          },
+          {
+            "path": "mcpServers.<name>.tools.<toolName>.eager",
+            "type": "boolean",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Registers the tool upfront instead of lazily."
+          },
+          {
+            "path": "mcpServers.<name>.tools.<toolName>.background",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [
+              "off",
+              "always"
+            ],
+            "description": "Runs calls in the foreground or as background tasks."
+          },
+          {
+            "path": "mcpServers.<name>.timeoutSeconds",
+            "type": "integer",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Timeout for connecting and for each call. Unset means 300 to connect and 180 per call; negative disables both."
+          }
+        ],
+        "example": {
+          "mcpServers": {
+            "my-remote-server": {
+              "serverUrl": "https://api.example.com/mcp/",
+              "headers": {
+                "Authorization": "Bearer YOUR_API_TOKEN"
+              }
+            }
+          }
+        }
+      },
+      {
+        "file": "sidecar.json",
+        "part": null,
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "command",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Command or executable. Exactly one of command and builtin must be set."
+          },
+          {
+            "path": "builtin",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [
+              "schedule"
+            ],
+            "description": "Built-in command to run."
+          },
+          {
+            "path": "args",
+            "type": "array of strings",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Arguments for the command or built-in."
+          },
+          {
+            "path": "restart_policy",
+            "type": "string",
+            "required": false,
+            "default": "always",
+            "values": [
+              "always",
+              "on-failure",
+              "never"
+            ],
+            "description": "Restart behavior."
+          },
+          {
+            "path": "description",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "What the sidecar does."
+          },
+          {
+            "path": "env",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Environment variables."
+          },
+          {
+            "path": "display_name",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Name used in the UI."
+          },
+          {
+            "path": "agent_permissions",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Pre-approved access for agents the sidecar creates."
+          },
+          {
+            "path": "agent_permissions.workspace_uris",
+            "type": "array of strings",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Folder URIs the agents can access."
+          },
+          {
+            "path": "agent_permissions.access_grants",
+            "type": "array of strings",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Scoped permission rules."
+          },
+          {
+            "path": "arguments",
+            "type": "array of objects",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Values the user enters before the sidecar runs."
+          },
+          {
+            "path": "arguments[].key",
+            "type": "string",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "Name of the value, referenced as ${KEY}."
+          },
+          {
+            "path": "arguments[].description",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Help text."
+          },
+          {
+            "path": "arguments[].string_arg",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Shows a text field."
+          },
+          {
+            "path": "arguments[].string_arg.default_value",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Prefills the field."
+          },
+          {
+            "path": "arguments[].string_arg.placeholder",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Placeholder text."
+          },
+          {
+            "path": "arguments[].workspace_arg",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Shows a folder picker."
+          }
+        ],
+        "example": {
+          "description": "Background worker",
+          "command": "python3",
+          "args": [
+            "worker.py"
+          ],
+          "restart_policy": "on-failure"
+        }
+      },
+      {
+        "file": "plugins.json",
+        "part": null,
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "entries",
+            "type": "array of object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Folders to scan, or single customizations to load."
+          },
+          {
+            "path": "entries[].path",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "A folder scanned one level deep, or the folder or file of one customization."
+          },
+          {
+            "path": "entries[].include_only",
+            "type": "array of string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Load only the matching items. Can name nested items."
+          },
+          {
+            "path": "entries[].exclude",
+            "type": "array of string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Skip the matching items."
+          },
+          {
+            "path": "inherits",
+            "type": "array of object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Other manifests of the same type to include."
+          },
+          {
+            "path": "inherits[].path",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Path to another manifest."
+          },
+          {
+            "path": "inherits[].include_only",
+            "type": "array of string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Load only the matching items. Can name nested items."
+          },
+          {
+            "path": "inherits[].exclude",
+            "type": "array of string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Skip the matching items."
+          },
+          {
+            "path": "exclude",
+            "type": "array of string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Customizations to hide in every location. Wildcards are not supported."
+          }
+        ],
+        "example": null
+      },
+      {
+        "file": ".gemini/config.json",
+        "part": null,
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "personal_customization_dir",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Per-person customization folder. {user} becomes the user name."
+          }
+        ],
+        "example": {
+          "personal_customization_dir": "people/{user}"
+        }
+      },
+      {
+        "file": ".agents/environment.json",
+        "part": null,
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "install",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Command that installs the project's tools in a remote environment."
+          },
+          {
+            "path": "terminals",
+            "type": "array of object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Background terminals started after install."
+          },
+          {
+            "path": "terminals[].name",
+            "type": "string",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "Tab name."
+          },
+          {
+            "path": "terminals[].command",
+            "type": "string",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "Command to run."
+          }
+        ],
+        "example": null
+      }
+    ],
+    "doc_urls": [
+      "https://antigravity.google/docs/llms.txt",
+      "https://antigravity.google/docs/customization-discovery.md",
+      "https://antigravity.google/docs/plugins.md",
+      "https://antigravity.google/docs/mcp.md",
+      "https://antigravity.google/docs/sandbox.md",
+      "https://antigravity.google/docs/sidecars.md",
+      "https://antigravity.google/docs/themes.md",
+      "https://antigravity.google/docs/dynamic-workflows.md",
+      "https://antigravity.google/docs/remote-agents.md",
+      "https://antigravity.google/docs/projects.md",
+      "https://antigravity.google/docs/fork.md",
+      "https://antigravity.google/docs/cheatsheet.md",
+      "https://antigravity.google/docs/cli/gcli-migration.md",
+      "https://antigravity.google/docs/commands/agy-customizations.md",
+      "https://antigravity.google/docs/learn/extending-antigravity.md",
+      "https://antigravity.google/docs/sdk/overview.md"
+    ],
+    "local_checks": [
+      {
+        "command": "agy --version",
+        "purpose": "Installed CLI version",
+        "source": "https://antigravity.google/docs/cli/reference.md"
+      },
+      {
+        "command": "agy agents",
+        "purpose": "Built-in, workspace and plugin agents available to the CLI",
+        "source": "https://antigravity.google/docs/plugins.md"
+      },
+      {
+        "command": "agy plugin list --json",
+        "purpose": "Installed plugins with their paths and bundled skills, agents, rules, MCP servers and hooks",
+        "source": "https://antigravity.google/docs/plugins.md"
+      },
+      {
+        "command": "agy mcp list",
+        "purpose": "Configured MCP servers with transport and status",
+        "source": "https://antigravity.google/docs/mcp.md"
+      }
+    ]
+  }
+}

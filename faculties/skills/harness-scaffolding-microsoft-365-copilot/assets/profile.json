@@ -1,0 +1,331 @@
+{
+  "derived_from_snapshot": "2026-12-30",
+  "id": "microsoft-365-copilot",
+  "vendor_name": "Microsoft",
+  "product": "Microsoft 365 Copilot",
+  "surfaces": [
+    "web",
+    "desktop",
+    "mobile",
+    "cli"
+  ],
+  "docs_root": "https://learn.microsoft.com/en-us/plugins/",
+  "doc_urls": [
+    "https://learn.microsoft.com/en-us/plugins/",
+    "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
+    "https://learn.microsoft.com/en-us/plugins/declarative-agent-instructions",
+    "https://microsoft.github.io/wiqd/getting-started/plugin-reference/",
+    "https://microsoft.github.io/wiqd/concepts/declarative-agents/",
+    "https://learn.microsoft.com/en-us/plugins/build-declarative-agents-typespec",
+    "https://learn.microsoft.com/en-us/copilot/cowork/cowork-customize",
+    "https://learn.microsoft.com/en-us/copilot/cowork/cowork-projects",
+    "https://support.microsoft.com/en-us/microsoft-365-copilot/customize-how-microsoft-365-copilot-responds-to-you",
+    "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork",
+    "https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development",
+    "https://learn.microsoft.com/en-us/plugins/build-copilot-chat-skills",
+    "https://learn.microsoft.com/en-us/plugins/declarative-agent-skills",
+    "https://learn.microsoft.com/en-us/plugins/build-declarative-agents-add-custom-skills",
+    "https://learn.microsoft.com/en-us/plugins/agent-builder-add-skills",
+    "https://learn.microsoft.com/en-us/plugins/build-reuse-skills",
+    "https://learn.microsoft.com/en-us/microsoft-365/extensibility/schema/root-agent-skills",
+    "https://support.microsoft.com/en-us/microsoft-365-copilot/create-edit-skills-copilot",
+    "https://support.microsoft.com/en-us/powerpoint/copilot/copilot-in-powerpoint-skills",
+    "https://support.microsoft.com/en-us/microsoft-365-copilot/troubleshoot-custom-skills-copilot",
+    "https://support.microsoft.com/en-us/microsoft-365-copilot/save-your-favorite-prompts-to-use-again",
+    "https://learn.microsoft.com/en-us/copilot/manage/copilot-prompt-gallery",
+    "https://learn.microsoft.com/en-us/plugins/overview-declarative-agent",
+    "https://learn.microsoft.com/en-us/plugins/declarative-agent-connected-agent",
+    "https://microsoft.github.io/wiqd/concepts/agent-lifecycle/",
+    "https://learn.microsoft.com/en-us/microsoft-365/extensibility/schema/declarative-agent-ref",
+    "https://learn.microsoft.com/en-us/plugins/build-declarative-agents",
+    "https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance",
+    "https://learn.microsoft.com/en-us/copilot/cowork/whats-new",
+    "https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-plugins",
+    "https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-local-browser",
+    "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/copilotcoworktoolactionsenabled",
+    "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/copilotbrowseruseallowlist",
+    "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/copilotbrowseruseblocklist",
+    "https://learn.microsoft.com/en-us/plugins/plugin-confirmation-prompts",
+    "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-manifest-2.4",
+    "https://learn.microsoft.com/en-us/plugins/manage",
+    "https://learn.microsoft.com/en-us/plugins/govern-plugins",
+    "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+    "https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center",
+    "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+    "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+    "https://microsoft.github.io/wiqd/cli/policy/",
+    "https://learn.microsoft.com/en-us/copilot/manage/copilot-personalization-memory",
+    "https://support.microsoft.com/en-us/microsoft-365-copilot/personalize-what-microsoft-365-copilot-remembers",
+    "https://support.microsoft.com/en-us/microsoft-365-copilot/manage-copilot-memory-in-microsoft-365-copilot",
+    "https://learn.microsoft.com/en-us/copilot/cowork/responsible-ai/copilot-cowork-application-card",
+    "https://learn.microsoft.com/en-us/copilot/cowork/cowork-faq",
+    "https://learn.microsoft.com/en-us/graph/api/resources/enhancedpersonalizationsetting",
+    "https://microsoft.github.io/wiqd/cli/cowork/",
+    "https://learn.microsoft.com/en-us/plugins/overview",
+    "https://learn.microsoft.com/en-us/plugins/package-plugin",
+    "https://learn.microsoft.com/en-us/plugins/choose-plugin-development-tools",
+    "https://learn.microsoft.com/en-us/plugins/configure-plugin-mcp-servers",
+    "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview",
+    "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/whats-new",
+    "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/known-issues",
+    "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/typespec-decorators",
+    "https://learn.microsoft.com/en-us/microsoft-365/extensibility/schema/root",
+    "https://learn.microsoft.com/en-us/microsoft-365/extensibility/schema/root-agent-connectors",
+    "https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugins",
+    "https://learn.microsoft.com/en-us/copilot/cowork/cowork-elicitation-forms",
+    "https://microsoft.github.io/wiqd/concepts/plugins/",
+    "https://microsoft.github.io/wiqd/concepts/environments/",
+    "https://microsoft.github.io/wiqd/getting-started/build-a-plugin/",
+    "https://microsoft.github.io/wiqd/cli/reference/",
+    "https://learn.microsoft.com/en-us/previous-versions/microsoftteams/platform/toolkit/Microsoft-365-Agents-Toolkit-CLI"
+  ],
+  "schema_urls": [
+    "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json",
+    "https://developer.microsoft.com/json-schemas/teams/v1.31/MicrosoftTeams.schema.json",
+    "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json#/$defs/capabilities/web-search",
+    "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json#/$defs/capabilities/onedrive-and-sharepoint",
+    "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json#/$defs/capabilities/graph-connectors",
+    "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json#/$defs/capabilities/dataverse",
+    "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json#/$defs/capabilities/teams-messages",
+    "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json#/$defs/capabilities/email",
+    "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json#/$defs/capabilities/people",
+    "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json#/$defs/capabilities/scenario-models",
+    "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json#/$defs/capabilities/meetings",
+    "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.9/schema.json#/$defs/capabilities/embedded-knowledge",
+    "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json",
+    "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.4/schema.json#/$defs/auth-object",
+    "https://developer.microsoft.com/json-schemas/teams-toolkit/teamsapp-yaml/v1.14/yaml.schema.json"
+  ],
+  "official_origins": [
+    "learn.microsoft.com",
+    "microsoft.github.io",
+    "support.microsoft.com"
+  ],
+  "scaffolding": {
+    "project": [
+      "m365agents.yml",
+      "m365agents.local.yml",
+      "env/.env.<name>",
+      "appPackage/manifest.json",
+      "appPackage/color.png",
+      "appPackage/outline.png",
+      "appPackage/declarativeAgent.json",
+      "appPackage/instruction.txt",
+      "appPackage/skills/<name>/SKILL.md",
+      "appPackage/ai-plugin.json",
+      "appPackage/apiSpecificationFile/",
+      "appPackage/build/",
+      "main.tsp"
+    ],
+    "user": [
+      "~/<OneDrive>/Documents/Cowork/skills/<name>/",
+      "~/.wiqd/.wiqd.json",
+      "~/.wiqd/extensions.json"
+    ],
+    "managed": []
+  },
+  "faculties": {
+    "instructions": {
+      "status": "supported",
+      "vendor_term": "Instructions; custom instructions",
+      "locations": [
+        {
+          "scope": "project",
+          "path": "appPackage/declarativeAgent.json",
+          "surface": "declarative agents"
+        },
+        {
+          "scope": "project",
+          "path": "appPackage/instruction.txt",
+          "surface": "declarative agents (Work IQ Dev Tools)"
+        },
+        {
+          "scope": "project",
+          "path": "main.tsp",
+          "surface": "declarative agents (TypeSpec)"
+        }
+      ],
+      "doc_urls": [
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
+        "https://learn.microsoft.com/en-us/plugins/declarative-agent-instructions",
+        "https://microsoft.github.io/wiqd/getting-started/plugin-reference/",
+        "https://microsoft.github.io/wiqd/concepts/declarative-agents/",
+        "https://learn.microsoft.com/en-us/plugins/build-declarative-agents-typespec",
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-customize",
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-projects",
+        "https://support.microsoft.com/en-us/microsoft-365-copilot/customize-how-microsoft-365-copilot-responds-to-you"
+      ]
+    },
+    "skills": {
+      "status": "supported",
+      "vendor_term": "Skills",
+      "locations": [
+        {
+          "scope": "user",
+          "path": "~/<OneDrive>/Documents/Cowork/skills/<name>/",
+          "surface": "Cowork"
+        },
+        {
+          "scope": "project",
+          "path": "appPackage/skills/<name>/SKILL.md",
+          "surface": "plugins and declarative agents"
+        },
+        {
+          "scope": "plugin",
+          "path": "skills/<name>/SKILL.md",
+          "surface": "Cowork and Copilot Chat"
+        }
+      ],
+      "doc_urls": [
+        "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork",
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-customize",
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development",
+        "https://learn.microsoft.com/en-us/plugins/build-copilot-chat-skills",
+        "https://learn.microsoft.com/en-us/plugins/declarative-agent-skills",
+        "https://learn.microsoft.com/en-us/plugins/build-declarative-agents-add-custom-skills",
+        "https://learn.microsoft.com/en-us/plugins/agent-builder-add-skills",
+        "https://learn.microsoft.com/en-us/plugins/build-reuse-skills",
+        "https://microsoft.github.io/wiqd/getting-started/plugin-reference/",
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
+        "https://learn.microsoft.com/en-us/microsoft-365/extensibility/schema/root-agent-skills",
+        "https://support.microsoft.com/en-us/microsoft-365-copilot/create-edit-skills-copilot",
+        "https://support.microsoft.com/en-us/powerpoint/copilot/copilot-in-powerpoint-skills",
+        "https://support.microsoft.com/en-us/microsoft-365-copilot/troubleshoot-custom-skills-copilot"
+      ]
+    },
+    "commands": {
+      "status": "unsupported",
+      "vendor_term": null,
+      "locations": [],
+      "doc_urls": [
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development",
+        "https://learn.microsoft.com/en-us/plugins/build-copilot-chat-skills",
+        "https://support.microsoft.com/en-us/powerpoint/copilot/copilot-in-powerpoint-skills",
+        "https://support.microsoft.com/en-us/microsoft-365-copilot/save-your-favorite-prompts-to-use-again",
+        "https://learn.microsoft.com/en-us/copilot/manage/copilot-prompt-gallery",
+        "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork",
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-customize"
+      ]
+    },
+    "agents": {
+      "status": "supported",
+      "vendor_term": "Declarative agents; connected agents (worker_agents)",
+      "locations": [
+        {
+          "scope": "project",
+          "path": "appPackage/manifest.json",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": "appPackage/declarativeAgent.json",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": "main.tsp",
+          "surface": "TypeSpec projects"
+        }
+      ],
+      "doc_urls": [
+        "https://learn.microsoft.com/en-us/plugins/overview-declarative-agent",
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-manifest-1.9",
+        "https://learn.microsoft.com/en-us/plugins/declarative-agent-connected-agent",
+        "https://microsoft.github.io/wiqd/getting-started/plugin-reference/",
+        "https://microsoft.github.io/wiqd/concepts/declarative-agents/",
+        "https://microsoft.github.io/wiqd/concepts/agent-lifecycle/",
+        "https://learn.microsoft.com/en-us/microsoft-365/extensibility/schema/declarative-agent-ref",
+        "https://learn.microsoft.com/en-us/plugins/build-declarative-agents",
+        "https://learn.microsoft.com/en-us/plugins/build-declarative-agents-typespec",
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development"
+      ]
+    },
+    "hooks": {
+      "status": "unsupported",
+      "vendor_term": null,
+      "locations": [],
+      "doc_urls": [
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development",
+        "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork",
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance",
+        "https://learn.microsoft.com/en-us/copilot/cowork/whats-new"
+      ]
+    },
+    "policies": {
+      "status": "supported",
+      "vendor_term": "Admin controls; approvals; confirmation prompts",
+      "locations": [
+        {
+          "scope": "project",
+          "path": "appPackage/ai-plugin.json",
+          "surface": "declarative agent actions"
+        }
+      ],
+      "doc_urls": [
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-admin-governance",
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-plugins",
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-local-browser",
+        "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/copilotcoworktoolactionsenabled",
+        "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/copilotbrowseruseallowlist",
+        "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/copilotbrowseruseblocklist",
+        "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork",
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development",
+        "https://learn.microsoft.com/en-us/plugins/plugin-confirmation-prompts",
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-manifest-2.4",
+        "https://learn.microsoft.com/en-us/plugins/manage",
+        "https://learn.microsoft.com/en-us/plugins/govern-plugins",
+        "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+        "https://learn.microsoft.com/en-us/copilot/implement/configure-copilot-admin-center",
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp",
+        "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting",
+        "https://microsoft.github.io/wiqd/getting-started/plugin-reference/",
+        "https://microsoft.github.io/wiqd/cli/policy/"
+      ]
+    },
+    "memory": {
+      "status": "supported",
+      "vendor_term": "Copilot memory (saved memories, chat history, work insights)",
+      "locations": [],
+      "doc_urls": [
+        "https://learn.microsoft.com/en-us/copilot/manage/copilot-personalization-memory",
+        "https://support.microsoft.com/en-us/microsoft-365-copilot/personalize-what-microsoft-365-copilot-remembers",
+        "https://support.microsoft.com/en-us/microsoft-365-copilot/manage-copilot-memory-in-microsoft-365-copilot",
+        "https://learn.microsoft.com/en-us/copilot/cowork/responsible-ai/copilot-cowork-application-card",
+        "https://learn.microsoft.com/en-us/copilot/cowork/cowork-faq",
+        "https://learn.microsoft.com/en-us/graph/api/resources/enhancedpersonalizationsetting"
+      ]
+    }
+  },
+  "local_checks": [
+    {
+      "command": "wiqd plugin show",
+      "purpose": "Capabilities of the plugin project in the current folder and its optional agent, offline",
+      "source": "https://microsoft.github.io/wiqd/cli/reference/"
+    },
+    {
+      "command": "wiqd plugin list",
+      "purpose": "Plugin projects under a folder",
+      "source": "https://microsoft.github.io/wiqd/cli/reference/"
+    },
+    {
+      "command": "wiqd plugin list environments",
+      "purpose": "Environments defined in the project",
+      "source": "https://microsoft.github.io/wiqd/cli/reference/"
+    },
+    {
+      "command": "wiqd config flags list",
+      "purpose": "Feature flags and their current values",
+      "source": "https://microsoft.github.io/wiqd/cli/reference/"
+    },
+    {
+      "command": "wiqd ext list --json",
+      "purpose": "Work IQ Dev Tools extensions found and registered",
+      "source": "https://microsoft.github.io/wiqd/cli/reference/"
+    },
+    {
+      "command": "wiqd agent list --json",
+      "purpose": "Declarative agents deployed in the tenant. Needs sign-in; leave the results out of the snapshot",
+      "source": "https://microsoft.github.io/wiqd/cli/reference/"
+    }
+  ]
+}

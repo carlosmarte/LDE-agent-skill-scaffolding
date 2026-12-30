@@ -1,0 +1,575 @@
+{
+  "derived_from_snapshot": "2026-12-30",
+  "id": "github-copilot",
+  "vendor_name": "GitHub",
+  "product": "GitHub Copilot",
+  "surfaces": [
+    "cli",
+    "ide",
+    "desktop",
+    "web",
+    "mobile",
+    "sdk"
+  ],
+  "docs_root": "https://docs.github.com/en/copilot",
+  "doc_urls": [
+    "https://docs.github.com/en/copilot",
+    "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions.md",
+    "https://docs.github.com/en/copilot/reference/custom-instructions-support.md",
+    "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference.md",
+    "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-organization-instructions.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-personal-instructions.md",
+    "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference.md",
+    "https://docs.github.com/en/copilot/reference/github-copilot-app-reference/repository-configuration.md",
+    "https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference.md",
+    "https://docs.github.com/en/copilot/concepts/customizations/agent-skills.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills.md",
+    "https://docs.github.com/en/copilot/reference/customization-cheat-sheet.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/customization-locations.md",
+    "https://code.visualstudio.com/docs/agents/reference/agent-skills-reference.md",
+    "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files.md",
+    "https://code.visualstudio.com/docs/agent-customization/prompt-files.md",
+    "https://docs.github.com/en/copilot/reference/custom-agents-configuration.md",
+    "https://docs.github.com/en/copilot/reference/hooks-reference.md",
+    "https://docs.github.com/en/copilot/concepts/customizations/custom-agents.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-custom-agents.md",
+    "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/prepare-for-custom-agents.md",
+    "https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference.md",
+    "https://docs.github.com/en/copilot/concepts/customizations/hooks.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/use-hooks.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/use-hooks.md",
+    "https://code.visualstudio.com/docs/agent-customization/hooks.md",
+    "https://code.visualstudio.com/docs/agents/reference/hooks-reference.md",
+    "https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings.md",
+    "https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools.md",
+    "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/deploy-managed-settings.md",
+    "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot.md",
+    "https://docs.github.com/en/copilot/concepts/enterprise/policies.md",
+    "https://code.visualstudio.com/docs/agents/run/approvals.md",
+    "https://code.visualstudio.com/docs/agents/reference/ai-settings.md",
+    "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory.md",
+    "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/create-memories.md",
+    "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-for-yourself.md",
+    "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator.md",
+    "https://code.visualstudio.com/docs/agents/run/memory.md",
+    "https://docs.github.com/en/copilot/reference/plugin-and-marketplace-reference.md",
+    "https://docs.github.com/en/copilot/concepts/customizations/comparing-customizations.md",
+    "https://docs.github.com/en/copilot/concepts/customizations/plugins.md",
+    "https://docs.github.com/en/copilot/concepts/customizations/mcp.md",
+    "https://docs.github.com/en/copilot/concepts/customizations/lsp-servers.md",
+    "https://docs.github.com/en/copilot/concepts/customizations/extensions.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/add-lsp-servers.md",
+    "https://docs.github.com/en/copilot/tutorials/create-an-extension.md",
+    "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment.md",
+    "https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app.md",
+    "https://docs.github.com/en/copilot/reference/copilot-feature-matrix.md",
+    "https://code.visualstudio.com/docs/agents/reference/mcp-configuration.md",
+    "https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference.md",
+    "https://code.visualstudio.com/docs/agents/run/agent-harnesses.md",
+    "https://docs.github.com/llms.txt"
+  ],
+  "schema_urls": [
+    "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+    "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
+  ],
+  "official_origins": [
+    "code.visualstudio.com",
+    "docs.github.com"
+  ],
+  "scaffolding": {
+    "project": [
+      ".github/copilot-instructions.md",
+      ".github/instructions/",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "GEMINI.md",
+      "REVIEW.md",
+      ".github/skills/",
+      ".agents/skills/",
+      ".claude/skills/",
+      ".claude/commands/",
+      ".claude/rules/",
+      ".github/prompts/",
+      ".github/agents/",
+      ".claude/agents/",
+      ".github/hooks/",
+      ".github/copilot/settings.json",
+      ".github/copilot/settings.local.json",
+      ".claude/settings.json",
+      ".claude/settings.local.json",
+      ".github/allowed_models.txt",
+      ".mcp.json",
+      ".github/mcp.json",
+      ".vscode/mcp.json",
+      ".github/lsp.json",
+      ".github/extensions/",
+      ".github/plugin/marketplace.json",
+      ".github/github-app.yml",
+      ".github/copilot-desktop.yml",
+      ".github/workflows/copilot-setup-steps.yml",
+      ".github/copilot-memories.jsonl"
+    ],
+    "user": [
+      "~/.copilot/",
+      "~/.copilot/settings.json",
+      "~/.copilot/config.json",
+      "~/.copilot/permissions-config.json",
+      "~/.copilot/copilot-instructions.md",
+      "~/.copilot/instructions/",
+      "~/.copilot/skills/",
+      "~/.agents/skills/",
+      "~/.copilot/agents/",
+      "~/.copilot/hooks/",
+      "~/.copilot/extensions/",
+      "~/.copilot/mcp-config.json",
+      "~/.copilot/lsp-config.json",
+      "~/.copilot/providers.json",
+      "~/.copilot/installed-plugins/"
+    ],
+    "managed": [
+      "/Library/Application Support/GitHubCopilot/managed-settings.json",
+      "/etc/github-copilot/managed-settings.json",
+      "%ProgramFiles%\\GitHubCopilot\\managed-settings.json",
+      "/etc/github-copilot/policy.d/",
+      "C:\\ProgramData\\GitHub\\Copilot\\policy.d\\"
+    ]
+  },
+  "faculties": {
+    "instructions": {
+      "status": "supported",
+      "vendor_term": "Custom instructions",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".github/copilot-instructions.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".github/instructions/**/*.instructions.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": "AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": "CLAUDE.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": "GEMINI.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".claude/rules/**/*.md",
+          "surface": "cli"
+        },
+        {
+          "scope": "project",
+          "path": "REVIEW.md",
+          "surface": "code review on GitHub.com"
+        },
+        {
+          "scope": "project",
+          "path": ".claude/CLAUDE.md",
+          "surface": "VS Code Local harness (deprecated)"
+        },
+        {
+          "scope": "project",
+          "path": "CLAUDE.local.md",
+          "surface": "VS Code Local harness (deprecated)"
+        },
+        {
+          "scope": "project",
+          "path": ".github/github-app.yml",
+          "surface": "desktop"
+        },
+        {
+          "scope": "user",
+          "path": "~/.copilot/copilot-instructions.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.copilot/instructions/**/*.instructions.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.claude/CLAUDE.md",
+          "surface": "VS Code Local harness (deprecated)"
+        },
+        {
+          "scope": "plugin",
+          "path": "com.github.copilot/rules/",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions.md",
+        "https://docs.github.com/en/copilot/reference/custom-instructions-support.md",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference.md",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference.md",
+        "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions.md",
+        "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-organization-instructions.md",
+        "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-personal-instructions.md",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference.md",
+        "https://docs.github.com/en/copilot/reference/github-copilot-app-reference/repository-configuration.md",
+        "https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference.md"
+      ]
+    },
+    "skills": {
+      "status": "supported",
+      "vendor_term": "Agent skills",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".github/skills/<skill-name>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".agents/skills/<skill-name>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".claude/skills/<skill-name>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.copilot/skills/<skill-name>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.agents/skills/<skill-name>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.claude/skills/",
+          "surface": "VS Code Local harness (deprecated)"
+        },
+        {
+          "scope": "plugin",
+          "path": "skills/<name>/SKILL.md",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference.md",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference.md",
+        "https://docs.github.com/en/copilot/concepts/customizations/agent-skills.md",
+        "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills.md",
+        "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills.md",
+        "https://docs.github.com/en/copilot/reference/customization-cheat-sheet.md",
+        "https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/customization-locations.md",
+        "https://code.visualstudio.com/docs/agents/reference/agent-skills-reference.md"
+      ]
+    },
+    "commands": {
+      "status": "supported",
+      "vendor_term": "Commands; prompt files",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".claude/commands/",
+          "surface": "cli"
+        },
+        {
+          "scope": "project",
+          "path": ".github/prompts/*.prompt.md",
+          "surface": "ide"
+        },
+        {
+          "scope": "project",
+          "path": ".github/skills/<skill-name>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.copilot/skills/<skill-name>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "com.github.copilot/commands/",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference.md",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference.md",
+        "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files.md",
+        "https://docs.github.com/en/copilot/reference/customization-cheat-sheet.md",
+        "https://code.visualstudio.com/docs/agent-customization/prompt-files.md"
+      ]
+    },
+    "agents": {
+      "status": "supported",
+      "vendor_term": "Custom agents",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".github/agents/",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".claude/agents/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.copilot/agents/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.claude/agents",
+          "surface": "VS Code, Claude harness"
+        },
+        {
+          "scope": "managed",
+          "path": "agents/AGENT-NAME.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "agents/",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "com.github.copilot/agents/",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://docs.github.com/en/copilot/reference/custom-agents-configuration.md",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference.md",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference.md",
+        "https://docs.github.com/en/copilot/reference/hooks-reference.md",
+        "https://docs.github.com/en/copilot/concepts/customizations/custom-agents.md",
+        "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/create-custom-agents.md",
+        "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/prepare-for-custom-agents.md",
+        "https://docs.github.com/en/copilot/reference/customization-cheat-sheet.md",
+        "https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference.md"
+      ]
+    },
+    "hooks": {
+      "status": "supported",
+      "vendor_term": "Hooks",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".github/hooks/*.json",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".github/copilot/settings.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "project",
+          "path": ".github/copilot/settings.local.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "project",
+          "path": ".claude/settings.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "project",
+          "path": ".claude/settings.local.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "user",
+          "path": "~/.copilot/hooks/*.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "user",
+          "path": "~/.copilot/settings.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "managed",
+          "path": "/etc/github-copilot/policy.d/*.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "managed",
+          "path": "C:\\ProgramData\\GitHub\\Copilot\\policy.d\\*.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "managed",
+          "path": "HKLM\\Software\\Policies\\GitHub\\Copilot",
+          "surface": "cli"
+        },
+        {
+          "scope": "plugin",
+          "path": "hooks.json",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "hooks/hooks.json",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "com.github.copilot/hooks/hooks.json",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://docs.github.com/en/copilot/reference/hooks-reference.md",
+        "https://docs.github.com/en/copilot/concepts/customizations/hooks.md",
+        "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/use-hooks.md",
+        "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/use-hooks.md",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference.md",
+        "https://docs.github.com/en/copilot/how-tos/copilot-sdk/features/customization-locations.md",
+        "https://code.visualstudio.com/docs/agent-customization/hooks.md",
+        "https://code.visualstudio.com/docs/agents/reference/hooks-reference.md"
+      ]
+    },
+    "policies": {
+      "status": "supported",
+      "vendor_term": "Permissions; enterprise managed settings",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".github/copilot/settings.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "project",
+          "path": ".github/copilot/settings.local.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "project",
+          "path": ".github/allowed_models.txt",
+          "surface": "cli"
+        },
+        {
+          "scope": "user",
+          "path": "~/.copilot/settings.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "user",
+          "path": "~/.copilot/permissions-config.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "managed",
+          "path": "/Library/Application Support/GitHubCopilot/managed-settings.json",
+          "surface": null
+        },
+        {
+          "scope": "managed",
+          "path": "%ProgramFiles%\\GitHubCopilot\\managed-settings.json",
+          "surface": null
+        },
+        {
+          "scope": "managed",
+          "path": "/etc/github-copilot/managed-settings.json",
+          "surface": null
+        },
+        {
+          "scope": "managed",
+          "path": "HKLM\\SOFTWARE\\Policies\\GitHubCopilot",
+          "surface": null
+        },
+        {
+          "scope": "managed",
+          "path": "com.github.copilot",
+          "surface": null
+        },
+        {
+          "scope": "managed",
+          "path": "copilot/managed-settings.json",
+          "surface": null
+        }
+      ],
+      "doc_urls": [
+        "https://docs.github.com/en/copilot/reference/enterprise-administrators/enterprise-managed-settings.md",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference.md",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference.md",
+        "https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands.md",
+        "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools.md",
+        "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/use-managed-settings/deploy-managed-settings.md",
+        "https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot.md",
+        "https://docs.github.com/en/copilot/concepts/enterprise/policies.md",
+        "https://code.visualstudio.com/docs/agents/run/approvals.md",
+        "https://code.visualstudio.com/docs/agents/reference/ai-settings.md"
+      ]
+    },
+    "memory": {
+      "status": "supported",
+      "vendor_term": "Copilot Memory",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".github/copilot-memories.jsonl",
+          "surface": "VS Code, experimental"
+        }
+      ],
+      "doc_urls": [
+        "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory.md",
+        "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/create-memories.md",
+        "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-for-yourself.md",
+        "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-as-administrator.md",
+        "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference.md",
+        "https://code.visualstudio.com/docs/agents/run/memory.md"
+      ]
+    }
+  },
+  "local_checks": [
+    {
+      "command": "copilot instruction list --json",
+      "purpose": "Instruction files discovered for the current folder",
+      "source": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference.md"
+    },
+    {
+      "command": "copilot skill list --json",
+      "purpose": "Discovered skills with their source and path",
+      "source": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference.md"
+    },
+    {
+      "command": "copilot mcp list --json",
+      "purpose": "Configured MCP servers by source. Leave the server details out of the snapshot",
+      "source": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference.md"
+    },
+    {
+      "command": "copilot lsp list --json",
+      "purpose": "Configured language servers",
+      "source": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference.md"
+    },
+    {
+      "command": "copilot plugin list --json",
+      "purpose": "Installed plugins with version, source and enabled state",
+      "source": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference.md"
+    }
+  ]
+}

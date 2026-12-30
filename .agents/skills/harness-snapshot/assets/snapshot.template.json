@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "id": "<product-name>",
+  "vendor_name": "<company>",
+  "product": "<harness name>",
+  "surfaces": [
+    "<cli | ide | desktop | web | mobile | sdk>"
+  ],
+  "captured_on": "<YYYY-MM-DD>",
+  "local_versions": {
+    "<surface>": "<version>"
+  },
+  "docs_root": "<official docs URL>",
+  "scaffolding": {
+    "project": [
+      {
+        "path": "<path from the project root>",
+        "purpose": "<what it holds>"
+      }
+    ],
+    "user": [
+      {
+        "path": "<path starting with ~/>",
+        "purpose": "<what it holds>"
+      }
+    ],
+    "managed": [
+      {
+        "path": "<absolute path>",
+        "purpose": "<what it holds>"
+      }
+    ]
+  },
+  "faculties": {
+    "instructions": {
+      "status": "<supported | deprecated | unsupported | not_found>",
+      "vendor_term": null,
+      "summary": null,
+      "locations": [
+        {
+          "scope": "<project | user | managed | plugin>",
+          "path": "<exact path>",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "<file name or type>",
+          "part": "<null for the file itself, or the payload described, such as an event's stdin>",
+          "schema_url": "<URL of the vendor's published JSON Schema, or null>",
+          "fields": [
+            {
+              "path": "<nested name, such as servers.<name>.args[]>",
+              "type": "<documented type, or null>",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "<what it does>"
+            }
+          ],
+          "example": null
+        }
+      ],
+      "invocation": "<how it is loaded or triggered>",
+      "precedence": null,
+      "sources": [
+        "<official URL>"
+      ],
+      "notes": []
+    },
+    "skills": "<same shape as instructions>",
+    "commands": "<same shape as instructions>",
+    "agents": "<same shape as instructions>",
+    "hooks": "<same shape as instructions>",
+    "policies": "<same shape as instructions>",
+    "memory": "<same shape as instructions>"
+  },
+  "other_features": [
+    "<name only>"
+  ],
+  "vendor": {}
+}

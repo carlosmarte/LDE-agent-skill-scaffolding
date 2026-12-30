@@ -1,0 +1,3435 @@
+{
+  "schema_version": 2,
+  "id": "muse-code",
+  "vendor_name": "Meta",
+  "product": "Muse Code",
+  "surfaces": [
+    "cli",
+    "ide",
+    "sdk"
+  ],
+  "captured_on": "2026-12-30",
+  "local_versions": {},
+  "docs_root": "https://dev.meta.ai/docs/muse-code.md",
+  "scaffolding": {
+    "project": [
+      {
+        "path": "AGENTS.md",
+        "purpose": "Project instructions, at any directory level up to the .git boundary"
+      },
+      {
+        "path": "CLAUDE.md",
+        "purpose": "Instructions, when the level has no AGENTS.md"
+      },
+      {
+        "path": ".agents/AGENTS.md",
+        "purpose": "Instructions, third choice at a level"
+      },
+      {
+        "path": ".claude/CLAUDE.md",
+        "purpose": "Instructions, fourth choice at a level"
+      },
+      {
+        "path": ".agents/skills/",
+        "purpose": "Skills; the recommended project location"
+      },
+      {
+        "path": ".codex/skills/",
+        "purpose": "Codex project skills, also scanned"
+      },
+      {
+        "path": ".claude/skills/",
+        "purpose": "Claude Code project skills, also scanned"
+      },
+      {
+        "path": ".agents/agents/",
+        "purpose": "Custom agent definitions"
+      },
+      {
+        "path": ".agents/memory/",
+        "purpose": "Shared project memory, with a MEMORY.md index"
+      },
+      {
+        "path": ".agents/workflows/",
+        "purpose": "Saved JavaScript workflows"
+      },
+      {
+        "path": ".agents/plans/",
+        "purpose": "Plan files; writable by the agent"
+      },
+      {
+        "path": ".muse/hooks.json",
+        "purpose": "Project hooks"
+      },
+      {
+        "path": ".muse/worktrees/",
+        "purpose": "Worktrees that Muse Code creates for isolated subagents"
+      },
+      {
+        "path": ".mcp.json",
+        "purpose": "Project MCP servers"
+      },
+      {
+        "path": "generated_images/",
+        "purpose": "Images made by the built-in image tool"
+      }
+    ],
+    "user": [
+      {
+        "path": "~/.config/muse/",
+        "purpose": "Configuration directory; $XDG_CONFIG_HOME/muse replaces it"
+      },
+      {
+        "path": "~/.config/muse/settings.json",
+        "purpose": "Main settings: models, permissions, hooks, MCP servers, skill activation"
+      },
+      {
+        "path": "~/.config/muse/trust.json",
+        "purpose": "Workspace trust decisions"
+      },
+      {
+        "path": "~/.config/muse/skills/",
+        "purpose": "User skills, and where installs and imports go"
+      },
+      {
+        "path": "~/.config/muse/agents/",
+        "purpose": "Custom agent definitions"
+      },
+      {
+        "path": "~/.agents/skills/",
+        "purpose": "Shared user skills"
+      },
+      {
+        "path": "~/.claude/skills/",
+        "purpose": "Claude Code personal skills, scanned by default"
+      },
+      {
+        "path": "~/.codex/skills/",
+        "purpose": "Codex personal skills, scanned by default"
+      },
+      {
+        "path": "~/.claude/CLAUDE.md",
+        "purpose": "User rules"
+      },
+      {
+        "path": "~/.local/share/muse/",
+        "purpose": "Sessions and other data; $XDG_DATA_HOME/muse replaces it"
+      },
+      {
+        "path": "~/.local/share/muse/plugins/",
+        "purpose": "Installed plugins, plugin data and marketplace snapshots"
+      }
+    ],
+    "managed": [
+      {
+        "path": "<managed_hooks_path>",
+        "purpose": "Hooks file named by that setting; the administrator chooses the location"
+      }
+    ]
+  },
+  "faculties": {
+    "instructions": {
+      "status": "supported",
+      "vendor_term": "Project instructions; rules",
+      "summary": "Markdown guidance files. `muse init` writes a starter AGENTS.md in the current directory.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": "AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": "CLAUDE.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".agents/AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".claude/CLAUDE.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.claude/CLAUDE.md",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "AGENTS.md",
+          "part": "plain Markdown; no frontmatter is documented",
+          "schema_url": null,
+          "fields": [],
+          "example": null
+        }
+      ],
+      "invocation": "Loaded automatically. From the workspace root, Muse Code walks up to the nearest .git boundary. Project files load only after the workspace is trusted; user rules always load.",
+      "precedence": "At each directory level the first existing file wins, in the order AGENTS.md, CLAUDE.md, .agents/AGENTS.md, .claude/CLAUDE.md. Project rules win over user rules, and a deeper project file wins over a shallower one.",
+      "sources": [
+        "https://dev.meta.ai/docs/muse-code/configuration.md",
+        "https://dev.meta.ai/docs/muse-code/permissions.md",
+        "https://dev.meta.ai/docs/muse-code/changelog.md",
+        "https://dev.meta.ai/docs/cookbook/immutable-guardrails.md"
+      ],
+      "notes": [
+        "The configuration page says machine-wide user rules always load but does not name their file. The 1.4.23 changelog entry names `~/.claude/CLAUDE.md` or \"your own config-directory rules\", without a file name for the second.",
+        "`muse init --force` overwrites an existing AGENTS.md; `--dry-run` only shows the result."
+      ]
+    },
+    "skills": {
+      "status": "supported",
+      "vendor_term": "Skills",
+      "summary": "Folders with a SKILL.md. The model gets a catalog of ids and descriptions, and loads a body with the built-in `read_skill` tool.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/skills/<id>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".codex/skills/<id>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".claude/skills/<id>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.config/muse/skills/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.agents/skills/<id>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.claude/skills/<id>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.codex/skills/<id>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "skills/<id>/SKILL.md",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "SKILL.md",
+          "part": "YAML frontmatter",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "name",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Skill id. Letters, digits, `.`, `_`, `-` and `:`, at most 128 characters; may not start with `bundled:` or `plugin:`. Defaults to the directory name, lowercased, with runs of other characters collapsed to `-`."
+            },
+            {
+              "path": "description",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "What the skill does and when to use it. This is what the model sees in the catalog."
+            },
+            {
+              "path": "metadata.short-description",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "One-line summary used when the catalog is compressed."
+            },
+            {
+              "path": "metadata.display-name",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Name shown in the transcript's skill rows and the /skills list instead of the id (changelog)."
+            },
+            {
+              "path": "argument-hint",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Shown next to the skill in the / palette."
+            },
+            {
+              "path": "user-invocable",
+              "type": "boolean",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "`false` removes the /<name> shortcut. The model can still load the skill."
+            },
+            {
+              "path": "disable-model-invocation",
+              "type": "boolean",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "`true` starts the skill in the `user-invocable-only` state. An explicit activation setting overrides it."
+            },
+            {
+              "path": "allowed-tools",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Recorded as metadata with a warning. In a standalone skill it grants no permissions and is not enforced."
+            }
+          ],
+          "example": {
+            "name": "release-notes",
+            "description": "Draft release notes from merged changes since the last tag. Use when the user asks for a changelog or release notes.",
+            "metadata": {
+              "short-description": "Draft release notes from recent changes"
+            },
+            "argument-hint": "[since-tag]"
+          }
+        },
+        {
+          "file": "settings.json",
+          "part": "skill activation and discovery",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "skills.activation.user.<display-path>",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                "on",
+                "user-invocable-only",
+                "off"
+              ],
+              "description": "State of a user skill, keyed by display path."
+            },
+            {
+              "path": "skills.activation.projects.<project-path>.<display-path>",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                "on",
+                "user-invocable-only",
+                "off"
+              ],
+              "description": "State of a project skill, grouped by absolute project path."
+            },
+            {
+              "path": "skills.activation.bundled.<bundled-id>",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                "on",
+                "user-invocable-only",
+                "off"
+              ],
+              "description": "State of a built-in skill, keyed `bundled:<id>`."
+            },
+            {
+              "path": "context.foreign_personal_skills",
+              "type": "boolean",
+              "required": false,
+              "default": true,
+              "values": [],
+              "description": "`false` stops scanning ~/.claude/skills and the Codex personal root. Project .codex/skills and .claude/skills have no switch."
+            }
+          ],
+          "example": {
+            "schema_version": 1,
+            "skills": {
+              "activation": {
+                "user": {
+                  "$CONFIG_DIR/skills/forecast/SKILL.md": "user-invocable-only"
+                },
+                "bundled": {
+                  "bundled:plan": "off"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "invocation": "The model matches a task to a description, or the user types /<skill-id> [arguments], /skill <id> or /skills use <id>. Project skills load only in a trusted workspace.",
+      "precedence": "For the same name: project, then user, then built-in, then plugin. ~/.config/muse/skills ranks first among user skills. Two skills of the same rank with the same id block each other until one is disabled. A plugin skill stays reachable as /<plugin-id>:<skill-id>.",
+      "sources": [
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/skills/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/",
+        "https://dev.meta.ai/docs/muse-code/extending.md",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/manifest/",
+        "https://dev.meta.ai/docs/muse-code/changelog.md"
+      ],
+      "notes": [
+        "`$XDG_CONFIG_HOME/muse` replaces ~/.config/muse, and `$CODEX_HOME/skills` replaces ~/.codex/skills, when those variables are set.",
+        "Skills double as user-invoked slash commands.",
+        "The Claude Code fields `when_to_use`, `paths`, `context`, `agent`, `fallback` and `hooks` give a warning and are treated as metadata.",
+        "In an imported Claude Code plugin, a reviewed `allowed-tools` declaration can skip approval prompts (changelog and compatibility page); in a standalone skill it has no effect.",
+        "Limits: SKILL.md 256 KiB, body returned by `read_skill` 128 KiB, startup catalog 24,000 bytes in total.",
+        "The changelog (1.4.24) mentions managed skill files and enterprise lists (`allowed_identities`, `denied_identities`, `allowed_sources`). Their file path and schema are not documented.",
+        "The Muse Code developer docs (site version 1.5) state that their hook, skill, MCP and plugin facts were checked against Muse Code 1.3.0. The changelog's latest release at capture is 1.5.5."
+      ]
+    },
+    "commands": {
+      "status": "supported",
+      "vendor_term": "Commands (plugin commands)",
+      "summary": "Markdown prompt templates that expand when the user types /<command>. They exist only inside plugins; a standalone user-defined command is written as a skill.",
+      "locations": [
+        {
+          "scope": "plugin",
+          "path": "commands/<name>.md",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "commands/<name>.md",
+          "part": "YAML frontmatter, native plugin. `$ARGUMENTS` in the body is replaced by the text after the command",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "description",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Shown in the command list."
+            },
+            {
+              "path": "argument-hint",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Shown after the command name."
+            }
+          ],
+          "example": {
+            "description": "Summarize a file or pasted text in five bullets",
+            "argument-hint": "<path or text>"
+          }
+        },
+        {
+          "file": ".muse-plugin/plugin.json",
+          "part": "capabilities.commands[] entry",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Matches ^[a-z0-9][a-z0-9._-]{0,79}$; unique among commands and different from every skill id."
+            },
+            {
+              "path": "path",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Path to the Markdown template, relative to the plugin root."
+            },
+            {
+              "path": "enabledDefault",
+              "type": "boolean",
+              "required": false,
+              "default": true,
+              "values": [],
+              "description": "Whether the command is enabled when nobody has toggled it."
+            }
+          ],
+          "example": {
+            "id": "forecast-brief",
+            "path": "commands/forecast-brief.md",
+            "enabledDefault": true
+          }
+        },
+        {
+          "file": "commands/<name>.md",
+          "part": "YAML frontmatter, imported Claude Code plugin",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "name",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Command id; defaults to the file stem. May use upper-case ASCII letters."
+            },
+            {
+              "path": "description",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Shown in the command list."
+            },
+            {
+              "path": "argument-hint",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Shown after the command name."
+            },
+            {
+              "path": "disable-model-invocation",
+              "type": "boolean",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Honoured, with a warning."
+            },
+            {
+              "path": "allowed-tools",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Published for review. Once approved, matching tool calls on the command's own turns skip the approval prompt."
+            }
+          ],
+          "example": null
+        }
+      ],
+      "invocation": "The user types /<command-id> [arguments]. The model cannot start one.",
+      "precedence": "/<command-id> works unless a built-in command or another provider owns the name; /<plugin-id>:<command-id> always works.",
+      "sources": [
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/manifest/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/packages-and-capabilities/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/compatibility/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/skills/"
+      ],
+      "notes": [
+        "No project or user commands folder is documented: the skills guide says a command lives \"only inside a plugin\".",
+        "Without $ARGUMENTS in the body, the arguments are appended after a blank line.",
+        "Commands need no review; they work once the plugin is installed and enabled.",
+        "The Muse Code developer docs (site version 1.5) state that their hook, skill, MCP and plugin facts were checked against Muse Code 1.3.0. The changelog's latest release at capture is 1.5.5."
+      ]
+    },
+    "agents": {
+      "status": "supported",
+      "vendor_term": "Custom agents; subagents",
+      "summary": "Named subagent types with their own instructions, model, reasoning effort and tools, in Markdown files or passed as JSON for one run.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/agents/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.config/muse/agents/",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "agents/<name>.md",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": ".agents/agents/<name>.md",
+          "part": "YAML frontmatter; the body is the prompt",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "name",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Agent name: lowercase letters, with words separated by single hyphens."
+            },
+            {
+              "path": "description",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "When to use this agent; the lead reads it to choose. Up to 4,096 bytes."
+            },
+            {
+              "path": "model",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Model ID. Omit to use the lead's model."
+            },
+            {
+              "path": "effort",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max",
+                "ultra"
+              ],
+              "description": "Reasoning effort. The Meta provider does not accept `none`. Omit to use the lead's."
+            },
+            {
+              "path": "tools",
+              "type": "array of strings",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Tool names the agent can use. Omit to give it every tool the lead has."
+            },
+            {
+              "path": "disallowedTools",
+              "type": "array of strings",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Tool names to remove from the agent's tools."
+            }
+          ],
+          "example": {
+            "name": "subagent",
+            "description": "Executes one well-defined coding part of a larger plan.",
+            "model": "muse-ember-1.1",
+            "effort": "medium"
+          }
+        },
+        {
+          "file": "agents.json",
+          "part": "JSON object passed with --agents; any file name",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "<agent-name>",
+              "type": "object",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "One definition. The key is the agent name: lowercase letters, with words separated by single hyphens."
+            },
+            {
+              "path": "<agent-name>.description",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "When to use this agent; the lead reads it to choose. Up to 4,096 bytes."
+            },
+            {
+              "path": "<agent-name>.model",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Model ID. Omit to use the lead's model."
+            },
+            {
+              "path": "<agent-name>.effort",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                "none",
+                "minimal",
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max",
+                "ultra"
+              ],
+              "description": "Reasoning effort. The Meta provider does not accept `none`. Omit to use the lead's."
+            },
+            {
+              "path": "<agent-name>.tools",
+              "type": "array of strings",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Tool names the agent can use. Omit to give it every tool the lead has."
+            },
+            {
+              "path": "<agent-name>.disallowedTools",
+              "type": "array of strings",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Tool names to remove from the agent's tools."
+            },
+            {
+              "path": "<agent-name>.prompt",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "The agent's standing instructions."
+            }
+          ],
+          "example": {
+            "subagent": {
+              "description": "Executes one well-defined coding part of a larger plan.",
+              "prompt": "You receive one part of a larger plan from the lead. Complete that part as the task describes.",
+              "model": "muse-ember-1.1",
+              "effort": "medium"
+            }
+          }
+        },
+        {
+          "file": "settings.json",
+          "part": "agents settings",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "agents.execution_capacity",
+              "type": "integer",
+              "required": false,
+              "default": 8,
+              "values": [],
+              "description": "Agents that can run at once in one tree, counting the root: 1 through 64. An unconfigured `ultra` root uses 64."
+            }
+          ],
+          "example": null
+        }
+      ],
+      "invocation": "The lead chooses an agent by its description when it spawns a subagent, or the user names it in the prompt. `--agents \"$(cat agents.json)\"` adds definitions for one run.",
+      "precedence": "For the same name: definitions the organization manages, then --agents, project files, user files, plugins, built-in agents. A managed definition cannot be replaced.",
+      "sources": [
+        "https://dev.meta.ai/docs/muse-code/agents.md",
+        "https://dev.meta.ai/docs/muse-code/extending.md",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/packages-and-capabilities/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/trust-review-and-scopes/",
+        "https://dev.meta.ai/docs/muse-code/changelog.md"
+      ],
+      "notes": [
+        "`$XDG_CONFIG_HOME/muse/agents/` replaces the user folder when that variable is set.",
+        "Project definitions come from the directory where Muse Code starts, and load only in a trusted workspace.",
+        "Built-in agents are `general-purpose` and `workflow-subagent`; a definition with the same name replaces them.",
+        "An invalid file definition, such as one with an unrecognized key, makes that agent unavailable; malformed --agents JSON stops Muse Code from starting.",
+        "The agents page and the extending page disagree on when the limit rises from 8 to 64: `max` or `ultra` effort on one, only `ultra` on the other.",
+        "Plugin agent definitions need review with `muse plugins approve`. An agents/ folder in an imported Claude Code plugin stays inactive according to the compatibility page, while the 1.4.0 changelog says Claude-format agents install as reviewable definitions.",
+        "The changelog mentions definitions that declare memory and skills; no field for either is documented.",
+        "Where an organization stores managed definitions is not documented."
+      ]
+    },
+    "hooks": {
+      "status": "supported",
+      "vendor_term": "Hooks",
+      "summary": "Shell commands that run on lifecycle events. They get one JSON object on stdin and answer with an exit code and optional JSON on stdout.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".muse/hooks.json",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.config/muse/settings.json",
+          "surface": null
+        },
+        {
+          "scope": "managed",
+          "path": "<managed_hooks_path>",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": ".muse-plugin/plugin.json",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "hooks/hooks.json",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "hooks.json",
+          "part": "configuration: .muse/hooks.json, the `hooks` member of settings.json, or the managed hooks file",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "hooks",
+              "type": "object",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Maps an event name to matcher groups. Event names: SessionStart, UserPromptSubmit, PreToolUse, PermissionRequest, PostToolUse, PostToolUseFailure, PostToolBatch, PreLLMCall, PostLLMCall, PreCompact, PostCompact, SubagentStart, SubagentStop, Stop, StopFailure, SessionEnd, Notification."
+            },
+            {
+              "path": "hooks.<EventName>",
+              "type": "array of objects",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Matcher groups for one event. An unknown event name is skipped with a warning."
+            },
+            {
+              "path": "hooks.<EventName>[].matcher",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Omitted, empty or `*` matches everything. ASCII letters, digits, `_` and `|` form a list of exact names. Anything else is an unanchored, case-sensitive regular expression."
+            },
+            {
+              "path": "hooks.<EventName>[].hooks",
+              "type": "array of objects",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Handlers of the group."
+            },
+            {
+              "path": "hooks.<EventName>[].hooks[].type",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [
+                "command"
+              ],
+              "description": "Must be `command`; otherwise the handler is skipped."
+            },
+            {
+              "path": "hooks.<EventName>[].hooks[].command",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Command line, run with $SHELL -c (%COMSPEC% /C on Windows)."
+            },
+            {
+              "path": "hooks.<EventName>[].hooks[].timeout",
+              "type": "integer",
+              "required": false,
+              "default": 600,
+              "values": [],
+              "description": "Seconds before the process is killed. `0` is raised to `1`."
+            },
+            {
+              "path": "hooks.<EventName>[].hooks[].statusMessage",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Label shown in the terminal UI while the hook runs."
+            },
+            {
+              "path": "hooks.<EventName>[].hooks[].async",
+              "type": "boolean",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "`true` makes the hook observation-only."
+            },
+            {
+              "path": "hooks.<EventName>[].hooks[].onFailure",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Handler that runs only when this one fails or times out. It may not set `async` or `if`; up to three levels deep."
+            },
+            {
+              "path": "hooks.<EventName>[].hooks[].commandWindows",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Used instead of `command` on Windows. `command_windows` is also accepted."
+            },
+            {
+              "path": "hooks.<EventName>[].hooks[].outputCapabilities",
+              "type": "array of strings",
+              "required": false,
+              "default": null,
+              "values": [
+                "skills.v1"
+              ],
+              "description": "Only on a foreground UserPromptSubmit or PostToolUse handler."
+            },
+            {
+              "path": "hooks.<EventName>[].hooks[].if",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Compatibility selector for the shell tool on PreToolUse, PermissionRequest and PostToolUse; inactive with a warning elsewhere."
+            }
+          ],
+          "example": {
+            "hooks": {
+              "UserPromptSubmit": [
+                {
+                  "hooks": [
+                    {
+                      "type": "command",
+                      "command": "cat >> .muse/prompts.log",
+                      "timeout": 10
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "file": "settings.json",
+          "part": "hook settings that are valid only in the settings file",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "managed_hooks_path",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Path of the managed hooks file. A relative path resolves against the settings file's directory."
+            },
+            {
+              "path": "managed_hooks_env_vars",
+              "type": "array of strings",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Environment variables passed to managed hooks only. Provider credential names are refused."
+            },
+            {
+              "path": "hooks.state",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Reserved by Muse Code for per-hook enablement."
+            },
+            {
+              "path": "max_consecutive_stop_hook_continuations",
+              "type": "integer",
+              "required": false,
+              "default": 8,
+              "values": [],
+              "description": "Consecutive times Stop and SubagentStop hooks may keep the model working in one turn."
+            }
+          ],
+          "example": {
+            "schema_version": 1,
+            "managed_hooks_path": "managed-hooks.json",
+            "managed_hooks_env_vars": [
+              "CI_TOKEN"
+            ]
+          }
+        },
+        {
+          "file": ".muse-plugin/plugin.json",
+          "part": "capabilities.hooks[] entry; selected by event only, with no matcher",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Capability id; unique among hooks."
+            },
+            {
+              "path": "event",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [
+                "SessionStart",
+                "UserPromptSubmit",
+                "PreToolUse",
+                "PermissionRequest",
+                "PostToolUse",
+                "PostToolUseFailure",
+                "PostToolBatch",
+                "PreLLMCall",
+                "PostLLMCall",
+                "PreCompact",
+                "PostCompact",
+                "SubagentStart",
+                "SubagentStop",
+                "Stop",
+                "StopFailure",
+                "SessionEnd",
+                "Notification"
+              ],
+              "description": "Event name."
+            },
+            {
+              "path": "command",
+              "type": "array of strings",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Argv, run without a shell. The one element that spells a relative path in the package is rewritten to the installed copy."
+            },
+            {
+              "path": "timeoutMs",
+              "type": "unsigned integer",
+              "required": false,
+              "default": 600000,
+              "values": [],
+              "description": "Milliseconds. Values below 1000 are raised to 1000."
+            },
+            {
+              "path": "statusMessage",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Text shown while the hook runs."
+            },
+            {
+              "path": "async",
+              "type": "boolean",
+              "required": false,
+              "default": false,
+              "values": [],
+              "description": "`true` makes the hook observation-only."
+            },
+            {
+              "path": "compatibilityName",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Tool matcher name; only on PreToolUse, PermissionRequest, PostToolUse and PostToolUseFailure. 1 to 80 ASCII letters, digits or underscores."
+            },
+            {
+              "path": "outputCapabilities",
+              "type": "array",
+              "required": false,
+              "default": [],
+              "values": [
+                "skills.v1"
+              ],
+              "description": "Only on a foreground UserPromptSubmit or PostToolUse hook."
+            }
+          ],
+          "example": {
+            "id": "log-tool-use",
+            "event": "PostToolUse",
+            "command": [
+              "sh",
+              "hooks/log-tool-use.sh"
+            ],
+            "timeoutMs": 5000,
+            "statusMessage": "Logging tool use"
+          }
+        },
+        {
+          "file": "hook payload",
+          "part": "stdin, common fields for all events",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "hook_event_name",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "The event name."
+            },
+            {
+              "path": "session_id",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "The session."
+            },
+            {
+              "path": "turn_id",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "The turn. Omitted on SessionStart and SessionEnd."
+            },
+            {
+              "path": "cwd",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Working directory the hook runs in."
+            },
+            {
+              "path": "transcript_path",
+              "type": "string or null",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Session transcript file, when one exists."
+            },
+            {
+              "path": "model",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Model in use."
+            },
+            {
+              "path": "permission_mode",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "The session's permission mode."
+            },
+            {
+              "path": "model_provider",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Provider id, when Muse Code knows it. Omitted for Claude, GPT and Gemini models served through the Meta gateway."
+            },
+            {
+              "path": "agent_id",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Child agent session; only on PostToolBatch and StopFailure."
+            },
+            {
+              "path": "agent_type",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Added together with agent_id."
+            }
+          ],
+          "example": {
+            "hook_event_name": "UserPromptSubmit",
+            "prompt": "hello hooks",
+            "session_id": "01a0ae0d-1cdf-7221-b5e5-96159c9a1ec0",
+            "turn_id": "96fcdb40-11de-46e5-bce7-84d8c45c7a68",
+            "cwd": "/private/tmp/hooks-scratch/project",
+            "transcript_path": null,
+            "model": "unknown",
+            "permission_mode": "default"
+          }
+        },
+        {
+          "file": "hook payload",
+          "part": "SessionStart stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "source",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [
+                "startup",
+                "resume",
+                "clear",
+                "compact",
+                "fork"
+              ],
+              "description": "Why the session started."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "UserPromptSubmit stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "prompt",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The submitted text."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "PreToolUse stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "tool_name",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The tool."
+            },
+            {
+              "path": "tool_input",
+              "type": "object or string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Tool arguments parsed as JSON, the raw string when they are not JSON, or {} when empty."
+            },
+            {
+              "path": "tool_use_id",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Id of the tool call."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "PermissionRequest stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "tool_name",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The tool."
+            },
+            {
+              "path": "tool_input",
+              "type": "object or string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The tool arguments."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "PostToolUse stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "tool_name",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The tool."
+            },
+            {
+              "path": "tool_input",
+              "type": "object or string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The tool arguments."
+            },
+            {
+              "path": "tool_use_id",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Id of the tool call."
+            },
+            {
+              "path": "tool_response",
+              "type": "string or object",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The tool's own result: a string for text tools, an object for structured tools."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "PostToolUseFailure stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "tool_name",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The tool."
+            },
+            {
+              "path": "tool_input",
+              "type": "object or string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The tool arguments."
+            },
+            {
+              "path": "tool_use_id",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Id of the tool call."
+            },
+            {
+              "path": "error",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The error."
+            },
+            {
+              "path": "is_interrupt",
+              "type": "boolean",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Currently always `false`."
+            },
+            {
+              "path": "duration_ms",
+              "type": "number",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Duration of the call."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "PostToolBatch stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "tool_calls",
+              "type": "array of objects",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "One entry per committed call."
+            },
+            {
+              "path": "tool_calls[].tool_name",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The tool."
+            },
+            {
+              "path": "tool_calls[].tool_input",
+              "type": "object or string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The tool arguments."
+            },
+            {
+              "path": "tool_calls[].tool_use_id",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Id of the tool call."
+            },
+            {
+              "path": "tool_calls[].tool_response",
+              "type": "string or object",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The tool's result."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "PreLLMCall stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "provider",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Provider."
+            },
+            {
+              "path": "request_id",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Request id."
+            },
+            {
+              "path": "attempt",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Attempt."
+            },
+            {
+              "path": "step",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Step."
+            },
+            {
+              "path": "messages",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Message summaries, with text previews of at most 256 characters."
+            },
+            {
+              "path": "message_count",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Number of messages."
+            },
+            {
+              "path": "tools",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Tool summaries."
+            },
+            {
+              "path": "tool_count",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Number of tools."
+            },
+            {
+              "path": "options",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Request options."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "PostLLMCall stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "provider",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Provider."
+            },
+            {
+              "path": "request_id",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Request id."
+            },
+            {
+              "path": "attempt",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Attempt."
+            },
+            {
+              "path": "step",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Step."
+            },
+            {
+              "path": "status",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Status."
+            },
+            {
+              "path": "response_id",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Response id."
+            },
+            {
+              "path": "usage",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Token usage."
+            },
+            {
+              "path": "finish_reason",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Finish reason."
+            },
+            {
+              "path": "error",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Error."
+            },
+            {
+              "path": "output_text_preview",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Preview of the output text."
+            },
+            {
+              "path": "tool_call_count",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Number of tool calls."
+            },
+            {
+              "path": "messages",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Message summaries, with text previews of at most 256 characters."
+            },
+            {
+              "path": "message_count",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Number of messages."
+            },
+            {
+              "path": "tools",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Tool summaries."
+            },
+            {
+              "path": "tool_count",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Number of tools."
+            },
+            {
+              "path": "options",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Request options."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "PreCompact and PostCompact stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "trigger",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "What started the compaction."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "SubagentStart stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "subagent_id",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The child agent id; the matcher is tested against it."
+            },
+            {
+              "path": "child_session_id",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The child session."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "SubagentStop stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "subagent_id",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The child agent id; the matcher is tested against it."
+            },
+            {
+              "path": "child_session_id",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The child session."
+            },
+            {
+              "path": "stop_hook_active",
+              "type": "boolean",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Whether an earlier stop hook already intervened."
+            },
+            {
+              "path": "last_assistant_message",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The last assistant message."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "Stop stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "stop_hook_active",
+              "type": "boolean",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "`true` when an earlier Stop hook already kept the model working this turn."
+            },
+            {
+              "path": "last_assistant_message",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "The last assistant message."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "StopFailure stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "error",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Failure category."
+            },
+            {
+              "path": "error_details",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Present only when available."
+            },
+            {
+              "path": "last_assistant_message",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Present only when available."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "SessionEnd stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "reason",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Why the session ended."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "Notification stdin, added to the common fields",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "notification_type",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [
+                "permission_prompt"
+              ],
+              "description": "Kind of notification."
+            },
+            {
+              "path": "title",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Title."
+            },
+            {
+              "path": "message",
+              "type": null,
+              "required": null,
+              "default": null,
+              "values": [],
+              "description": "Message."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook payload",
+          "part": "stdout, all events. The schema is closed: an unknown key or a key the event does not allow rejects the whole output",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "systemMessage",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Shown to the user as a brief notice; at most 1000 characters."
+            },
+            {
+              "path": "suppressOutput",
+              "type": "boolean",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Accepted for compatibility; no effect."
+            },
+            {
+              "path": "continue",
+              "type": "boolean",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Every event except PreToolUse, PermissionRequest and Notification. `false` stops the turn on SessionStart, PostToolUse, PostToolUseFailure, PostToolBatch and Stop, and vetoes the compaction on PreCompact."
+            },
+            {
+              "path": "stopReason",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Reason recorded with the stop; allowed where `continue` is."
+            },
+            {
+              "path": "decision",
+              "type": "string or object",
+              "required": false,
+              "default": null,
+              "values": [
+                "block"
+              ],
+              "description": "`block` blocks the action, on events that can block, and needs a non-empty reason. On PermissionRequest it is an older spelling of hookSpecificOutput.decision."
+            },
+            {
+              "path": "reason",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "The block reason; required with `decision: block`."
+            },
+            {
+              "path": "hookSpecificOutput",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Container for the event's own fields."
+            },
+            {
+              "path": "hookSpecificOutput.hookEventName",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Required inside hookSpecificOutput; must equal the event that ran."
+            },
+            {
+              "path": "hookSpecificOutput.additionalContext",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Added to the model's context on SessionStart, SubagentStart, UserPromptSubmit, PreToolUse, PostToolUse, PostToolUseFailure, PostToolBatch, PreLLMCall and PostLLMCall."
+            }
+          ],
+          "example": {
+            "decision": "block",
+            "reason": "..."
+          }
+        },
+        {
+          "file": "hook payload",
+          "part": "PreToolUse stdout, fields only this event accepts",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "hookSpecificOutput.permissionDecision",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                "deny",
+                "ask",
+                "allow"
+              ],
+              "description": "`deny` needs a reason, `ask` forces the approval prompt, `allow` is accepted only together with updatedInput and does not skip approval."
+            },
+            {
+              "path": "hookSpecificOutput.permissionDecisionReason",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Required with `deny`; an error without permissionDecision."
+            },
+            {
+              "path": "hookSpecificOutput.updatedInput",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Replaces the tool input. The rewritten call still goes through approval."
+            }
+          ],
+          "example": {
+            "hookSpecificOutput": {
+              "hookEventName": "PreToolUse",
+              "permissionDecision": "deny",
+              "permissionDecisionReason": "..."
+            }
+          }
+        },
+        {
+          "file": "hook payload",
+          "part": "PermissionRequest stdout, fields only this event accepts",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "hookSpecificOutput.decision",
+              "type": "object",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Answers the pending approval."
+            },
+            {
+              "path": "hookSpecificOutput.decision.behavior",
+              "type": "string",
+              "required": null,
+              "default": null,
+              "values": [
+                "allow",
+                "deny"
+              ],
+              "description": "Approve or reject the call."
+            },
+            {
+              "path": "hookSpecificOutput.decision.message",
+              "type": "string",
+              "required": false,
+              "default": "PermissionRequest hook denied approval",
+              "values": [],
+              "description": "The reason for a deny."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "hook test fixture",
+          "part": "JSON file for `muse plugins hook test <plugin>:<hook> --fixture <file>`",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "event",
+              "type": "string",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "The hook's event, as PostToolUse or post_tool_use."
+            },
+            {
+              "path": "stdin",
+              "type": "object",
+              "required": true,
+              "default": null,
+              "values": [],
+              "description": "Written to the hook's stdin verbatim."
+            },
+            {
+              "path": "matcher_input",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Tool name a tool-event hook is matched against."
+            },
+            {
+              "path": "cwd",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Working directory of the process. Defaults to the current directory."
+            }
+          ],
+          "example": {
+            "event": "PostToolUse",
+            "stdin": {
+              "hook_event_name": "PostToolUse",
+              "session_id": "test-session",
+              "cwd": "/tmp",
+              "tool_name": "read_file",
+              "tool_input": {
+                "path": "README.md"
+              },
+              "tool_response": {
+                "ok": true
+              }
+            }
+          }
+        }
+      ],
+      "invocation": "Events: SessionStart, UserPromptSubmit, PreToolUse, PermissionRequest, PostToolUse, PostToolUseFailure, PostToolBatch, PreLLMCall, PostLLMCall, PreCompact, PostCompact, SubagentStart, SubagentStop, Stop, StopFailure, SessionEnd, Notification. Files are read at session start. Exit 0 succeeds; exit 2 with text on stderr blocks on events that can block; any other code is a failure and the session continues.",
+      "precedence": "All matching handlers start together. Their answers apply in the order managed, user, project, and file order within a source; when two PreToolUse hooks rewrite the input, the last one wins.",
+      "sources": [
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/hooks/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/hook-events/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/manifest/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/hooks/",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/compatibility/",
+        "https://dev.meta.ai/docs/muse-code/extending.md",
+        "https://dev.meta.ai/docs/muse-code/changelog.md"
+      ],
+      "notes": [
+        "Pages disagree on the event list. The user manual and the hooks guide list 17 events. The event reference's table adds `SessionFork` and `ToolUseStart` (observation only), but its compatibility table still says 17. The 1.4.0 changelog adds an observation-only `Interrupt` hook that neither page describes.",
+        "Project hooks need a trusted workspace; user and managed hooks do not. Plugin hooks need `muse plugins approve`.",
+        "Hooks run outside the sandbox and approval, in a cleared environment with a short allowlist. Muse Code sets MUSE_SESSION_ID and MUSE_THREAD_ID; plugin hooks also get MUSE_PLUGIN_ID, MUSE_PLUGIN_ROOT and MUSE_PLUGIN_DATA_DIR.",
+        "A handler with an unknown key is skipped. A known field with the wrong type rejects the whole file.",
+        "Skipped with a warning: `shell`, `args`, `condition`, `rewakeMessage`, `rewakeSummary`, `once: true`, `asyncRewake: true`. `silent` is accepted and ignored.",
+        "A managed file can use a stricter form where every handler has `name` and `timeout_ms`; its full schema is not documented.",
+        "hooks/hooks.json is the hook file of an imported Claude Code or Codex plugin. It uses the settings-level shape; Codex plugins may not use Notification, PostToolUseFailure, StopFailure or PostToolBatch.",
+        "Limits: 256 KiB stdin, 16 KiB each for stdout and stderr.",
+        "The docs do not give types for the PreLLMCall and PostLLMCall fields and some others; those types are null.",
+        "The Muse Code developer docs (site version 1.5) state that their hook, skill, MCP and plugin facts were checked against Muse Code 1.3.0. The changelog's latest release at capture is 1.5.5."
+      ]
+    },
+    "policies": {
+      "status": "supported",
+      "vendor_term": "Permissions and safety: permission profiles, approval modes, sandbox, workspace trust",
+      "summary": "Two independent layers: approval of tool calls and an OS-enforced sandbox for shell commands. A permission profile sets the posture a session starts in.",
+      "locations": [
+        {
+          "scope": "user",
+          "path": "~/.config/muse/settings.json",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.config/muse/trust.json",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "settings.json",
+          "part": "permissions",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "permissions.default_profile",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                ":ask-me",
+                ":auto-review",
+                ":unrestricted"
+              ],
+              "description": "Profile a new session starts in. The changelog writes these ids; Read-only is also a built-in profile, but its id is not documented."
+            },
+            {
+              "path": "approval_judge.child_session_log",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                "retained"
+              ],
+              "description": "`retained` keeps the automatic reviewer's own session logs (changelog)."
+            }
+          ],
+          "example": {
+            "schema_version": 1,
+            "permissions": {
+              "default_profile": ":ask-me"
+            }
+          }
+        },
+        {
+          "file": "permission profile",
+          "part": "keys of a custom profile named in the changelog; the full schema and where a profile is declared are not documented",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "network.local_ports",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [
+                "allow",
+                "ask",
+                "deny"
+              ],
+              "description": "Verdict per local development port for sandboxed commands."
+            },
+            {
+              "path": "network.targets",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Network targets. A loopback entry is rejected; use network.local_ports."
+            },
+            {
+              "path": "workspace_roots",
+              "type": null,
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Extra workspace roots."
+            }
+          ],
+          "example": null
+        },
+        {
+          "file": "muse command line",
+          "part": "launch flags",
+          "schema_url": null,
+          "fields": [
+            {
+              "path": "--approval-mode",
+              "type": "string",
+              "required": false,
+              "default": "on-request",
+              "values": [
+                "on-request",
+                "untrusted",
+                "never"
+              ],
+              "description": "When a tool call stops for approval."
+            },
+            {
+              "path": "--approval-judge",
+              "type": "string",
+              "required": false,
+              "default": null,
+              "values": [
+                "on",
+                "off"
+              ],
+              "description": "Built-in automatic review of prompt-bound calls."
+            },
+            {
+              "path": "--sandbox-network",
+              "type": "string",
+              "required": false,
+              "default": "proxy-only",
+              "values": [
+                "proxy-only",
+                "restricted",
+                "unrestricted"
+              ],
+              "description": "Network access of sandboxed commands. `enabled` is a deprecated name of `unrestricted`."
+            },
+            {
+              "path": "--disable-approval",
+              "type": "flag",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Skip approval prompts, keep the sandbox."
+            },
+            {
+              "path": "--disable-sandbox",
+              "type": "flag",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Keep approval, skip the sandbox. Also removes workspace confinement from file tools and opens the network."
+            },
+            {
+              "path": "--trust-workspace",
+              "type": "flag",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "Trust the workspace for this run."
+            },
+            {
+              "path": "--yolo",
+              "type": "flag",
+              "required": false,
+              "default": null,
+              "values": [],
+              "description": "No approval, no sandbox, workspace trusted."
+            }
+          ],
+          "example": null
+        }
+      ],
+      "invocation": "Checked before each tool call with side effects. A compound shell command is reviewed stage by stage. Built-in profiles: Ask me, Auto-review (default), Unrestricted, Read-only.",
+      "precedence": "A deny rule always overrides an allow rule. Among rules with the same effect, the more specific one applies. Managed policy wins over `-c` overrides.",
+      "sources": [
+        "https://dev.meta.ai/docs/muse-code/permissions.md",
+        "https://dev.meta.ai/docs/muse-code/configuration.md",
+        "https://dev.meta.ai/docs/muse-code/extending.md",
+        "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/",
+        "https://dev.meta.ai/docs/cookbook/staged-approvals.md",
+        "https://dev.meta.ai/docs/cookbook/immutable-guardrails.md",
+        "https://dev.meta.ai/docs/muse-code/changelog.md"
+      ],
+      "notes": [
+        "\"Always allow in this workspace\" saves a command-prefix rule for one workspace root in `approval-policy.json`. Pages disagree on its folder: the changelog places approval rules in ~/.config/muse, while a cookbook recipe says .muse/ holds the saved approval policy. Its schema is not documented.",
+        "Workspace trust is stored in trust.json next to settings.json. It gates project instructions, skills, agents, hooks, workflows and .mcp.json, but not committed project memory.",
+        "In the sandbox, .git, .muse and .agents stay read-only inside the workspace. The changelog (1.4.8) makes .agents/plans/ writable.",
+        "The sandbox uses Seatbelt on macOS, a bundled bubblewrap helper on Linux and a Windows sandbox. MCP servers and hooks run outside it.",
+        "Administrators can check a managed document with `muse config validate --plane <defaults|policy> --file <path>`. The document's path and schema are not documented.",
+        "`MUSE_PERMISSION_PROFILE_FAIL_OPEN=1` runs a profile that cannot be enforced as read-only instead of refusing it."
+      ]
+    },
+    "memory": {
+      "status": "supported",
+      "vendor_term": "Local memory",
+      "summary": "Markdown notes kept between sessions, with an index file and one file per topic.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/memory/",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "MEMORY.md",
+          "part": "index: plain Markdown with one line per topic file. Topic files are plain Markdown; no frontmatter is documented",
+          "schema_url": null,
+          "fields": [],
+          "example": null
+        }
+      ],
+      "invocation": "At session start Muse Code injects MEMORY.md and a list of up to 48 other Markdown file paths. The agent reads files on demand, and a background observer can add a relevant note.",
+      "precedence": null,
+      "sources": [
+        "https://dev.meta.ai/docs/muse-code/configuration.md",
+        "https://dev.meta.ai/docs/muse-code/extending.md",
+        "https://dev.meta.ai/docs/muse-code/permissions.md",
+        "https://dev.meta.ai/docs/muse-code/changelog.md"
+      ],
+      "notes": [
+        "Three scopes: personal project memory (the default; private, outside the repository), project memory (.agents/memory/, committed) and personal memory (all projects). The paths of the two personal scopes are not documented.",
+        "Committed project memory loads even in an untrusted workspace.",
+        "The bundled /migrate skill imports Claude Code or Codex memory notes."
+      ]
+    }
+  },
+  "other_features": [
+    "MCP servers",
+    "Plugins",
+    "Plugin marketplaces",
+    "Workflows",
+    "Background observer agents (reminders)",
+    "Session messaging",
+    "Goals",
+    "Loops and scheduled jobs",
+    "Headless runs (muse exec)",
+    "Session protocol (muse serve) and SDKs",
+    "Editor integration (Agent Client Protocol)",
+    "Custom cloud provider endpoints",
+    "Enterprise managed configuration",
+    "Import from Claude Code and Codex",
+    "Voice input",
+    "Image, video and 3D asset generation"
+  ],
+  "vendor": {
+    "doc_urls": [
+      "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/",
+      "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/mcp-servers/",
+      "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/",
+      "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/manifest/",
+      "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/cli/",
+      "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/packages-and-capabilities/",
+      "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/compatibility/",
+      "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/concepts/marketplaces-and-updates/",
+      "https://dev.meta.ai/docs/muse-code/configuration.md",
+      "https://dev.meta.ai/docs/muse-code/extending.md",
+      "https://dev.meta.ai/docs/muse-code/cloud-providers.md",
+      "https://dev.meta.ai/docs/muse-code/cloud-providers/gcp.md",
+      "https://dev.meta.ai/docs/muse-code/workflows.md",
+      "https://dev.meta.ai/docs/muse-code/interactive.md",
+      "https://dev.meta.ai/docs/cookbook/subagent-fanout.md",
+      "https://dev.meta.ai/docs/muse-code/changelog.md",
+      "https://meta-models.github.io/muse-code-sdk/1.5/guides/editors-acp/"
+    ],
+    "formats": [
+      {
+        "file": "settings.json",
+        "part": "general settings; no published schema or full key reference was found",
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "schema_version",
+            "type": "integer",
+            "required": true,
+            "default": null,
+            "values": [
+              1
+            ],
+            "description": "Must be 1; a file without it is rejected."
+          },
+          {
+            "path": "model",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Model a session starts on. /models saves the last choice here."
+          },
+          {
+            "path": "tools.web_search.mode",
+            "type": "string",
+            "required": false,
+            "default": "client",
+            "values": [
+              "client",
+              "hosted",
+              "off"
+            ],
+            "description": "Web search mode. `off` also turns off web fetch."
+          },
+          {
+            "path": "tools.web_fetch.enabled",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": "Lets the model read web pages."
+          },
+          {
+            "path": "telemetry.enabled",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": "Usage events to Meta. On by default."
+          },
+          {
+            "path": "tui.feedback_enabled",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": "The /feedback and /bug commands."
+          },
+          {
+            "path": "tui.terminal_background",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [
+              "auto",
+              "light",
+              "dark"
+            ],
+            "description": "Terminal theme, set with /theme. Values are from the changelog, which later adds a high-contrast theme."
+          },
+          {
+            "path": "contributor_mode_enabled",
+            "type": "boolean",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Contributor mode. On by default for subscriptions."
+          },
+          {
+            "path": "session_retention_days",
+            "type": "integer",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Delete saved sessions not opened for this many days. Unset keeps them forever. macOS and Linux only."
+          },
+          {
+            "path": "runtime_capabilities",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Capability switches, and review decisions for plugin capabilities."
+          },
+          {
+            "path": "runtime_capabilities.<stable-id>.enabled",
+            "type": "boolean",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Review decision for a plugin capability."
+          },
+          {
+            "path": "runtime_capabilities.<stable-id>.trusted_definition_hash",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "The definition the decision applies to."
+          },
+          {
+            "path": "mcp_oauth_dynamic_client_registration",
+            "type": "boolean",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "`false` stops `muse mcp login` from registering clients automatically."
+          },
+          {
+            "path": "plugins.<plugin-id>.enabled",
+            "type": "boolean",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Switch for a built-in plugin, such as skill-reminder or verify-reminder (changelog)."
+          }
+        ],
+        "example": {
+          "schema_version": 1,
+          "tools": {
+            "web_search": {
+              "mode": "off"
+            },
+            "web_fetch": {
+              "enabled": false
+            }
+          },
+          "telemetry": {
+            "enabled": false
+          },
+          "tui": {
+            "feedback_enabled": false
+          },
+          "contributor_mode_enabled": false
+        }
+      },
+      {
+        "file": "settings.json",
+        "part": "cloud provider settings, kept in a separate configuration directory",
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "provider",
+            "type": "string",
+            "required": null,
+            "default": null,
+            "values": [
+              "meta"
+            ],
+            "description": "Provider whose requests go to base_url."
+          },
+          {
+            "path": "endpoint_transport.base_url",
+            "type": "string",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "The cloud provider's endpoint."
+          },
+          {
+            "path": "endpoint_transport.auth",
+            "type": "string",
+            "required": null,
+            "default": null,
+            "values": [
+              "command"
+            ],
+            "description": "Get the credential by running bearer_command."
+          },
+          {
+            "path": "endpoint_transport.bearer_command",
+            "type": "array of strings",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "Command and arguments that print one token. Run without a shell."
+          },
+          {
+            "path": "endpoint_transport.bearer_refresh_secs",
+            "type": "integer",
+            "required": false,
+            "default": 3000,
+            "values": [],
+            "description": "Seconds between runs of bearer_command."
+          },
+          {
+            "path": "model_catalog",
+            "type": "array of objects",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "One row for each model."
+          },
+          {
+            "path": "model_catalog[].provider_id",
+            "type": "string",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "Keep as shown in the example."
+          },
+          {
+            "path": "model_catalog[].profile_id",
+            "type": "string",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "Keep as shown in the example."
+          },
+          {
+            "path": "model_catalog[].model_id",
+            "type": "string",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "Model id; on Azure also the deployment name."
+          },
+          {
+            "path": "model_catalog[].context_limit",
+            "type": "integer",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "Context limit Muse Code assumes for a model it has no other details for."
+          },
+          {
+            "path": "model_catalog[].is_default",
+            "type": "boolean",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Marks the default model."
+          },
+          {
+            "path": "model_catalog[].display_label",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Name in /models."
+          },
+          {
+            "path": "model_catalog[].reasoning_effort_variants",
+            "type": "array of objects",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Efforts to offer. Without it, efforts up to `xhigh`."
+          },
+          {
+            "path": "model_catalog[].reasoning_effort_variants[].tier",
+            "type": "string",
+            "required": null,
+            "default": null,
+            "values": [
+              "minimal",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "description": "Effort level."
+          }
+        ],
+        "example": {
+          "schema_version": 1,
+          "provider": "meta",
+          "model": "muse-spark-1.3",
+          "endpoint_transport": {
+            "base_url": "https://aiplatform.googleapis.com/v1/projects/<PROJECT_ID>/locations/global/publishers/meta/v1",
+            "auth": "command",
+            "bearer_command": [
+              "gcloud",
+              "auth",
+              "print-access-token"
+            ]
+          }
+        }
+      },
+      {
+        "file": "settings.json",
+        "part": "MCP servers, developer docs",
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "mcpServers",
+            "type": "object",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "Servers by name."
+          },
+          {
+            "path": "mcpServers.<server>.type",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [
+              "stdio",
+              "streamable-http"
+            ],
+            "description": "Inferred from `command` or `url` when omitted. settings.json also accepts `http`."
+          },
+          {
+            "path": "mcpServers.<server>.command",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "stdio only; required there. Run directly, not through a shell."
+          },
+          {
+            "path": "mcpServers.<server>.args",
+            "type": "array of strings",
+            "required": false,
+            "default": [],
+            "values": [],
+            "description": "stdio only."
+          },
+          {
+            "path": "mcpServers.<server>.env",
+            "type": "object of strings",
+            "required": false,
+            "default": {},
+            "values": [],
+            "description": "stdio only. Values may use ${VAR}, ${VAR:-default} and $$."
+          },
+          {
+            "path": "mcpServers.<server>.cwd",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "stdio only. Defaults to the session working directory."
+          },
+          {
+            "path": "mcpServers.<server>.framing",
+            "type": "string",
+            "required": false,
+            "default": "auto",
+            "values": [
+              "auto",
+              "line_delimited_json",
+              "content_length"
+            ],
+            "description": "stdio only."
+          },
+          {
+            "path": "mcpServers.<server>.url",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "streamable HTTP only; required there."
+          },
+          {
+            "path": "mcpServers.<server>.headers",
+            "type": "object of strings",
+            "required": false,
+            "default": {},
+            "values": [],
+            "description": "streamable HTTP only. The MCP guide (checked on 1.3.0) says ${VAR} is not expanded here; the 1.4.4 changelog says url and header values now expand it."
+          },
+          {
+            "path": "mcpServers.<server>.enabled",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": "`false` keeps the entry but never starts it."
+          },
+          {
+            "path": "mcpServers.<server>.required",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "`true` makes a startup failure block model turns."
+          },
+          {
+            "path": "mcpServers.<server>.startup_timeout_sec",
+            "type": "number",
+            "required": false,
+            "default": 30,
+            "values": [],
+            "description": "Seconds for the handshake and each initial list."
+          },
+          {
+            "path": "mcpServers.<server>.tool_timeout_sec",
+            "type": "number",
+            "required": false,
+            "default": 300,
+            "values": [],
+            "description": "Seconds for each tool call, resource read and prompt fetch."
+          },
+          {
+            "path": "mcpServers.<server>.enabled_tools",
+            "type": "array of strings",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Accepted, but not acted on in 1.3.0."
+          },
+          {
+            "path": "mcpServers.<server>.disabled_tools",
+            "type": "array of strings",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Accepted, but not acted on in 1.3.0."
+          }
+        ],
+        "example": {
+          "schema_version": 1,
+          "mcpServers": {
+            "docs": {
+              "type": "stdio",
+              "command": "python3",
+              "args": [
+                "/opt/docs-mcp/server.py",
+                "--stdio"
+              ],
+              "required": false
+            }
+          }
+        }
+      },
+      {
+        "file": "settings.json",
+        "part": "MCP servers, user manual spellings. The developer docs call these legacy; using both spellings disables MCP for the session",
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "mcp_servers",
+            "type": "object",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "Servers by name."
+          },
+          {
+            "path": "mcp_servers.<server>.transport",
+            "type": "string",
+            "required": null,
+            "default": null,
+            "values": [
+              "stdio",
+              "streamable_http"
+            ],
+            "description": "Transport."
+          },
+          {
+            "path": "mcp_servers.<server>.command",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "stdio."
+          },
+          {
+            "path": "mcp_servers.<server>.args",
+            "type": "array of strings",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "stdio."
+          },
+          {
+            "path": "mcp_servers.<server>.env",
+            "type": "object of strings",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "stdio."
+          },
+          {
+            "path": "mcp_servers.<server>.url",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "streamable_http."
+          },
+          {
+            "path": "mcp_servers.<server>.headers",
+            "type": "object of strings",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "streamable_http."
+          },
+          {
+            "path": "mcp_servers.<server>.enabled",
+            "type": "boolean",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Whether the server is on."
+          },
+          {
+            "path": "mcp_servers.<server>.mode",
+            "type": "string",
+            "required": false,
+            "default": "required",
+            "values": [
+              "required",
+              "optional"
+            ],
+            "description": "The user manual gives `required` as the default. The developer docs say a server is optional unless set otherwise (checked on 1.3.0)."
+          },
+          {
+            "path": "mcp_servers.<server>.framing",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "stdio only."
+          }
+        ],
+        "example": {
+          "mcp_servers": {
+            "my-tools": {
+              "transport": "stdio",
+              "command": "my-mcp-server",
+              "args": []
+            }
+          }
+        }
+      },
+      {
+        "file": ".mcp.json",
+        "part": "project MCP servers; needs a trusted workspace. Read from the repository root and each directory down to the working directory; the closer file wins, and all win over settings.json",
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "$schema",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Optional."
+          },
+          {
+            "path": "mcpServers",
+            "type": "object",
+            "required": null,
+            "default": null,
+            "values": [],
+            "description": "Servers by name."
+          },
+          {
+            "path": "mcpServers.<server>.type",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [
+              "stdio",
+              "streamable-http"
+            ],
+            "description": "Inferred from `command` or `url` when omitted."
+          },
+          {
+            "path": "mcpServers.<server>.command",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "stdio only; required there. Run directly, not through a shell."
+          },
+          {
+            "path": "mcpServers.<server>.args",
+            "type": "array of strings",
+            "required": false,
+            "default": [],
+            "values": [],
+            "description": "stdio only."
+          },
+          {
+            "path": "mcpServers.<server>.env",
+            "type": "object of strings",
+            "required": false,
+            "default": {},
+            "values": [],
+            "description": "stdio only. Values may use ${VAR}, ${VAR:-default} and $$."
+          },
+          {
+            "path": "mcpServers.<server>.cwd",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "stdio only. Defaults to the session working directory."
+          },
+          {
+            "path": "mcpServers.<server>.framing",
+            "type": "string",
+            "required": false,
+            "default": "auto",
+            "values": [
+              "auto",
+              "line_delimited_json",
+              "content_length"
+            ],
+            "description": "stdio only."
+          },
+          {
+            "path": "mcpServers.<server>.url",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "streamable HTTP only; required there."
+          },
+          {
+            "path": "mcpServers.<server>.headers",
+            "type": "object of strings",
+            "required": false,
+            "default": {},
+            "values": [],
+            "description": "streamable HTTP only. The MCP guide (checked on 1.3.0) says ${VAR} is not expanded here; the 1.4.4 changelog says url and header values now expand it."
+          },
+          {
+            "path": "mcpServers.<server>.enabled",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": "`false` keeps the entry but never starts it."
+          },
+          {
+            "path": "mcpServers.<server>.required",
+            "type": "boolean",
+            "required": false,
+            "default": false,
+            "values": [],
+            "description": "`true` makes a startup failure block model turns."
+          },
+          {
+            "path": "mcpServers.<server>.startup_timeout_sec",
+            "type": "number",
+            "required": false,
+            "default": 30,
+            "values": [],
+            "description": "Seconds for the handshake and each initial list."
+          },
+          {
+            "path": "mcpServers.<server>.tool_timeout_sec",
+            "type": "number",
+            "required": false,
+            "default": 300,
+            "values": [],
+            "description": "Seconds for each tool call, resource read and prompt fetch."
+          },
+          {
+            "path": "mcpServers.<server>.enabled_tools",
+            "type": "array of strings",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Accepted, but not acted on in 1.3.0."
+          },
+          {
+            "path": "mcpServers.<server>.disabled_tools",
+            "type": "array of strings",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Accepted, but not acted on in 1.3.0."
+          }
+        ],
+        "example": {
+          "mcpServers": {
+            "issues": {
+              "type": "streamable-http",
+              "url": "https://issues.example.com/mcp"
+            }
+          }
+        }
+      },
+      {
+        "file": ".muse-plugin/plugin.json",
+        "part": "native plugin manifest",
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "schemaVersion",
+            "type": "integer",
+            "required": true,
+            "default": null,
+            "values": [
+              1
+            ],
+            "description": "Must be 1."
+          },
+          {
+            "path": "name",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Plugin id: ^[a-z0-9][a-z0-9._-]{0,79}$, and not a reserved id."
+          },
+          {
+            "path": "displayName",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Name shown in listings. interface.displayName is a fallback."
+          },
+          {
+            "path": "version",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Any non-blank string; never compared."
+          },
+          {
+            "path": "description",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Non-empty."
+          },
+          {
+            "path": "compat",
+            "type": "object",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Format declaration."
+          },
+          {
+            "path": "compat.manifestDir",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [
+              ".muse-plugin"
+            ],
+            "description": "Must equal the directory of the manifest."
+          },
+          {
+            "path": "compat.source",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Informational. Write `native`."
+          },
+          {
+            "path": "capabilities",
+            "type": "object",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Capability families; a missing family means no entries."
+          },
+          {
+            "path": "capabilities.skills[].id",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Unique among skills."
+          },
+          {
+            "path": "capabilities.skills[].path",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Path to a SKILL.md."
+          },
+          {
+            "path": "capabilities.skills[].enabledDefault",
+            "type": "boolean",
+            "required": false,
+            "default": true,
+            "values": [],
+            "description": "Enabled when nobody has toggled it."
+          },
+          {
+            "path": "capabilities.commands",
+            "type": "array of objects",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "See the commands faculty."
+          },
+          {
+            "path": "capabilities.hooks",
+            "type": "array of objects",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "See the hooks faculty."
+          },
+          {
+            "path": "capabilities.mcpServers[].id",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Unique among MCP servers."
+          },
+          {
+            "path": "capabilities.mcpServers[].transport",
+            "type": "string",
+            "required": false,
+            "default": "stdio",
+            "values": [
+              "stdio",
+              "http"
+            ],
+            "description": "Transport."
+          },
+          {
+            "path": "capabilities.mcpServers[].command",
+            "type": "array of strings",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Argv; required for stdio."
+          },
+          {
+            "path": "capabilities.mcpServers[].url",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Endpoint; required for http."
+          },
+          {
+            "path": "capabilities.reminders",
+            "type": "array of objects",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Advanced. Its `decision` and `context` schemas are not documented."
+          },
+          {
+            "path": "when",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Load the plugin only while the listed environment variables have these values."
+          },
+          {
+            "path": "when.env.<VAR>",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Required value of the variable."
+          },
+          {
+            "path": "meta",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Reserved; accepted and ignored."
+          }
+        ],
+        "example": {
+          "schemaVersion": 1,
+          "name": "weather",
+          "version": "0.1.0",
+          "description": "Example plugin.",
+          "compat": {
+            "source": "native",
+            "manifestDir": ".muse-plugin"
+          },
+          "capabilities": {
+            "skills": [
+              {
+                "id": "forecast",
+                "path": "skills/forecast/SKILL.md"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "file": "plugin.json",
+        "part": "Agent Plugins 1.0.0 manifest at the package root; Muse Code runs only its skills",
+        "schema_url": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+        "fields": [
+          {
+            "path": "$schema",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [
+              "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+            ],
+            "description": "Canonical identifier of the plugin manifest schema for the Agent Plugins version targeted by this document."
+          },
+          {
+            "path": "name",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Human-readable plugin name."
+          },
+          {
+            "path": "version",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "description",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "author",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "author.name",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "author.email",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "author.url",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "homepage",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "repository",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "license",
+            "type": "string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "keywords",
+            "type": "array of string",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": null
+          },
+          {
+            "path": "extensions",
+            "type": "object",
+            "required": false,
+            "default": null,
+            "values": [],
+            "description": "Client-specific manifest data keyed by reverse-domain extension namespace. Agent Plugins assigns no semantics to namespace object contents."
+          }
+        ],
+        "example": null
+      },
+      {
+        "file": "marketplace.json",
+        "part": "native plugin catalog",
+        "schema_url": null,
+        "fields": [
+          {
+            "path": "schemaVersion",
+            "type": "integer",
+            "required": true,
+            "default": null,
+            "values": [
+              1
+            ],
+            "description": "The integer 1."
+          },
+          {
+            "path": "source",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [
+              "local"
+            ],
+            "description": "The string `local`."
+          },
+          {
+            "path": "plugins[].name",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Must equal the name in the package's manifest."
+          },
+          {
+            "path": "plugins[].version",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Label; never compared."
+          },
+          {
+            "path": "plugins[].install.transport",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [
+              "local-path"
+            ],
+            "description": "The only transport supported."
+          },
+          {
+            "path": "plugins[].install.source",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "Package directory, relative to the catalog file or absolute."
+          },
+          {
+            "path": "plugins[].integrity.digest",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [],
+            "description": "sha256: and 64 hex digits, over the package tree."
+          },
+          {
+            "path": "plugins[].availability.status",
+            "type": "string",
+            "required": true,
+            "default": null,
+            "values": [
+              "available",
+              "deprecated",
+              "blocked"
+            ],
+            "description": "Only `available` entries install."
+          }
+        ],
+        "example": {
+          "schemaVersion": 1,
+          "source": "local",
+          "plugins": [
+            {
+              "name": "weather",
+              "version": "0.1.0",
+              "install": {
+                "transport": "local-path",
+                "source": "plugins/weather"
+              },
+              "integrity": {
+                "digest": "sha256:bacc26ede05bf8aa08c888ddacf24540f757fb51f5248927df265bdcd41ea62c"
+              },
+              "availability": {
+                "status": "available"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "local_checks": [
+      {
+        "command": "muse --version",
+        "purpose": "Installed version",
+        "source": "https://dev.meta.ai/docs/muse-code.md"
+      },
+      {
+        "command": "muse skills list",
+        "purpose": "Every skill with its scope, state and path, and catalog problems",
+        "source": "https://meta-models.github.io/muse-code-sdk/1.5/guides/extend/skills/"
+      },
+      {
+        "command": "muse plugins list",
+        "purpose": "Installed plugins",
+        "source": "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/cli/"
+      },
+      {
+        "command": "muse plugins inspect <id>",
+        "purpose": "One plugin's capabilities and their review status",
+        "source": "https://meta-models.github.io/muse-code-sdk/1.5/guides/plugins/reference/cli/"
+      },
+      {
+        "command": "muse workflows list",
+        "purpose": "Saved workflows",
+        "source": "https://dev.meta.ai/docs/muse-code/workflows.md"
+      },
+      {
+        "command": "muse config status",
+        "purpose": "The active managed configuration",
+        "source": "https://dev.meta.ai/docs/muse-code/configuration.md"
+      }
+    ]
+  }
+}

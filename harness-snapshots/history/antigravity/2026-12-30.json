@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "id": "antigravity",
+  "vendor_name": "Google",
+  "product": "Antigravity",
+  "surfaces": [
+    "desktop",
+    "cli",
+    "ide",
+    "web",
+    "mobile",
+    "sdk"
+  ],
+  "captured_on": "2026-12-30",
+  "local_versions": {
+    "desktop": "2.43.1"
+  },
+  "docs_root": "https://antigravity.google/docs/overview/",
+  "scaffolding": {
+    "project": [
+      {
+        "path": "AGENTS.md",
+        "purpose": "Always-on rules; read in the workspace folder and each parent up to the repository root"
+      },
+      {
+        "path": "GEMINI.md",
+        "purpose": "Always-on rules, read like AGENTS.md"
+      },
+      {
+        "path": ".agents/",
+        "purpose": "Workspace customizations; may also hold AGENTS.md and GEMINI.md"
+      },
+      {
+        "path": ".agents/rules/",
+        "purpose": "Rule files with trigger frontmatter"
+      },
+      {
+        "path": ".agents/skills/",
+        "purpose": "Skills"
+      },
+      {
+        "path": ".agents/agents/",
+        "purpose": "Custom agents"
+      },
+      {
+        "path": ".agents/plugins/",
+        "purpose": "Workspace plugins"
+      },
+      {
+        "path": ".agents/hooks.json",
+        "purpose": "Workspace hooks"
+      },
+      {
+        "path": ".agents/mcp_config.json",
+        "purpose": "Workspace MCP servers"
+      },
+      {
+        "path": ".agents/skills.json",
+        "purpose": "Discovery manifest for skills stored elsewhere or nested deeper"
+      },
+      {
+        "path": ".agents/rules.json",
+        "purpose": "Discovery manifest for rules"
+      },
+      {
+        "path": ".agents/agents.json",
+        "purpose": "Discovery manifest for custom agents"
+      },
+      {
+        "path": ".agents/environment.json",
+        "purpose": "Install command and terminals for Remote Agents environments"
+      },
+      {
+        "path": ".agents/workflows/",
+        "purpose": "Legacy Markdown workflows (deprecated)"
+      },
+      {
+        "path": ".gemini/config.json",
+        "purpose": "Repository settings: personal_customization_dir and workspace environment variables"
+      }
+    ],
+    "user": [
+      {
+        "path": "~/.gemini/AGENTS.md",
+        "purpose": "Global always-on rules"
+      },
+      {
+        "path": "~/.gemini/GEMINI.md",
+        "purpose": "Global always-on rules"
+      },
+      {
+        "path": "~/.gemini/config/",
+        "purpose": "Personal customizations shared by the App, CLI and IDE; same layout as .agents/"
+      },
+      {
+        "path": "~/.gemini/config/AGENTS.md",
+        "purpose": "Global always-on rules"
+      },
+      {
+        "path": "~/.gemini/config/GEMINI.md",
+        "purpose": "Global always-on rules"
+      },
+      {
+        "path": "~/.gemini/config/rules/",
+        "purpose": "Global rule files with trigger frontmatter"
+      },
+      {
+        "path": "~/.gemini/config/skills/",
+        "purpose": "Personal skills"
+      },
+      {
+        "path": "~/.gemini/config/agents/",
+        "purpose": "Personal custom agents"
+      },
+      {
+        "path": "~/.gemini/config/plugins/",
+        "purpose": "Installed plugins"
+      },
+      {
+        "path": "~/.gemini/config/hooks.json",
+        "purpose": "Global hooks"
+      },
+      {
+        "path": "~/.gemini/config/mcp_config.json",
+        "purpose": "Global MCP servers"
+      },
+      {
+        "path": "~/.gemini/config/skills.json",
+        "purpose": "Personal discovery manifest for skills"
+      },
+      {
+        "path": "~/.gemini/config/rules.json",
+        "purpose": "Personal discovery manifest for rules"
+      },
+      {
+        "path": "~/.gemini/config/agents.json",
+        "purpose": "Personal discovery manifest for custom agents"
+      },
+      {
+        "path": "~/.gemini/config/config.json",
+        "purpose": "Shared settings, such as plugin and sidecar state and shared permission rules"
+      },
+      {
+        "path": "~/.gemini/config/projects/<project_id>.json",
+        "purpose": "Project definitions"
+      },
+      {
+        "path": "~/.gemini/config/sidecars/",
+        "purpose": "Global sidecars (App only)"
+      },
+      {
+        "path": "~/.gemini/config/global_workflows/",
+        "purpose": "Legacy global workflows (deprecated)"
+      },
+      {
+        "path": "~/.agents/skills/",
+        "purpose": "Cross-tool Agent Skills"
+      },
+      {
+        "path": "~/.gemini/skills/",
+        "purpose": "Shared skills, read by the CLI only"
+      },
+      {
+        "path": "~/.gemini/antigravity-cli/settings.json",
+        "purpose": "CLI settings, including permission rules"
+      },
+      {
+        "path": "~/.gemini/antigravity-cli/keybindings.json",
+        "purpose": "CLI keyboard shortcuts"
+      },
+      {
+        "path": "~/.gemini/antigravity-cli/skills/",
+        "purpose": "Global skills, read by the CLI only"
+      },
+      {
+        "path": "~/.gemini/antigravity-cli/themes/",
+        "purpose": "CLI color themes"
+      },
+      {
+        "path": "~/.gemini/antigravity",
+        "purpose": "App data directory"
+      },
+      {
+        "path": "~/.gemini/antigravity-cli",
+        "purpose": "CLI data directory"
+      },
+      {
+        "path": "~/.gemini/antigravity-ide",
+        "purpose": "IDE data directory"
+      }
+    ],
+    "managed": [
+      {
+        "path": "/Library/Application Support/Antigravity/admin_settings.json",
+        "purpose": "Administrator settings on macOS"
+      },
+      {
+        "path": "/etc/antigravity/admin_settings.json",
+        "purpose": "Administrator settings on Linux"
+      },
+      {
+        "path": "%ProgramData%\\Antigravity\\admin_settings.json",
+        "purpose": "Administrator settings on Windows"
+      }
+    ]
+  },
+  "faculties": {
+    "instructions": {
+      "status": "supported",
+      "vendor_term": "Rules",
+      "summary": "Persistent instructions injected into the agent's context. AGENTS.md and GEMINI.md are always on; files in rules/ activate by trigger.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": "AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": "GEMINI.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".agents/AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".agents/GEMINI.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".agents/rules/*.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/GEMINI.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/GEMINI.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/rules/*.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "rules/AGENTS.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "rules/GEMINI.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "rules/<rule-name>.md",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "AGENTS.md / GEMINI.md",
+          "required_fields": [],
+          "optional_fields": [
+            "description",
+            "summary"
+          ]
+        },
+        {
+          "file": "rules/*.md",
+          "required_fields": [
+            "trigger"
+          ],
+          "optional_fields": [
+            "description",
+            "globs",
+            "glob"
+          ]
+        },
+        {
+          "file": "rules.json",
+          "required_fields": [],
+          "optional_fields": [
+            "entries",
+            "inherits",
+            "exclude"
+          ]
+        }
+      ],
+      "invocation": "AGENTS.md and GEMINI.md load on every turn. Files in rules/ load by trigger: always_on, model_decision, glob or manual (@-mention).",
+      "precedence": "Cumulative: every rule found is loaded, and none replaces another.",
+      "sources": [
+        "https://antigravity.google/docs/rules.md",
+        "https://antigravity.google/docs/customization-discovery.md",
+        "https://antigravity.google/docs/build-plugins.md"
+      ],
+      "notes": [
+        "Discovery covers the workspace folder and each parent up to the repository root. Subfolders are not searched, and rules/ is scanned one level deep.",
+        "A rules/ file with missing frontmatter or an unrecognized trigger is silently discarded.",
+        "description is required when trigger is model_decision; globs is required when it is glob.",
+        "The CLI does not support @-mentioning manual rules.",
+        "Limits: 24,000 bytes per rule file; 20,000 tokens for all global and always_on rules, after which the largest become pointers.",
+        "Rules can include files with @[label](path).",
+        "The IDE and extensions section lists only ~/.gemini/AGENTS.md, ~/.gemini/GEMINI.md and ~/.gemini/config/rules/*.md as global rules.",
+        "Legacy .agent/rules/ is still read. .agent/, _agents/ and _agent/ are also recognized; .agents/ is recommended."
+      ]
+    },
+    "skills": {
+      "status": "supported",
+      "vendor_term": "Agent skills",
+      "summary": "Folders with a SKILL.md, following the open Agent Skills standard. Name and description are always visible; the body loads on demand.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/skills/<name>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/skills/<skill-folder>/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.agents/skills/<skill-folder>/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/antigravity-cli/skills/",
+          "surface": "cli"
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/skills/",
+          "surface": "cli"
+        },
+        {
+          "scope": "plugin",
+          "path": "skills/<skill-name>/SKILL.md",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "SKILL.md",
+          "required_fields": [
+            "description"
+          ],
+          "optional_fields": [
+            "name",
+            "disable-slash-command",
+            "disable-model-invocation",
+            "license",
+            "compatibility"
+          ]
+        },
+        {
+          "file": "skills.json",
+          "required_fields": [],
+          "optional_fields": [
+            "entries",
+            "inherits",
+            "exclude"
+          ]
+        }
+      ],
+      "invocation": "Automatic when the task matches the description, or explicit with /<skill-name>.",
+      "precedence": "Same name: in the CLI, ~/.gemini/antigravity-cli/skills/ and ~/.gemini/skills/ win over everything. Otherwise: personal folder inside the repository, workspace, ~/.gemini/config/, ~/.agents/skills/, built-in.",
+      "sources": [
+        "https://antigravity.google/docs/skills.md",
+        "https://antigravity.google/docs/customization-discovery.md",
+        "https://antigravity.google/docs/build-plugins.md",
+        "https://antigravity.google/docs/slash-commands.md"
+      ],
+      "notes": [
+        "name is optional on the skills page (defaults to the folder name) but required on the build-plugins page.",
+        "disable-model-invocation, license and compatibility appear only on the build-plugins page, for plugin skills; the skills page does not list them.",
+        "customization-discovery says plugin skills are named <plugin>:<skill>; slash-commands says they are invoked as /<skill-name> without the plugin prefix.",
+        "Skill folders sit directly inside skills/, or as skills/<package>/<version>/SKILL.md with a SemVer version.",
+        "The App does not read ~/.gemini/antigravity-cli/skills/ or ~/.gemini/skills/.",
+        "Legacy locations: .agent/skills/ and, in the IDE, ~/.gemini/antigravity/skills/.",
+        "Optional subfolders: references/, scripts/, examples/, resources/.",
+        "Skills, subagents, workflows and MCP tools share a 20,000-token budget; built-in skills do not count."
+      ]
+    },
+    "commands": {
+      "status": "supported",
+      "vendor_term": "Skill slash commands",
+      "summary": "Every skill is also a slash command. The older command format, Markdown workflows, is deprecated in favor of skills.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/skills/<name>/SKILL.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/skills/<skill-folder>/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.agents/skills/<skill-folder>/",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/antigravity-cli/skills/",
+          "surface": "cli"
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/skills/",
+          "surface": "cli"
+        },
+        {
+          "scope": "plugin",
+          "path": "skills/<skill-name>/SKILL.md",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "SKILL.md",
+          "required_fields": [
+            "description"
+          ],
+          "optional_fields": [
+            "name",
+            "disable-slash-command"
+          ]
+        }
+      ],
+      "invocation": "/<skill-name> in the prompt box; several leading commands can be chained.",
+      "precedence": "As for skills. Skills cannot override built-in commands, and a skill wins over a legacy workflow with the same name.",
+      "sources": [
+        "https://antigravity.google/docs/slash-commands.md",
+        "https://antigravity.google/docs/skills.md",
+        "https://antigravity.google/docs/customization-discovery.md",
+        "https://antigravity.google/docs/build-plugins.md",
+        "https://antigravity.google/docs/migration/workflows-to-skills.md",
+        "https://antigravity.google/docs/ide/workflows.md"
+      ],
+      "notes": [
+        "Same feature as skills: there is no separate command file type apart from the deprecated workflows.",
+        "disable-slash-command: true hides a skill from the / menu.",
+        "Deprecated workflows still run: .agents/workflows/<name>.md and ~/.gemini/config/global_workflows/<name>.md, invoked as /<workflow-name>, up to 12,000 characters. Skills replace them; /migrate-workflows converts them in the App. The migration command also scans ~/.gemini/config/workflows/.",
+        "Dynamic Workflows (/run-workflow) are a different feature: Python scripts that orchestrate agents."
+      ]
+    },
+    "agents": {
+      "status": "supported",
+      "vendor_term": "Custom subagents (custom agents)",
+      "summary": "Markdown files with YAML frontmatter that define an agent usable as a background subagent, as the main agent, or both.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/agents/<name>.md",
+          "surface": null
+        },
+        {
+          "scope": "project",
+          "path": ".agents/agents/<name>/agent.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/agents/<name>.md",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/agents/<name>/agent.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "agents/<agent-name>.md",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "agents/<agent-name>/agent.md",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "<name>.md or agent.md",
+          "required_fields": [
+            "name",
+            "description"
+          ],
+          "optional_fields": [
+            "tools",
+            "excludeDefaultComponents",
+            "mainAgent",
+            "subagent",
+            "model",
+            "commandExecutionPolicy",
+            "mcpServers",
+            "skills",
+            "plugins",
+            "rules",
+            "agents",
+            "hooks",
+            "inheritMcp",
+            "inheritCustomizations"
+          ]
+        },
+        {
+          "file": "agents.json",
+          "required_fields": [],
+          "optional_fields": [
+            "entries",
+            "inherits",
+            "exclude"
+          ]
+        }
+      ],
+      "invocation": "Delegated automatically through invoke_subagent, or selected as the main agent in the App, with /agents, or with agy --agent <name>.",
+      "precedence": "Same name: personal folder inside the repository (personal_customization_dir), then workspace, then ~/.gemini/config/, then built-in.",
+      "sources": [
+        "https://antigravity.google/docs/subagents.md",
+        "https://antigravity.google/docs/customization-discovery.md",
+        "https://antigravity.google/docs/cli/commands/agents.md",
+        "https://antigravity.google/docs/build-plugins.md"
+      ],
+      "notes": [
+        "mainAgent and subagent both default to true.",
+        "model is inherit, flash or pro on the subagents page; build-plugins also lists flash_lite.",
+        "inheritMcp and inheritCustomizations are documented on build-plugins, not on the subagents page.",
+        "The default for tools is [] on the subagents page and all tools on build-plugins.",
+        "Known issue in the docs: an unknown tool name in tools can make the subagent stop responding.",
+        "Built-in subagents: research, browser, image-generator, self. Maximum nesting depth is 10.",
+        "The agent can also define temporary subagents with the define_subagent tool."
+      ]
+    },
+    "hooks": {
+      "status": "supported",
+      "vendor_term": "Hooks",
+      "summary": "Shell commands run at six points in the execution loop. They read JSON on stdin and return JSON on stdout.",
+      "locations": [
+        {
+          "scope": "project",
+          "path": ".agents/hooks.json",
+          "surface": null
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/hooks.json",
+          "surface": null
+        },
+        {
+          "scope": "plugin",
+          "path": "hooks.json",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "hooks.json (native, per named hook)",
+          "required_fields": [],
+          "optional_fields": [
+            "enabled",
+            "SessionStart",
+            "PreToolUse",
+            "PostToolUse",
+            "PreInvocation",
+            "PostInvocation",
+            "Stop"
+          ]
+        },
+        {
+          "file": "hooks.json (handler)",
+          "required_fields": [
+            "command"
+          ],
+          "optional_fields": [
+            "type",
+            "timeout"
+          ]
+        },
+        {
+          "file": "hooks.json (Agent Plugins 1.1.0, plugins only)",
+          "required_fields": [
+            "$schema",
+            "hooks",
+            "command"
+          ],
+          "optional_fields": [
+            "args",
+            "extensions"
+          ]
+        }
+      ],
+      "invocation": "Automatic on the event. PreToolUse and PostToolUse handlers sit in groups with a matcher regex on the tool name.",
+      "precedence": null,
+      "sources": [
+        "https://antigravity.google/docs/hooks.md",
+        "https://antigravity.google/docs/build-plugins.md",
+        "https://antigravity.google/docs/settings.md"
+      ],
+      "notes": [
+        "type accepts only command. The default timeout is 30 seconds.",
+        "PreToolUse decisions: allow, auto_approve, deny, ask, force_ask, deny_unless_prior_grant. allow is a pass-through, not an approval.",
+        "User and workspace hooks fail open on errors, non-zero exits and timeouts; organization-required PreToolUse hooks fail closed.",
+        "Hooks in ~/.gemini/antigravity-cli/settings.json are never loaded.",
+        "The portable Agent Plugins 1.1.0 format adds UserPromptSubmit and is supported in the App only.",
+        "Relative command paths resolve from the folder that holds hooks.json.",
+        "The App blocks workspace hooks until every project folder is trusted."
+      ]
+    },
+    "policies": {
+      "status": "supported",
+      "vendor_term": "Agent permissions",
+      "summary": "Deny, ask and allow lists of action(target) rules on top of a preset (App) or execution mode (CLI), with a terminal sandbox and administrator settings.",
+      "locations": [
+        {
+          "scope": "user",
+          "path": "~/.gemini/antigravity-cli/settings.json",
+          "surface": "cli"
+        },
+        {
+          "scope": "user",
+          "path": "~/.gemini/config/config.json",
+          "surface": null
+        },
+        {
+          "scope": "managed",
+          "path": "/Library/Application Support/Antigravity/admin_settings.json",
+          "surface": null
+        },
+        {
+          "scope": "managed",
+          "path": "/etc/antigravity/admin_settings.json",
+          "surface": null
+        },
+        {
+          "scope": "managed",
+          "path": "%ProgramData%\\Antigravity\\admin_settings.json",
+          "surface": null
+        }
+      ],
+      "formats": [
+        {
+          "file": "~/.gemini/antigravity-cli/settings.json",
+          "required_fields": [],
+          "optional_fields": [
+            "permissions",
+            "allow",
+            "ask",
+            "deny",
+            "agentMode",
+            "toolPermission",
+            "enableTerminalSandbox",
+            "allowNonWorkspaceAccess",
+            "trustedWorkspaces"
+          ]
+        },
+        {
+          "file": "admin_settings.json",
+          "required_fields": [],
+          "optional_fields": [
+            "agentControls",
+            "browserControls",
+            "mcpControls",
+            "pluginControls",
+            "featureControls",
+            "authControls",
+            "gateway",
+            "models",
+            "caCertPath",
+            "proxy"
+          ]
+        }
+      ],
+      "invocation": "Evaluated on each sensitive tool call. Managed in Settings > Permissions (App), or /permissions and settings.json (CLI).",
+      "precedence": "Deny > Ask > Allow, and explicit rules win over the preset or mode. Administrator presets are a ceiling. Cloud administrator policy replaces the governance sections of admin_settings.json.",
+      "sources": [
+        "https://antigravity.google/docs/permissions.md",
+        "https://antigravity.google/docs/cli/commands/permissions.md",
+        "https://antigravity.google/docs/cli/reference.md",
+        "https://antigravity.google/docs/cli/modes.md",
+        "https://antigravity.google/docs/workspace-trust.md",
+        "https://antigravity.google/docs/changelog.md",
+        "https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools/configure-mdm"
+      ],
+      "notes": [
+        "The App and CLI store rules separately. The App's rules are edited in its settings screen; the docs give no file path for them.",
+        "Actions: read_file, write_file, read_url, execute_url, command, mcp; download_url (App) and unsandboxed (business and enterprise accounts, and earlier versions).",
+        "/permissions has Project, Shared and Global scopes. Global is the CLI settings.json. Only the changelog ties Shared rules to ~/.gemini/config/config.json, and no file is documented for Project rules.",
+        "The cli/modes page mentions a project configuration file for agentMode but gives no path; no committed project settings or permissions file is documented.",
+        "App presets: Request Review (default), Auto, Turbo. CLI agentMode: default, accept-edits, auto, plan.",
+        "admin_settings.json is read at startup, and an invalid governance policy blocks sign-in. Full enforcement needs CLI 1.5.30 or later.",
+        "Workspace trust in the App blocks repository MCP servers, hooks, custom agents and Python workflows until trusted; rules and skills still load. The CLI has a separate startup trust prompt."
+      ]
+    },
+    "memory": {
+      "status": "unsupported",
+      "vendor_term": null,
+      "summary": "No automatic memory: the docs say Antigravity does not silently save memories across conversations.",
+      "locations": [],
+      "formats": [],
+      "invocation": null,
+      "precedence": null,
+      "sources": [
+        "https://antigravity.google/docs/migration/jules.md",
+        "https://antigravity.google/docs/commands/learn.md",
+        "https://antigravity.google/docs/migration/claude-code.md"
+      ],
+      "notes": [
+        "Partial equivalent: /learn proposes edits to rules or skills from the session, and writes them only after approval.",
+        "The permissions, settings and cli/commands/context pages mention knowledge items or Knowledge files without defining them. No page documents them as a feature.",
+        "Claude Code auto memory is not imported on migration."
+      ]
+    }
+  },
+  "other_features": [
+    "MCP servers",
+    "MCP Apps",
+    "Plugins",
+    "Marketplace",
+    "Discovery manifests",
+    "Dynamic Workflows",
+    "Sidecars",
+    "Automations",
+    "Remote Agents environments",
+    "Custom themes",
+    "Keybindings",
+    "Status line and title scripts",
+    "Agent Client Protocol (ACP)",
+    "Python SDK"
+  ],
+  "vendor": {
+    "doc_urls": [
+      "https://antigravity.google/docs/llms.txt",
+      "https://antigravity.google/docs/plugins.md",
+      "https://antigravity.google/docs/mcp.md",
+      "https://antigravity.google/docs/sandbox.md",
+      "https://antigravity.google/docs/sidecars.md",
+      "https://antigravity.google/docs/themes.md",
+      "https://antigravity.google/docs/dynamic-workflows.md",
+      "https://antigravity.google/docs/remote-agents.md",
+      "https://antigravity.google/docs/projects.md",
+      "https://antigravity.google/docs/fork.md",
+      "https://antigravity.google/docs/cheatsheet.md",
+      "https://antigravity.google/docs/cli/gcli-migration.md",
+      "https://antigravity.google/docs/commands/agy-customizations.md",
+      "https://antigravity.google/docs/learn/extending-antigravity.md",
+      "https://antigravity.google/docs/sdk/overview.md"
+    ],
+    "local_checks": [
+      {
+        "command": "agy --version",
+        "purpose": "Installed CLI version",
+        "source": "https://antigravity.google/docs/cli/reference.md"
+      },
+      {
+        "command": "agy agents",
+        "purpose": "Built-in, workspace and plugin agents available to the CLI",
+        "source": "https://antigravity.google/docs/plugins.md"
+      },
+      {
+        "command": "agy plugin list --json",
+        "purpose": "Installed plugins with their paths and bundled skills, agents, rules, MCP servers and hooks",
+        "source": "https://antigravity.google/docs/plugins.md"
+      },
+      {
+        "command": "agy mcp list",
+        "purpose": "Configured MCP servers with transport and status",
+        "source": "https://antigravity.google/docs/mcp.md"
+      }
+    ]
+  }
+}
